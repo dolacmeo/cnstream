@@ -1,0 +1,5 @@
+# 50 · playlist —— 节目单渲染；include_groups 为空表示全部分组
+kind: playlist
+top_per_channel: 3
+include_groups: []
+tvg_logo: true

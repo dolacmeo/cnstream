@@ -1,0 +1,122 @@
+# 注意：本文件由 scripts/live_platforms.py 全量重生成，手工段落请写入 catalog/live-search.yaml
+schema: cnstream/live-platforms/v1
+updated: "2026-12-04"
+note: 直播平台接口与算法清单；只验证存活样本，不存频道快照。
+platforms:
+  - id: bilibili
+    name: 哔哩哔哩
+    status: verified
+    enumerate: "api:room/v1/area/getRoomList"
+    resolve: "api:xlive/playUrl/playUrl"
+    signing: "none（服务端 expires）"
+    protocol: "http-flv"
+    sample: {room: "1857893331", protocol: http-flv, verified: true}
+    sample_url: "https://cn-jssz-cm-02-07.bilivideo.com/live-bvc/768511/live_ye9riuqa4g_S4uHTIP_yj1m5.flv?expires=1796370557&pt=web&deadline=1796370557&len=0&oi=1865039041&platform=web&qn=10000&trid=1000247c0e48f4c43fff208025cb9e6b1262&uipk=100&uipv=100&nbs=1&bmt=2&uparams=cdn,deadline,len,oi,platform,qn,trid,uipk,uipv,nbs,bmt&cdn=cn-gotcha01&upsig=2890aed39e1bd24b490c0a97e28c5184&site=1cfb2a421cb1b8d7cdf6a8651fe531cc&free_type=0&mid=0&sche=ban&sid=cn-jssz-cm-02-07&chash=1&sg=lr&trace=8388681&isp=cm&rg=NorthEast&pv=Heilongjiang&pp=&score=1&info_source=cache&cid=1857893331&suffix=origin&source=puv3_onetier&sk=REDACTED&sl=1&codec=0&media_type=0&hdr_type=0&hot_cdn=0&origin_bitrate=3315&deploy_env=prod&p2p_type=1&vd=nc&zoneid_l=151420931&sid_l=stream_name_cold&src=puv3&order=1"
+  - id: huya
+    name: 虎牙直播
+    status: verified
+    enumerate: "www.huya.com/g/N → roomid"
+    resolve: "mp.huya.com/cache.php profileRoom → sFlvUrl/sStreamName/sFlvAntiCode"
+    signing: "anti-code 由服务端直给，不重算"
+    protocol: "http-flv"
+    sample: {room: "102411", protocol: http-flv, verified: true}
+    sample_url: "http://al.flv.huya.com/src/679257140-679257140-2917387201874493440-1358637736-10057-A-0-1-imgplus.flv?wsSecret=REDACTED&wsTime=6b13b3ee&fm=RFdxOEJjSjNoNkRKdDZUWV8kMF8kMV8kMl8kMw%3D%3D&ctype=tars_mp&fs=bgct&t=102"
+  - id: douyu
+    name: 斗鱼直播
+    status: verified
+    enumerate: "www.douyu.com/gapi/rkc/directory/2_1/N"
+    resolve: "playweb.douyucdn.cn hlsH5Preview → hw-tct.douyucdn.cn/live/<rtmp_live>"
+    signing: "auth=md5(rid+毫秒)；txSecret 由服务端给"
+    protocol: "hls"
+    sample: {room: "5526219", protocol: hls, verified: true}
+    sample_url: "https://hw-tct.douyucdn.cn/live/5526219rDQb8D5sk.m3u8?txSecret=REDACTED&txTime=6b1262ab&token=REDACTED&did=10000000000000000000000000001501&ver=2018061203&st=0&preview=1&pt=3&origin=dy&sid=439197677&mcid2=0"
+  - id: acfun
+    name: AcFun 直播
+    status: verified
+    enumerate: "live.acfun.cn/api/channel/list"
+    resolve: "id.app.acfun.cn visitor login -> api.kuaishouzt.com startPlay"
+    signing: "visitor_st 票据（公开访客接口）"
+    protocol: "http-flv"
+    sample: {room: "37693149", protocol: http-flv, verified: true}
+    sample_url: "https://ali-acfun-adaptive.pull.etoote.com/livecloud/kszt_k17kfZeGsAc_sd1000.flv?auth_key=1798958959-0-0-152a3efead802616c6c91d5f5b5c750a&oidc=alihb&tsc=origin"
+  - id: kuaishou
+    name: 快手直播
+    status: verified
+    enumerate: "live.kuaishou.com/live_api/liveroom/recommend"
+    resolve: "同接口 playUrls[].adaptationSet.representation[].url"
+    signing: "none（服务端直给）"
+    protocol: "http-flv"
+    sample: {room: "YLIhLGyxQZE", protocol: http-flv, verified: true}
+    sample_url: "https://tx-origin.pull.yximgs.com/gifshow/YLIhLGyxQZE_GameAvcHdL0.flv?txSecret=REDACTED&txTime=6b13b3f0&stat=LXnWY7t9D%2BI3gHTlTkRJFMNW6ftmTCvmSXR1lCqyudLlI7l%2F69SZDHR7oZIIJV8r&tsc=origin&oidc=edgeWm&sidc=204180&no_script=1&ss=s20&tfc_buyer=0"
+  - id: cc
+    name: 网易 CC
+    status: verified
+    enumerate: "cc.163.com/api/category/live/?format=json&start=0&size=30"
+    resolve: "vapi.cc.163.com/video_play_url/<ccid>"
+    signing: "none（公开接口）"
+    protocol: "http-flv"
+    sample: {room: "586568", protocol: http-flv, verified: true}
+    sample_url: "http://hsrelayhdl.cc.netease.com/pushstation/0b51ff895049a6ec7d6c285581113.flv?volcSecret=REDACTED&src=web&relaySecret=REDACTED&auth_key=1796367261-d2adb773d5a24ae09d9e01f97f2a4f4e-0-2f7552f3e0672ce35df6e2e0dffe053c&_t=e7ff835b325b3175&volcTime=1798958961"
+  - id: yy
+    name: YY 直播
+    status: verified
+    enumerate: "www.yy.com/apiSearch/doSearch.json?t=120（docs[].ssid + liveOn）"
+    resolve: "interface.yy.com/hls/new/get/<ssid>/<ssid>/1200（jsonp3）"
+    signing: "jsonp 回调，无客户端签名"
+    protocol: "hls"
+    sample: {room: "1449962893", protocol: hls, verified: true}
+    sample_url: "https://sslproxy.yy.com:4443/livesystem/15013_xv_1449962893_1449962893_0_1_0-15013_xa_1449962893_1449962893_0_0_0.m3u8?org=yyweb&uuid=ac32c96b371f44feb657d1c39c54a3a6&t=1796366962&tk=REDACTED"
+  - id: laifeng
+    name: 来疯直播
+    status: verified
+    enumerate: "yapi.laifeng.com mtop.youku.laifeng.rec.pc.attention.get"
+    resolve: "liveplaycontrol → micInfo.mcs[].ms.playInfo.{hls,httpFlv}[].Url"
+    signing: "auth_key（播放信息内直给）"
+    protocol: "hls"
+    sample: {room: "8184449", protocol: hls, verified: true}
+    sample_url: "https://ydno-xiu-hd.laifeng.com/lf-live/5bfebc40-8036-47ae-86a2-4155de925ef0_8184449_4111389307_camera.m3u8?auth_key=1827902963-0-0-ec37b4a2ea0502f00885159011030b65"
+  - id: inke
+    name: 映客直播
+    status: verified
+    enumerate: "webapi.busi.inke.cn/web/Live_hot_pc"
+    resolve: "列表项 stream_addr 直给（无需 live_share_pc）"
+    signing: "none（公开接口）"
+    protocol: "http-flv"
+    sample: {room: "770681307", protocol: http-flv, verified: true}
+    sample_url: "https://live-pull-ws.ikstatic.cn/live/1796352249038366_t.flv?stream_id=1796352249038366_t&wsSecret=REDACTED&wsABStime=6b127e93"
+  - id: douyin
+    name: 抖音直播
+    status: verified
+    enumerate: "live.douyin.com/category/1 → web_rid"
+    resolve: "live.douyin.com/webcast/room/web/enter（优先 flv_pull_url）"
+    signing: "expire/sign 由服务端给，分钟级时效"
+    protocol: "http-flv"
+    sample: {room: "93836034506", protocol: http-flv, verified: true}
+    sample_url: "http://pull-cold-f5.douyincdn.com/thirdgame/stream-697012894767776617_uhd.flv?expire=1796971765&sign=REDACTED&volcSecret=REDACTED&volcTime=1796971765&arch_hrchy=c1&exp_hrchy=c1&major_anchor_level=common&unique_id=stream-697012894767776617_873_flv_uhd&t_id=037-20261204144924B5B26FAA026F175A717C-EhrAHl"
+  - id: kugou
+    name: 酷狗直播
+    status: verified
+    enumerate: "fx1.service.kugou.com/mfanxing-home/h5/cdn/room/index/list"
+    resolve: "fx1.service.kugou.com/video/mo/live/pull/h5/v3/streamaddr"
+    signing: "txSecret 服务端给"
+    protocol: "hls"
+    sample: {room: "3091640", protocol: hls, verified: true}
+    sample_url: "http://tx100.liveplay.live.kugou.com/live/fx_hifi_1433108850.m3u8?cn=fx&ua=fx-mobile-h5&fx-ps=5-0-1796366966491&txSecret=REDACTED&txTime=6B130B36&token=REDACTED"
+  - id: showself
+    name: 秀色直播
+    status: verified
+    enumerate: "www.showself.com/json/CommonRooms.json"
+    resolve: "visitor token → POST /v2/rooms/<rid>/members（_ajaxData1=md5(排序参数+sh0wselfh5)）"
+    signing: "访客票据 + md5 签名，无需登录"
+    protocol: "http-flv"
+    sample: {room: "7139881", protocol: http-flv, verified: true}
+    sample_url: "http://zgpull.showself.com/showroom/s579518049.flv?wsABStime=6B127087&wsSecret=REDACTED"
+  - id: migu
+    name: 咪咕体育
+    status: verified
+    enumerate: "v0-sc.miguvideo.com vms-match/v6 .../normal-match-list（按 matchStatus=1 过滤进行中）"
+    resolve: "basic-data/<mgdbId>→pId；play.miguvideo.com/playurl/v1 + sign=md5(md5(ts+pid+ver)+suffix) + salt；再拼 ddCalcu（上游 ddCalcuURL.js 交错算法）+ sv=10004&ct=android"
+    signing: "salt=1230024 + 固定后缀；ddCalcu 指定位交织（无需登录、无需 WASM）"
+    protocol: "http-flv"
+    sample: {room: "969970405", protocol: http-flv, verified: true}
+    sample_url: "http://gslbflvmgsplive.miguvideo.com/mglive/mgss148_50.flv?msisdn=202612041449298dff118e42ae4afea6f1d6744979fcc2&mdspid=&spid=800033&netType=0&sid=7510572269&pid=2028597139&timestamp=20261204144929&Channel_ID=0116_2600037000-99000-200300220100002&ProgramID=969970405&ParentNodeID=-99&assertID=7510572269&client_ip=111.42.60.193&SecurityKey=20261204144929&promotionId=&mvid=7510285802&mcid=500020&mpid=120000603278&playurlVersion=WX-A1-9.11.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&puData=f556dacc64caa125a3dd3af39b4e06d3&ddCalcu=3fd5v65a06yeda4abc9c36f4ac3adad132a5&sv=10004&ct=android"

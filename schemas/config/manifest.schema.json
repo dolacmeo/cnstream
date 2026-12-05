@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "FileEntry": {
+      "description": "One configuration file and its hash.",
+      "properties": {
+        "bytes": {
+          "description": "Size in bytes.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Path relative to the config root, with / separators.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Lowercase hex SHA-256 of the file bytes.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "The generated config/manifest.json.",
+  "properties": {
+    "files": {
+      "description": "Files in the snapshot.",
+      "items": {
+        "$ref": "#/$defs/FileEntry"
+      },
+      "type": "array"
+    },
+    "generated_at": {
+      "description": "When the manifest was written (RFC 3339).",
+      "type": "string"
+    },
+    "rule_kinds": {
+      "description": "Rule kinds present as files.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "scripts": {
+      "description": "Script ids.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "sources_by_type": {
+      "additionalProperties": {
+        "format": "uint",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "description": "Sources per type.",
+      "type": "object"
+    },
+    "version": {
+      "description": "Snapshot version.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "generated_at",
+    "sources_by_type",
+    "rule_kinds",
+    "scripts",
+    "files"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

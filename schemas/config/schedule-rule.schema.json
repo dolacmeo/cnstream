@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "DomainSchedule": {
+      "additionalProperties": false,
+      "description": "Domain lifecycle.",
+      "properties": {
+        "check": {
+          "default": "24h",
+          "description": "Check interval.",
+          "type": "string"
+        },
+        "dead_after_days": {
+          "default": 14,
+          "description": "Days unreachable before dead.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suspect_after_days": {
+          "default": 7,
+          "description": "Days unreachable before suspect.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "FetchSchedule": {
+      "additionalProperties": false,
+      "description": "Fetch intervals as strings such as \"6h\".",
+      "properties": {
+        "iptv": {
+          "default": "6h",
+          "description": "IPTV lists.",
+          "type": "string"
+        },
+        "radio": {
+          "default": "24h",
+          "description": "Radio lists.",
+          "type": "string"
+        },
+        "vod": {
+          "default": "24h",
+          "description": "VOD site metadata.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ProbeSchedule": {
+      "additionalProperties": false,
+      "description": "Probe intervals.",
+      "properties": {
+        "iptv": {
+          "default": "6h",
+          "description": "TV streams.",
+          "type": "string"
+        },
+        "radio": {
+          "default": "24h",
+          "description": "Radio streams.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Scheduling.",
+  "properties": {
+    "domain": {
+      "$ref": "#/$defs/DomainSchedule",
+      "default": {
+        "check": "24h",
+        "dead_after_days": 14,
+        "suspect_after_days": 7
+      },
+      "description": "Domain lifecycle."
+    },
+    "egress": {
+      "default": "6h",
+      "description": "Egress self-check interval.",
+      "type": "string"
+    },
+    "fetch": {
+      "$ref": "#/$defs/FetchSchedule",
+      "default": {
+        "iptv": "6h",
+        "radio": "24h",
+        "vod": "24h"
+      },
+      "description": "Fetch intervals."
+    },
+    "probe": {
+      "$ref": "#/$defs/ProbeSchedule",
+      "default": {
+        "iptv": "6h",
+        "radio": "24h"
+      },
+      "description": "Probe intervals."
+    }
+  },
+  "title": "ScheduleRule",
+  "type": "object"
+}

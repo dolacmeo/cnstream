@@ -1,0 +1,24 @@
+[package]
+name = "cnstream-scripts"
+description = "CNStream sandboxed script runtime (QuickJS) with capability injection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+cnstream-core = { path = "../core" }
+rquickjs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sha1 = "0.11"
+hmac.workspace = true
+md-5.workspace = true
+base64.workspace = true
+rand.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+futures.workspace = true
+tokio.workspace = true

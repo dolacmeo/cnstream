@@ -1,0 +1,65 @@
+schema: cnstream/music-platforms/v1
+updated: "2026-12-04"
+note: 音乐点播平台适配清单。只登记搜索/歌单/下载接口与状态，不存曲目快照；下载地址现取现用（带时效）。
+
+scope:
+  goal: "多平台音乐点播：搜索 + 歌单 + 下载"
+  adapter: "scripts/music_platforms.py"
+  measured_by: "catalog/music-verify.json"
+
+platforms:
+  - id: netease
+    name: 网易云音乐
+    status: verified
+    search: "GET music.163.com/api/search/get/web?s=<kw>&type=1&offset=0&limit=N（Referer: music.163.com）"
+    playlist: "GET music.163.com/api/v6/playlist/detail?id=<id>"
+    download: "GET music.163.com/song/media/outer/url?id=<songId> → 302 真实 mp3（仅非 VIP 曲目，1KB Range 校验 content-type）"
+    fields: "id / name / artists / album / duration"
+    measured: "搜索 5 条、歌单「热歌榜」57 KB、下载 probe=5257138 audio/mpeg 1024 B"
+  - id: qq
+    name: QQ 音乐
+    status: verified-search-playlist
+    search: "GET c.y.qq.com/soso/fcgi-bin/client_search_cp?w=<kw>&format=json&n=N&p=1（Referer: y.qq.com）"
+    playlist: "GET c.y.qq.com/splcloud/fcgi-bin/fcg_get_diss_by_tag.fcg?categoryId=10000000&sortId=5&sin=0&ein=N"
+    download: "需 vkey 签名（未实现）"
+    fields: "songmid / songname / singer / albumname / interval"
+    measured: "搜索 5 条、歌单 11,613 个"
+  - id: kugou
+    name: 酷狗音乐
+    status: verified-search
+    search: "GET http://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword=<kw>&page=1&pagesize=N"
+    playlist: "mobilecdn /api/v3/playlist/* 返回 Access Deny"
+    download: "需签名（未实现）"
+    fields: "hash / songname / singername / album_name / duration"
+    measured: "搜索 total=480，前 5 条正常"
+    caveat: "https 证书链有问题，走 http 可用"
+  - id: kuwo
+    name: 酷我音乐
+    status: blocked-token
+    search: "GET www.kuwo.cn/api/www/search/searchMusicBykeyWord（需 kw_token cookie + csrf）"
+    measured: "success:false / The request is illegal!；首页不再下发 kw_token"
+  - id: migu
+    name: 咪咕音乐
+    status: blocked-migrated
+    measured: "music.migu.cn/v3/api 返回 HTML 首页壳，接口已迁移"
+  - id: qianqian
+    name: 千千音乐
+    status: blocked-spa
+    measured: "music.taihe.com 返回 SPA 壳，无公开 JSON"
+  - id: qishui
+    name: 汽水音乐
+    status: not-assessed
+    note: "App 独有，Web 无入口"
+  - id: bilibili
+    name: 哔哩哔哩音乐区
+    status: available-via-existing
+    note: "wbi 视频搜索已通，音乐区可复用"
+
+open_source_refs:
+  - {repo: "pdone/lx-music-source", stars: 12349, license: "none", use: "洛雪音源脚本形态"}
+  - {repo: "guohuiyuan/go-music-dl", stars: 7049, license: "AGPL-3.0", use: "全网搜索下载覆盖清单"}
+  - {repo: "jitwxs/163MusicLyrics", stars: 4269, license: "Apache-2.0", use: "歌词获取（未实现）"}
+  - {repo: "enzeberg/tonzhon-music", stars: 1498, license: "MIT", use: "多平台播放器参考"}
+  - {repo: "CharlesPikachu/musicsquare", stars: 945, license: "Apache-2.0", use: "Python 搜索下载参考"}
+  - {repo: "guanguans/music-dl", stars: 769, license: "MIT", use: "PHP 搜索下载参考"}
+  - {repo: "Superheroff/musicapi", stars: 211, license: "MIT", use: "歌单 API 形状"}

@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "Origin": {
+      "description": "Where the list comes from.",
+      "oneOf": [
+        {
+          "const": "official",
+          "description": "Official site / official CDN.",
+          "type": "string"
+        },
+        {
+          "const": "commercial",
+          "description": "Commercial provider.",
+          "type": "string"
+        },
+        {
+          "const": "community",
+          "description": "Community list.",
+          "type": "string"
+        },
+        {
+          "const": "personal",
+          "description": "Personal list.",
+          "type": "string"
+        }
+      ]
+    },
+    "Priority": {
+      "description": "Priority tier (p1 highest).",
+      "oneOf": [
+        {
+          "const": "p1",
+          "description": "Highest priority.",
+          "type": "string"
+        },
+        {
+          "const": "p2",
+          "description": "Second priority.",
+          "type": "string"
+        },
+        {
+          "const": "p3",
+          "description": "Third priority.",
+          "type": "string"
+        },
+        {
+          "const": "p4",
+          "description": "Lowest priority.",
+          "type": "string"
+        }
+      ]
+    },
+    "RateLimit": {
+      "description": "Per-source rate limit override.",
+      "properties": {
+        "per_host": {
+          "description": "Concurrent requests per host.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "per_sec": {
+          "description": "Requests per second per host.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Robots": {
+      "description": "Robots policy.",
+      "oneOf": [
+        {
+          "const": "respect",
+          "description": "Respect robots.txt (default).",
+          "type": "string"
+        },
+        {
+          "const": "ignore",
+          "description": "Ignore robots.txt; must be justified in note.",
+          "type": "string"
+        }
+      ]
+    },
+    "Source": {
+      "description": "One list or API endpoint (not a single stream).",
+      "properties": {
+        "added_at": {
+          "description": "When the source was registered.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enabled sources are fetched; default false (opt-in per source).",
+          "type": "boolean"
+        },
+        "expect_format": {
+          "description": "Expected response format hint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Headers the source explicitly requires; never used to bypass hotlink protection.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kind": {
+          "$ref": "#/$defs/SourceKind",
+          "description": "Parser kind."
+        },
+        "license": {
+          "description": "License of the list (CC0, MIT, unknown, ...).",
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable name.",
+          "type": "string"
+        },
+        "note": {
+          "description": "Free-form note.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "description": "Origin class."
+        },
+        "priority": {
+          "$ref": "#/$defs/Priority",
+          "description": "Priority tier."
+        },
+        "rate_limit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RateLimit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Rate limit override."
+        },
+        "robots": {
+          "$ref": "#/$defs/Robots",
+          "description": "Robots policy."
+        },
+        "scope_hint": {
+          "description": "Geographic scope hint.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_id": {
+          "description": "Stable short id; logs and cache directories use it.",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/SourceType",
+          "description": "Content type."
+        },
+        "url": {
+          "description": "List or API URL (not a single stream).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "name",
+        "url",
+        "type",
+        "kind",
+        "origin",
+        "priority",
+        "license",
+        "robots"
+      ],
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Parser kind for a source.",
+      "oneOf": [
+        {
+          "const": "m3u",
+          "description": "M3U playlist.",
+          "type": "string"
+        },
+        {
+          "const": "txt",
+          "description": "Plain text channel list.",
+          "type": "string"
+        },
+        {
+          "const": "pls",
+          "description": "PLS playlist.",
+          "type": "string"
+        },
+        {
+          "const": "tvbox",
+          "description": "TVBox JSON config (lives only).",
+          "type": "string"
+        },
+        {
+          "const": "maccms",
+          "description": "maccms (Apple CMS) JSON API.",
+          "type": "string"
+        },
+        {
+          "const": "html",
+          "description": "HTML page (whitelisted sites only).",
+          "type": "string"
+        },
+        {
+          "const": "json",
+          "description": "Generic JSON.",
+          "type": "string"
+        }
+      ]
+    },
+    "SourceType": {
+      "description": "Content type of a source.",
+      "oneOf": [
+        {
+          "const": "iptv",
+          "description": "TV live channels.",
+          "type": "string"
+        },
+        {
+          "const": "radio",
+          "description": "Radio live streams.",
+          "type": "string"
+        },
+        {
+          "const": "vod",
+          "description": "Video-on-demand API sites.",
+          "type": "string"
+        },
+        {
+          "const": "live",
+          "description": "Network live platforms.",
+          "type": "string"
+        },
+        {
+          "const": "music",
+          "description": "Music platforms.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "A sources.d file: a list of sources plus a schema tag.",
+  "properties": {
+    "schema": {
+      "description": "Must be \"cnstream/sources/v1\".",
+      "type": "string"
+    },
+    "sources": {
+      "default": [],
+      "description": "Sources in this file.",
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "type": "array"
+    },
+    "updated": {
+      "description": "Last update date of the file (informational).",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema"
+  ],
+  "title": "SourcesFile",
+  "type": "object"
+}

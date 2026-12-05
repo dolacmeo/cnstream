@@ -1,0 +1,54 @@
+schema: cnstream/sources/v1
+updated: '2026-12-05'
+sources:
+- source_id: community-fanmingming-radio-fm
+  name: fanmingming/live 调频广播
+  url: https://raw.githubusercontent.com/fanmingming/live/main/radio/m3u/fm.m3u
+  type: radio
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 115KB，FM 列表，广播主力
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-fanmingming-radio-index
+  name: fanmingming/live 广播总表
+  url: https://raw.githubusercontent.com/fanmingming/live/main/radio/m3u/index.m3u
+  type: radio
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 62KB，多国广播（含中国）
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-radio-browser-cn
+  name: radio-browser 中国电台目录
+  url: https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/CN?hidebroken=true&limit=10000
+  type: radio
+  kind: json
+  origin: community
+  priority: p3
+  license: public-domain
+  robots: respect
+  enabled: true
+  expect_format: json
+  note: 实测 1,953 条；噪声大，入库后降权
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: official-jx-jxntv
+  name: 江西广播电视台
+  url: https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1044.m3u8
+  type: radio
+  kind: html
+  origin: official
+  priority: p1
+  license: unknown
+  robots: respect
+  enabled: false
+  note: 官方入口侦察发现；official site page scan
+  added_at: '2026-12-04T15:49:51+08:00'

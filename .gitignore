@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# 产物与缓存（绝不入库）
+out/
+out.tmp/
+cache/
+*.private.json
+vod-sites.json
+*.m3u
+*.m3u8
+# 数据库入库（2026-12-05 用户决定，见 docs/rules.md 规则 4）：data/state.db 是阶段一成果，必须随仓库提交。
+# 只忽略 SQLite 的临时文件；提交前停服务或执行 PRAGMA wal_checkpoint(TRUNCATE)。
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+*.sqlite
+*.sqlite3
+
+# 测试 fixture 例外（否则会被上面的 *.m3u / *.m3u8 吞掉）
+!tests/fixtures/**
+
+# 本地配置
+.env
+.env.*
+config/local.toml
+
+# 编辑器与系统
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# 生成型目录文件（可重建，不入库）
+catalog/live-status.json
+catalog/music-verify.json
+
+# 浏览器抓包原始产物里可能带时效签名，默认不入库（已脱敏的样本除外）
+catalog/browser-capture.json
+catalog/browser-capture-2.json
+catalog/browser-capture-county.json
+catalog/browser-capture-live.json
+catalog/browser-huya.json
+catalog/browser-huya-home.json
+
+# 服务端构建物与生成物（R0）
+server/target/
+artifacts/
+config/manifest.json
+# 服务端本机凭据（首次启动生成，绝不入库）
+data/admin.token
+data/secret.key
+data/manifest.json

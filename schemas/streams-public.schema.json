@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dolacmeo/cnstream/schemas/streams-public.schema.json",
+  "title": "out/streams.public.json（脱敏，零 URL/域名）",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "egressRegion",
+    "counts",
+    "channels",
+    "domains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cnstream/public/v1"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "egressRegion": {
+      "enum": [
+        "cn",
+        "overseas"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "sources",
+        "entries",
+        "streams",
+        "domains",
+        "mappedChannels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "streams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "domains": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mappedChannels": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channelId",
+          "mediaType",
+          "name",
+          "hasSource",
+          "streamCount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "mediaType": {
+            "enum": [
+              "tv",
+              "radio"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "hasSource": {
+            "type": "boolean"
+          },
+          "streamCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "best": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "protocol": {
+                "type": "string"
+              },
+              "quality": {
+                "type": "string"
+              },
+              "codec": {
+                "type": "string"
+              }
+            }
+          },
+          "lastSeen": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "byStatus"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byStatus": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "suspect": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dead": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "blocked": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

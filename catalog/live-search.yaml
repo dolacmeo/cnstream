@@ -1,0 +1,91 @@
+schema: cnstream/live-search/v1
+updated: "2026-12-04"
+note: 直播平台「频道搜索」与浏览器实测结论。注意：catalog/live-platforms.yaml 由 scripts/live_platforms.py 全量重生成，手工段落勿写入该文件。
+
+channel_search:
+  bilibili:
+    status: verified
+    api: "https://api.bilibili.com/x/web-interface/wbi/search/type?search_type=live&keyword=<kw>&page=1&page_size=20"
+    signing: "wbi: nav→wbi_img(img/sub)→mixinKeyEncTab 取 32 位 mixin→md5(排序参数+wts+mixin)=w_rid"
+    sample: "keyword=游戏 → result.live_room 20 条 + live_user 6 条，code=0"
+  cc:
+    status: verified
+    api: "https://cc.163.com/search/anchor/?page=1&size=30&query=<kw>"
+    sample: "query=游戏 → webcc_anchor.result 30 条（uid/nickname），count 10221"
+  yy:
+    status: verified
+    api: "https://www.yy.com/apiSearch/doSearch.json?q=<kw>&t=120&n=1&s=0"
+    sample: "q=游戏 → docs[] 16 条（ssid/liveOn）"
+  douyu:
+    status: verified
+    api: "https://www.douyu.com/japi/search/api/getSearchRec?kw=<kw>"
+    sample: "kw=游戏 → data.roomResult[] 7 条（rid/nickName/isLive）"
+  huya:
+    status: verified-browser-dom
+    page: "https://www.huya.com/search?k=<kw>"
+    note: "搜索结果客户端渲染，静态 HTML 0 房号；ego 读 DOM 的 a[href*=huya.com/<rid>] 得 10+ 房号，880351 走 profileRoom 得 200+FLV；cache1min 只给热词(getHotword)，do=search 返回整页 HTML"
+  acfun:
+    status: pending
+    note: "搜索页无 search XHR；live.acfun.cn/api/search 404；api.channel.acfun.cn ConnectError"
+  kuaishou:
+    status: pending
+    note: "live_api/liveroom/search 404；搜索页无 XHR"
+  laifeng:
+    status: pending
+    note: "GBK 搜索页无 XHR；yapi 搜索接口未定位"
+  inke:
+    status: pending
+    note: "webapi.busi.inke.cn/web/search 返回 illegal request（需签名头）"
+  douyin:
+    status: login-gated-documented
+    note: "a_bogus 已实现（scripts/ab_sign.py）+ msToken；general/search/single、live/search、search/item 三个端点均恒返回 status_code=2483「请先登录，再继续搜索吧」；ego 浏览器 douyin.com 亦为未登录、搜索页 0 直播链接"
+    vendored_login: "scripts/vendor/douyin_login.py（上游 Youhai020616/douyin，Playwright 扫码登录；按项目策略不接入、采样脚本不导入）"
+
+search_impl:
+  script: "scripts/live_search.py"
+  verified: [bilibili, cc, yy, douyu]
+  browser_dom: [huya]
+  login_gated: [douyin]
+  run: "python scripts/live_search.py 游戏"
+  measured: "bilibili 20 / cc 30 / yy 16 / douyu 7"
+
+planned_platforms:
+  migu:
+    name: "咪咕体育"
+    status: verified
+    enumerate: "https://v0-sc.miguvideo.com/vms-match/v6/staticcache/basic/match-list/normal-match-list/0/all/default/1/miguvideo（按 matchStatus=1 过滤进行中）"
+    resolve: "basic-data/<mgdbId>/miguvideo → pId → https://play.miguvideo.com/playurl/v1/play/playurl → urlInfo.url → 追加 ddCalcu"
+    signing: "salt=1230024；sign=md5(md5(timestamp+pid+26000370)+ 固定后缀 3ce941cc3cbc40528bfd1c64f9fdf6c0migu0123)；ddCalcu=puData 间隔位交织（words=v,a,0,a; thirdReplaceIndex=6）+ 后缀 &sv=10004&ct=android"
+    headers: "AppVersion=2600037000, TerminalId=android, X-UP-CLIENT-CHANNEL-ID=2600037000-99000-200300220100002, appCode=miguvideo_default_android"
+    note: "无需登录、无需 WASM；实测 code=200 rid=SUCCESS，取流 1KB 读到 FLV 头。算法来自 develop202/migu_video 与 akiralereal/iptv 的 extractors/migu"
+    oss_refs:
+      - "develop202/migu_video utils/androidURL.js + utils/ddCalcuURL.js（salt/sign + ddCalcu 交错算法）"
+      - "akiralereal/iptv extractors/migu/{androidURL,resolve,ddCalcuURL}.js（同算法，模块化版本）"
+      - "zhmzjj310144/migu-sports（纯 m3u 播放列表仓库，无算法）"
+    source: "scripts/live_platforms.py :: migu（自实现；常量运行时从上游 ddCalcuURL.js 解析，不落盘）"
+  huajiao:
+    name: "花椒直播"
+    status: excluded-no-web-entry
+    resolve: "https://h.huajiao.com/api/getFeedInfo?sid=<ts>&liveid=<rid> → data.live.main"
+    note: "首页/热门/榜单/房间页(/l/<id>) 全部返回 12KB 壳；h.huajiao.com/api/getFeedInfo 返回 0 字节；api/papi.huajiao.com ConnectError；Electron 直播伴侣 3.1.42（396MB）不实际"
+    oss_refs:
+      - "LifeActor/ykdl ykdl/extractors/huajiao/live.py（需房间页含 \"sn\"/\"channel\"，实测页面无此字段；取流走 g2.live.360.cn/liveplay）"
+    conclusion: "房间页是 12KB SPA 壳，拿不到 sn/channel，ykdl 路线同样失效；用户已决定不做"
+    source: "real-url/huajiao.py"
+
+  momo: {name: 陌陌直播, status: excluded-no-oss, note: "GitHub 代码搜索无实现；live.immomo.com 首页 12KB 无 roomid", checked: "2026-12-04"}
+  sixroom: {name: 六间房(6.cn), status: non-standard-protocol, enumerate: "v.6.cn 首页 \"rid\"（实测 670352/671254/671483…）", resolve: "v.6.cn/<rid> → flvtitle v<uid>-<tail> → rio.6rooms.com/live/?s=<uid> → watchip", note: "wlive.6rooms.com 下 palylist/playlist/httpflv 全部 404；ego 实测播放器为 blob(MSE) + liveinfo.6rooms.com/socket，不走标准 HLS/FLV", source: "wbt5/real-url :: v6cn.py（同路径已失效）"}
+  qixiu: {name: 奇秀(爱奇艺), status: no-oss, note: "real-url/qixiu.py 已 404；未找到其它实现", checked: "2026-12-04"}
+  showself: {name: 秀色直播, status: verified, enumerate: "www.showself.com/json/CommonRooms.json（实测 7139881/7142806/7148359）", resolve: "visitor 票据 → POST service.showself.com/v2/rooms/<rid>/members，_ajaxData1=md5(排序参数+sh0wselfh5) → roomInfo.anchor[0].media_url", note: "匿名访客票据即可，无需登录；1KB 校验读到 FLV 头，已接入 scripts/live_platforms.py", source: "scripts/live_platforms.py :: showself（参考 real-url/showself.py）"}
+  ppsport: {name: PP体育/苏宁体育, status: login-or-paid, resolve: "sportlive.suning.com/.../section.do?sectionId=<id> → oneplay.api.pptv.com/ups-service/play（DES3+RSA 加密参数）", note: "section.do 需真实 sectionId；自研流程已跑通到 oneplay 接口（sectionid=184978 返回 liveFlag=2 无录像条目）；sports.pptv.com 页面不再暴露 sectionid，缺在线样本，故未 verified", source: "scripts/live_sports.py :: pptv_stream（自研实现，借鉴公开调用链方法；无逐字拷贝）"}
+  sports_iqiyi: {name: 爱奇艺体育, status: login-or-paid, resolve: "live.video.iqiyi.com<b36 解码路径>?vf=<md5(qpid+getTime()+uid)>", note: "base36→qpid 折叠解码已实现（gwbgbfbgc3 → 120535480141087）；请求需站点 JS 的 cmd5x 生成 vf，未伪造签名，故未 verified", source: "scripts/live_sports.py :: iqiyi_qpid/iqiyi_probe（自研实现）"}
+
+migu_live_channels:
+  source: "bowin6699/migu-live（MIT） + 频道清单 YanG-1989/m3u"
+  status: verified-42
+  updated: "2026-12-04"
+  technique: "gslbserv.itv.cmvideo.cn 出 302 → heidong.cdn.cmvideo.cn 已下线（DNS 黑洞 1.1.1.2）→ 换主机为 cache.ott.fifalive.itv.cmvideo.cn，路径与 AuthInfo 原样保留"
+  list: "catalog/migu-channels.json"
+  collectors: ["scripts/collect_migu_channels.py", "scripts/gen_migu_m3u.py"]
+  measured: "42/42 通过，每路 3 个分片；睛彩 4 + 咪咕直播 1-36 + 4K-1/4K-2"
+  caveat: "AuthInfo 分钟级失效，只能现取现用；尚未接入 collect.py 入库管道"

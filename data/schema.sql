@@ -1,0 +1,206 @@
+-- CNStream 数据结构 v1（SQLite）。权威定义；JSON 产物字段与之对应。
+-- 约定：时间一律 ISO 8601 带时区；缺失用 NULL，不用空串；多值用 JSON 数组文本。
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+
+-- 源目录：一条记录 = 一个清单/接口（不是一条流）
+CREATE TABLE IF NOT EXISTS source (
+  source_id     TEXT PRIMARY KEY,
+  name          TEXT NOT NULL,
+  url           TEXT NOT NULL,
+  type          TEXT NOT NULL CHECK (type IN ('iptv','radio','vod','live','music')),
+  kind          TEXT NOT NULL CHECK (kind IN ('m3u','txt','pls','tvbox','maccms','html','json')),
+  origin        TEXT NOT NULL CHECK (origin IN ('official','commercial','community','personal')),
+  priority      TEXT NOT NULL CHECK (priority IN ('p1','p2','p3','p4')),
+  license       TEXT NOT NULL DEFAULT 'unknown',
+  robots        TEXT NOT NULL DEFAULT 'respect' CHECK (robots IN ('respect','ignore')),
+  enabled       INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0,1)),
+  scope_hint    TEXT,
+  expect_format TEXT,
+  added_at      TEXT NOT NULL,              -- 录入时间（本项目首次登记该源的时点）
+  last_fetch_at TEXT,
+  last_ok_at    TEXT,                       -- 最后可用时间（拉取成功且解析出条目）
+  last_status   TEXT,
+  note          TEXT
+);
+
+-- 一次运行（用于可复现与 diff）
+CREATE TABLE IF NOT EXISTS run (
+  run_id        TEXT PRIMARY KEY,
+  started_at    TEXT NOT NULL,
+  finished_at   TEXT,
+  node          TEXT,
+  egress_region TEXT,
+  code_version  TEXT,
+  stats         TEXT
+);
+
+-- 抓取记录：每个 run 每个 source 一条，含快照路径与哈希
+CREATE TABLE IF NOT EXISTS fetch (
+  run_id      TEXT NOT NULL REFERENCES run(run_id),
+  source_id   TEXT NOT NULL REFERENCES source(source_id),
+  status      TEXT NOT NULL CHECK (status IN ('ok','http_error','timeout','parse_error','skipped')),
+  http_status INTEGER,
+  bytes       INTEGER,
+  sha256      TEXT,
+  raw_path    TEXT,
+  ttfb_ms     INTEGER,
+  fetched_at  TEXT NOT NULL,
+  error_class TEXT,
+  error_note  TEXT,
+  PRIMARY KEY (run_id, source_id)
+);
+
+-- 原始条目：解析后、去重前，保留原文便于回溯
+CREATE TABLE IF NOT EXISTS entry (
+  entry_id       TEXT PRIMARY KEY,      -- sha1(source_id|run_id|seq)[:16]
+  run_id         TEXT NOT NULL REFERENCES run(run_id),
+  source_id      TEXT NOT NULL REFERENCES source(source_id),
+  seq            INTEGER NOT NULL,
+  name           TEXT,
+  name_norm      TEXT,
+  url_raw        TEXT,
+  group_declared TEXT,
+  tvg_id         TEXT,
+  extinf         TEXT,
+  tags           TEXT,                  -- JSON 数组
+  created_at     TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_entry_source ON entry(source_id, run_id);
+CREATE INDEX IF NOT EXISTS idx_entry_name   ON entry(name_norm);
+
+-- 域名表：独立列表，健康状态决定其下所有源的可信度
+CREATE TABLE IF NOT EXISTS domain (
+  domain            TEXT PRIMARY KEY,
+  first_seen        TEXT NOT NULL,
+  last_seen         TEXT NOT NULL,
+  status            TEXT NOT NULL DEFAULT 'active'
+                    CHECK (status IN ('active','suspect','dead','blocked')),
+  status_changed_at TEXT NOT NULL,
+  last_ok_at        TEXT,
+  last_fail_at      TEXT,
+  fail_streak_days  INTEGER NOT NULL DEFAULT 0,
+  official          INTEGER NOT NULL DEFAULT 0 CHECK (official IN (0,1)),
+  org_guess         TEXT,
+  stream_count      INTEGER NOT NULL DEFAULT 0,
+  source_count      INTEGER NOT NULL DEFAULT 0,
+  note              TEXT
+);
+
+-- 逐次检查：只有 authoritative=1 的地区参与状态判定
+CREATE TABLE IF NOT EXISTS domain_check (
+  domain        TEXT NOT NULL REFERENCES domain(domain),
+  checked_at    TEXT NOT NULL,
+  region        TEXT NOT NULL CHECK (region IN ('cn','overseas')),
+  authoritative INTEGER NOT NULL DEFAULT 0 CHECK (authoritative IN (0,1)),
+  ok            INTEGER NOT NULL CHECK (ok IN (0,1)),
+  dns_ok        INTEGER,
+  http_status   INTEGER,
+  ttfb_ms       INTEGER,
+  error_class   TEXT,
+  PRIMARY KEY (domain, checked_at, region)
+);
+
+-- 状态变更留痕（可审计、可申诉）
+CREATE TABLE IF NOT EXISTS domain_event (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  domain      TEXT NOT NULL,
+  at          TEXT NOT NULL,
+  from_status TEXT,
+  to_status   TEXT NOT NULL,
+  reason      TEXT,
+  evidence    TEXT
+);
+
+-- 人工黑名单：与自动 dead 区分，永不自动恢复
+CREATE TABLE IF NOT EXISTS domain_blacklist (
+  domain    TEXT PRIMARY KEY REFERENCES domain(domain),
+  reason    TEXT NOT NULL,
+  added_at  TEXT NOT NULL,
+  added_by  TEXT,
+  until     TEXT,
+  note      TEXT
+);
+
+-- 统一流表：去重后的地址记录
+CREATE TABLE IF NOT EXISTS stream (
+  stream_key  TEXT PRIMARY KEY,          -- sha1(scheme|host|path|norm_query)[:16]
+  url_norm    TEXT NOT NULL,
+  url_example TEXT NOT NULL,
+  scheme      TEXT NOT NULL,
+  host        TEXT NOT NULL,
+  domain      TEXT NOT NULL,
+  port        INTEGER,
+  path        TEXT NOT NULL,
+  query_norm  TEXT,
+  type        TEXT NOT NULL CHECK (type IN ('iptv','radio','vod','live','music')),
+  scope       TEXT CHECK (scope IN ('national','province','city','county','hmt','overseas')),
+  protocol    TEXT CHECK (protocol IN ('hls','http-flv','mpegts','dash','mp3','aac','ogg','rtmp','unknown') OR protocol IS NULL),
+  codec       TEXT CHECK (codec IN ('h264','h265','avs3','mpeg2','aac','mp3','ac3','eac3','opus','unknown') OR codec IS NULL),
+  quality     TEXT CHECK (quality IN ('sd','hd','fhd','uhd4k','uhd8k','unknown') OR quality IS NULL),
+  tags        TEXT,                      -- JSON 数组
+  first_seen  TEXT NOT NULL,
+  last_seen   TEXT NOT NULL,
+  last_ok_at  TEXT,                       -- 最后可用时间（最近一次采集到且校验通过）
+  origin_rank INTEGER NOT NULL DEFAULT 4 CHECK (origin_rank BETWEEN 1 AND 4),
+  official_corroborated INTEGER NOT NULL DEFAULT 0 CHECK (official_corroborated IN (0,1)),
+  source_count INTEGER NOT NULL DEFAULT 1,
+  note        TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_stream_domain ON stream(domain);
+
+-- 地址 × 来源（多对多）：provenance 链
+CREATE TABLE IF NOT EXISTS stream_source (
+  stream_key TEXT NOT NULL REFERENCES stream(stream_key),
+  source_id  TEXT NOT NULL REFERENCES source(source_id),
+  first_seen TEXT NOT NULL,
+  last_seen  TEXT NOT NULL,
+  last_ok_at TEXT,
+  entry_count INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (stream_key, source_id)
+);
+
+-- 地址 → 锚点频道（未命中不写这里，进 unmatched）
+CREATE TABLE IF NOT EXISTS stream_channel (
+  stream_key TEXT NOT NULL,
+  channel_id TEXT NOT NULL,              -- cnrtinfos id
+  media_type TEXT NOT NULL CHECK (media_type IN ('tv','radio')),
+  evidence   TEXT NOT NULL,              -- id-equal / name / alias / name-norm / contain / fuzzy
+  score      REAL NOT NULL CHECK (score >= 0 AND score <= 1),
+  mapped_at  TEXT NOT NULL,
+  PRIMARY KEY (stream_key, channel_id)
+);
+
+-- 未映射条目（回流锚点的线索）
+CREATE TABLE IF NOT EXISTS unmatched (
+  source_id  TEXT NOT NULL,
+  name_norm  TEXT NOT NULL,
+  media_hint TEXT,
+  count      INTEGER NOT NULL DEFAULT 1,
+  first_seen TEXT NOT NULL,
+  last_seen  TEXT NOT NULL,
+  PRIMARY KEY (source_id, name_norm)
+);
+
+-- 点播接口：只存元信息，结构里没有播放地址字段
+CREATE TABLE IF NOT EXISTS vod_site (
+  source_id   TEXT PRIMARY KEY REFERENCES source(source_id),
+  api_base    TEXT NOT NULL,
+  classes     TEXT,                      -- JSON 分类树
+  total       INTEGER,
+  last_update TEXT,
+  checked_at  TEXT,
+  last_ok_at  TEXT,                       -- 最后可用时间（接口最近一次取到数据）
+  status      TEXT,
+  note        TEXT
+);
+
+-- 派生视图：带域名健康状态的有效性快照
+CREATE VIEW IF NOT EXISTS v_stream_domain AS
+SELECT s.stream_key, s.type, s.protocol, s.domain, s.url_norm,
+       d.status AS domain_status, d.fail_streak_days, d.last_ok_at
+FROM stream s LEFT JOIN domain d ON d.domain = s.domain;
+
+INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', 'cnstream/db/v1');

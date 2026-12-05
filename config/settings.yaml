@@ -1,0 +1,34 @@
+schema: cnstream/settings/v1
+updated: "2026-12-04"
+
+fetch:
+  user_agent: cnstream/0.1 (+https://github.com/dolacmeo/cnstream)
+  timeout_s: 20
+  retries: 3
+  backoff_s: [2, 8, 30]
+  per_host_concurrency: 2
+  per_host_rps: 5
+  global_concurrency: 50
+  cache_days: 7
+  respect_robots: true
+  follow_redirects: 3
+
+domain:
+  # 只有这个地区的检查参与状态判定；其它地区仅记录对照
+  authoritative_region: cn
+  check_interval_hours: 24
+  # 用户口径：连续 1 周不在线 → 存疑；连续 2 周 → 失效
+  suspect_after_days: 7
+  dead_after_days: 14
+  sample_urls_per_domain: 3
+  recover_on_any_ok: true
+  blocked_never_auto_recover: true
+
+probe:            # 阶段二才启用
+  enabled: false
+  levels: [p0]
+
+emit:
+  private_keep_days: 7
+  public_zero_url: true
+  write_tmp_then_swap: true

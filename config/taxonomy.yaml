@@ -1,0 +1,203 @@
+schema: cnstream/taxonomy/v1
+version: 1
+updated: "2026-12-04"
+note: 全部枚举一旦落库即校验；新增取值必须升 version 并写迁移说明。
+
+# ── 一、维度枚举（每条源 / 每条流都要能定位到这十个维度）
+enums:
+  type: [iptv, radio, vod, live, music]
+  kind: [m3u, txt, pls, tvbox, maccms, html, json]
+  origin: [official, commercial, community, personal]
+  priority: [p1, p2, p3, p4]
+  scope: [national, province, city, county, hmt, overseas]
+  gate: [public, keyed, private]
+  lifecycle: [stable, short, event]
+  protocol: [hls, http-flv, mpegts, dash, mp3, aac, ogg, rtmp, rtsp, unknown]
+  codec: [h264, h265, avs3, mpeg2, aac, mp3, ac3, eac3, opus, unknown]
+  quality: [sd, hd, fhd, uhd4k, uhd8k, unknown]
+  domain_status: [active, suspect, dead, blocked]
+  tag_origin: [declared, inferred, curated, anchor]
+
+# ── 二、内容标签（直播源类别，多值；前缀即族）
+tag_families:
+  category:
+    - {key: category/cctv,      label: 央视}
+    - {key: category/weishi,    label: 卫视}
+    - {key: category/province,  label: 省级地面}
+    - {key: category/city,      label: 城市/市县级}
+    - {key: category/hmt,       label: 港澳台}
+    - {key: category/news,      label: 新闻}
+    - {key: category/finance,   label: 财经}
+    - {key: category/sports,    label: 体育}
+    - {key: category/movie,     label: 影视（综合）}
+    - {key: category/film,      label: 电影}
+    - {key: category/series,    label: 剧集/电视剧}
+    - {key: category/anime,     label: 动漫/番剧}
+    - {key: category/variety,   label: 综艺}
+    - {key: category/short-drama, label: 短剧/微短剧}
+    - {key: category/music,     label: 音乐}
+    - {key: category/kids,      label: 少儿}
+    - {key: category/doc,       label: 纪录}
+    - {key: category/opera,     label: 戏曲}
+    - {key: category/edu,       label: 教育}
+    - {key: category/religion,  label: 宗教}
+    - {key: category/shopping,  label: 购物}
+    - {key: category/local-life,label: 生活/区县}
+    - {key: category/test,      label: 测试/占位}
+    - {key: category/unknown,   label: 未分类}
+  band:
+    - {key: band/fm,   label: FM}
+    - {key: band/am,   label: AM}
+    - {key: band/dab,  label: 数字广播}
+  platform:
+    - {key: platform/bilibili, label: 哔哩哔哩}
+    - {key: platform/huya,     label: 虎牙}
+    - {key: platform/douyu,    label: 斗鱼}
+    - {key: platform/acfun,    label: AcFun}
+    - {key: platform/iqiyi,    label: 爱奇艺}
+    - {key: platform/tencent,  label: 腾讯视频}
+    - {key: platform/youku,    label: 优酷}
+    - {key: platform/mgtv,     label: 芒果TV}
+    - {key: platform/ixigua,   label: 西瓜视频}
+    - {key: platform/hongguo,  label: 红果短剧}
+    - {key: platform/hema,     label: 河马剧场}
+  feature:
+    - {key: feature/4k,      label: 4K}
+    - {key: feature/8k,      label: 8K}
+    - {key: feature/hevc,    label: H.265}
+    - {key: feature/ipv6, label: IPv6}
+    - {key: feature/encrypted, label: 加密流}
+    - {key: feature/signed,  label: 带签名}
+    - {key: feature/endlist, label: 点播伪装直播}
+    - {key: feature/paid,    label: 付费内容}
+    - {key: feature/vip,     label: 会员专享}
+
+# ── 三、源自带分组 → 标准标签（declared 层）
+group_alias:
+  央视频道: [category/cctv]
+  央视: [category/cctv]
+  卫视频道: [category/weishi]
+  卫视: [category/weishi]
+  地方频道: [category/province]
+  地方台: [category/province]
+  城市频道: [category/city]
+  港澳台: [category/hmt]
+  新闻: [category/news]
+  财经: [category/finance]
+  体育: [category/sports]
+  影视: [category/movie]
+  电影: [category/film]
+  电视剧: [category/series]
+  剧集: [category/series]
+  动漫: [category/anime]
+  番剧: [category/anime]
+  综艺: [category/variety]
+  短剧: [category/short-drama]
+  微短剧: [category/short-drama]
+  竖屏剧: [category/short-drama]
+  音乐: [category/music]
+  少儿: [category/kids]
+  纪录: [category/doc]
+  戏曲: [category/opera]
+  教育: [category/edu]
+  宗教: [category/religion]
+  购物: [category/shopping]
+  广播: [band/fm]
+  电台: [category/unknown]
+  bilibili: [platform/bilibili]
+  huya: [platform/huya]
+  douyu: [platform/douyu]
+  acfun: [platform/acfun]
+
+# ── 四、推断规则（inferred 层；declared 命中时不覆盖，只补充）
+rules:
+  - when: {name_regex: '(?i)cctv[-_ ]?0*(\d+)|央视|中央'}
+    add: [category/cctv]
+  - when: {name_regex: '卫视'}
+    add: [category/weishi]
+  - when: {name_regex: '港澳台|TVB|翡翠|澳广|公视|华视|中天|东森|民视|NOW'}
+    add: [category/hmt]
+  - when: {name_regex: '(?i)fm\s*\d{2,3}(\.\d)?|调频'}
+    add: [band/fm]
+  - when: {name_regex: '(?i)am\s*\d{3,4}'}
+    add: [band/am]
+  - when: {name_regex: '(?i)4k'}
+    add: [feature/4k]
+  - when: {name_regex: '(?i)8k'}
+    add: [feature/8k]
+  - when: {name_regex: '测试|test|占位'}
+    add: [category/test]
+  - when: {name_regex: '新闻|资讯|NEWS'}
+    add: [category/news]
+  - when: {name_regex: '财经|经济|证券|股市'}
+    add: [category/finance]
+  - when: {name_regex: '体育|赛事|足球|篮球|体育赛事'}
+    add: [category/sports]
+  - when: {name_regex: '电影|影视|剧场|影院|电视剧|佳片'}
+    add: [category/movie]
+  - when: {name_regex: '音乐|MV|演唱会'}
+    add: [category/music]
+  - when: {name_regex: '少儿|卡通|动画|儿童'}
+    add: [category/kids]
+  - when: {name_regex: '纪录|纪实|探索|人文'}
+    add: [category/doc]
+  - when: {name_regex: '戏曲|戏剧|评书|相声'}
+    add: [category/opera]
+  - when: {name_regex: '教育|教学|课堂|公开课'}
+    add: [category/edu]
+  - when: {name_regex: '购物|商城|电视购物'}
+    add: [category/shopping]
+  - when: {name_regex: '(?i)ipv6|\[ipv6\]|「ipv6」'}
+    add: [feature/ipv6]
+  - when: {name_regex: '加密|encrypted'}
+    add: [feature/encrypted]
+  - when: {name_regex: '(?i)^cctv|cgtn|cctv[- ]'}
+    add: [category/cctv]
+  - when: {name_regex: '(?i)satellite tv|卫星电视'}
+    add: [category/weishi, category/province]
+  - when: {name_regex: '(?i)\bnews\b'}
+    add: [category/news]
+  - when: {name_regex: '(?i)sport|football|soccer|basketball|golf|tennis|olympic'}
+    add: [category/sports]
+  - when: {name_regex: '(?i)movie|film|cinema|theater|theatre|drama|series'}
+    add: [category/movie]
+  - when: {name_regex: '(?i)music'}
+    add: [category/music]
+  - when: {name_regex: '(?i)kids|children|cartoon|anime'}
+    add: [category/kids]
+  - when: {name_regex: '(?i)documentary|culture|history|geography|travel|explore'}
+    add: [category/doc]
+  - when: {name_regex: '(?i)finance|business|economy|stock'}
+    add: [category/finance]
+  - when: {name_regex: '(?i)education|edu\b|learning'}
+    add: [category/edu]
+  - when: {name_regex: '(?i)shopping'}
+    add: [category/shopping]
+  - when: {name_regex: '(?i)^(china|chinese|cn)\b'}
+    add: [category/unknown]
+  - when: {url_regex: '^(rtmp|rtsp)://'}
+    set: {protocol: rtmp}
+  - when: {url_regex: '\.m3u8($|\?)'}
+    set: {protocol: hls}
+  - when: {url_regex: '\.flv($|\?)'}
+    set: {protocol: http-flv}
+  - when: {url_regex: '\.mp3($|\?)'}
+    set: {protocol: mp3}
+  - when: {url_regex: '\.aac($|\?)'}
+    set: {protocol: aac}
+  - when: {url_regex: '\.ogg($|\?)'}
+    set: {protocol: ogg}
+  - when: {url_regex: '/live/|:8080/'}
+    set: {protocol: mpegts}
+
+
+# ── 五、可信度优先级（高→低）：curated > declared > inferred
+# anchor = 命中锚点频道后取其 category 字段（比名称规则可靠）
+tag_precedence: [curated, anchor, declared, inferred]
+
+# ── 六、域名状态机（阈值见 config/settings.yaml）
+domain_state_machine:
+  active:  {on_fail_days_gte: 7,  to: suspect}
+  suspect: {on_fail_days_gte: 14, to: dead, on_any_ok: active}
+  dead:    {on_any_ok: active, on_manual: blocked}
+  blocked: {desc: 人工拉黑，任何成功检查都不自动恢复}

@@ -1,0 +1,7 @@
+# 10 · filter —— 入库前直接丢弃的条目（红线：专网 / 组播 / 境外）
+kind: filter
+drop_private_ip: true
+drop_multicast: true
+drop_foreign: true
+drop_hosts: []
+name_deny: []

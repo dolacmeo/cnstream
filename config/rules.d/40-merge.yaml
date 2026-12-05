@@ -1,0 +1,10 @@
+# 40 · merge —— 去重、排序与每频道 TopN；权重之和必须为 1（docs/pipeline.md §3.5）
+kind: merge
+channel_top_n: 5
+weights:
+  success_rate: 0.35
+  stability_days: 0.20
+  codec_bonus: 0.15
+  bitrate_norm: 0.15
+  latency_norm: 0.10
+  geo_bonus: 0.05

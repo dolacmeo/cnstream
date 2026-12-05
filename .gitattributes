@@ -1,0 +1,8 @@
+# 统一 LF，避免 Windows 检出/编辑把整文件改成 CRLF（2026-12-05）
+* text=auto eol=lf
+*.db binary
+*.db-wal binary
+*.db-shm binary
+*.png binary
+*.jpg binary
+*.ico binary

@@ -1,0 +1,432 @@
+{
+  "$defs": {
+    "DomainSchedule": {
+      "additionalProperties": false,
+      "description": "Domain lifecycle.",
+      "properties": {
+        "check": {
+          "default": "24h",
+          "description": "Check interval.",
+          "type": "string"
+        },
+        "dead_after_days": {
+          "default": 14,
+          "description": "Days unreachable before dead.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suspect_after_days": {
+          "default": 7,
+          "description": "Days unreachable before suspect.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "FetchSchedule": {
+      "additionalProperties": false,
+      "description": "Fetch intervals as strings such as \"6h\".",
+      "properties": {
+        "iptv": {
+          "default": "6h",
+          "description": "IPTV lists.",
+          "type": "string"
+        },
+        "radio": {
+          "default": "24h",
+          "description": "Radio lists.",
+          "type": "string"
+        },
+        "vod": {
+          "default": "24h",
+          "description": "VOD site metadata.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ForwardLimits": {
+      "additionalProperties": false,
+      "description": "Forwarding limits.",
+      "properties": {
+        "max_concurrency": {
+          "default": 64,
+          "description": "Max concurrent upstream requests.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "per_domain_rps": {
+          "default": 5.0,
+          "description": "Requests per second per upstream domain.",
+          "format": "double",
+          "type": "number"
+        },
+        "upstream_timeout_secs": {
+          "default": 15,
+          "description": "Upstream timeout in seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ProbeSchedule": {
+      "additionalProperties": false,
+      "description": "Probe intervals.",
+      "properties": {
+        "iptv": {
+          "default": "6h",
+          "description": "TV streams.",
+          "type": "string"
+        },
+        "radio": {
+          "default": "24h",
+          "description": "Radio streams.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ScoreWeights": {
+      "additionalProperties": false,
+      "description": "Scoring weights (see docs/pipeline.md 3.5).",
+      "properties": {
+        "bitrate_norm": {
+          "description": "Bitrate (log normalised).",
+          "format": "double",
+          "type": "number"
+        },
+        "codec_bonus": {
+          "description": "Browser-playable codec bonus.",
+          "format": "double",
+          "type": "number"
+        },
+        "geo_bonus": {
+          "description": "Same province / network as the prober.",
+          "format": "double",
+          "type": "number"
+        },
+        "latency_norm": {
+          "description": "First-byte latency.",
+          "format": "double",
+          "type": "number"
+        },
+        "stability_days": {
+          "description": "Consecutive stable days (normalised).",
+          "format": "double",
+          "type": "number"
+        },
+        "success_rate": {
+          "description": "7-day success rate.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "success_rate",
+        "stability_days",
+        "codec_bonus",
+        "bitrate_norm",
+        "latency_norm",
+        "geo_bonus"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Every rule document. The \"kind\" tag selects the variant.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "Drop entries that must never enter the database.",
+      "properties": {
+        "drop_foreign": {
+          "default": true,
+          "description": "Drop overseas-only sources.",
+          "type": "boolean"
+        },
+        "drop_hosts": {
+          "default": [],
+          "description": "Hosts to drop outright.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "drop_multicast": {
+          "default": true,
+          "description": "Drop multicast (239.x etc.).",
+          "type": "boolean"
+        },
+        "drop_private_ip": {
+          "default": true,
+          "description": "Drop loopback / private addresses.",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "filter",
+          "type": "string"
+        },
+        "name_deny": {
+          "default": [],
+          "description": "Name substrings that mark an entry as unwanted.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Name normalisation applied before matching.",
+      "properties": {
+        "kind": {
+          "const": "normalize",
+          "type": "string"
+        },
+        "strip_noise": {
+          "default": [
+            "高清",
+            "超清",
+            "蓝光",
+            "标清",
+            "纯净",
+            "HD",
+            "FHD",
+            "4K",
+            "8K",
+            "直播",
+            "频道"
+          ],
+          "description": "Substrings removed from names before matching (quality words, noise).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "to_simplified": {
+          "default": true,
+          "description": "Convert traditional to simplified Chinese before matching.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Channel matching thresholds.",
+      "properties": {
+        "frequency_disambiguation": {
+          "default": true,
+          "description": "Use frequency strings (FM88.4) to disambiguate radio matches.",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "mapping",
+          "type": "string"
+        },
+        "min_fuzzy_score": {
+          "default": 0.86,
+          "description": "Minimum 2-gram similarity to accept a fuzzy match.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Deduplication, ordering and TopN.",
+      "properties": {
+        "channel_top_n": {
+          "default": 5,
+          "description": "Max sources kept per channel.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "merge",
+          "type": "string"
+        },
+        "weights": {
+          "$ref": "#/$defs/ScoreWeights",
+          "default": {
+            "bitrate_norm": 0.15,
+            "codec_bonus": 0.15,
+            "geo_bonus": 0.05,
+            "latency_norm": 0.1,
+            "stability_days": 0.2,
+            "success_rate": 0.35
+          },
+          "description": "Score weights."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Playlist rendering.",
+      "properties": {
+        "include_groups": {
+          "default": [],
+          "description": "Keep only these groups (empty = all).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "playlist",
+          "type": "string"
+        },
+        "top_per_channel": {
+          "default": 5,
+          "description": "Sources per channel written into playlists.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tvg_logo": {
+          "default": true,
+          "description": "Emit tvg-logo attributes.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Media forwarding policy for /p/.",
+      "properties": {
+        "allow_domains": {
+          "default": [
+            "*"
+          ],
+          "description": "Upstream hosts allowed through /p/ ([\"*\"] = any public host).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "inject_referer": {
+          "default": false,
+          "description": "Must stay false: injecting Referer is a red line.",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "forward",
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/ForwardLimits",
+          "default": {
+            "max_concurrency": 64,
+            "per_domain_rps": 5.0,
+            "upstream_timeout_secs": 15
+          },
+          "description": "Limits."
+        },
+        "ports": {
+          "default": [
+            80,
+            443,
+            8080
+          ],
+          "description": "Upstream ports allowed through /p/.",
+          "items": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "signature_ttl_secs": {
+          "default": 86400,
+          "description": "Signed /p/ URL lifetime in seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "user_agent": {
+          "default": "cnstream/<version> (+https://github.com/dolacmeo/cnstream)",
+          "description": "User-Agent sent upstream; <version> is replaced at use time.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "How often each job runs.",
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/DomainSchedule",
+          "default": {
+            "check": "24h",
+            "dead_after_days": 14,
+            "suspect_after_days": 7
+          },
+          "description": "Domain lifecycle."
+        },
+        "egress": {
+          "default": "6h",
+          "description": "Egress self-check interval.",
+          "type": "string"
+        },
+        "fetch": {
+          "$ref": "#/$defs/FetchSchedule",
+          "default": {
+            "iptv": "6h",
+            "radio": "24h",
+            "vod": "24h"
+          },
+          "description": "Fetch intervals."
+        },
+        "kind": {
+          "const": "schedule",
+          "type": "string"
+        },
+        "probe": {
+          "$ref": "#/$defs/ProbeSchedule",
+          "default": {
+            "iptv": "6h",
+            "radio": "24h"
+          },
+          "description": "Probe intervals."
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Rule"
+}

@@ -1,0 +1,4 @@
+# 30 · mapping —— 频道匹配阈值；广播用频率串二次校验
+kind: mapping
+min_fuzzy_score: 0.86
+frequency_disambiguation: true

@@ -1,0 +1,14 @@
+# 70 · schedule —— 分频调度；间隔写法如 15m / 6h / 1d
+kind: schedule
+fetch:
+  iptv: 6h
+  radio: 24h
+  vod: 24h
+probe:
+  radio: 24h
+  iptv: 6h
+domain:
+  check: 24h
+  suspect_after_days: 7
+  dead_after_days: 14
+egress: 6h

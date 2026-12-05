@@ -1,0 +1,302 @@
+[
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/广东iptv.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/广东iptv.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/福建移动iptv.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/福建移动iptv.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/上海电信iptv.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/上海电信iptv.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/湖南电信IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/湖南电信IPTV.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/浙江移动IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/浙江移动IPTV.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/上海电信iptv.m3u8",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/上海电信iptv.m3u8"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/北京移动IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/北京移动IPTV.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/四川成都电信IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/四川成都电信IPTV.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/山西太原联通组播IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/山西太原联通组播IPTV.m3u"
+ },
+ {
+  "q": "filename:iptv.m3u CCTV",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/平顶山学院教育网IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/平顶山学院教育网IPTV.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "cscenter/automatic-playlist-generation",
+  "path": "result.m3u",
+  "url": "https://github.com/cscenter/automatic-playlist-generation/blob/1e2ebff5c928abc3aee98a8f0024bd6f92ba273d/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "4yt1k/m3u-autoupdate",
+  "path": "output/ipv6/result.m3u",
+  "url": "https://github.com/4yt1k/m3u-autoupdate/blob/903e48cf6718ac43e3bd84b26501ff4abcc3db85/output/ipv6/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "4yt1k/m3u-autoupdate",
+  "path": "output/user_result.m3u",
+  "url": "https://github.com/4yt1k/m3u-autoupdate/blob/903e48cf6718ac43e3bd84b26501ff4abcc3db85/output/user_result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "4yt1k/m3u-autoupdate",
+  "path": "output/ipv4/result.m3u",
+  "url": "https://github.com/4yt1k/m3u-autoupdate/blob/903e48cf6718ac43e3bd84b26501ff4abcc3db85/output/ipv4/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "10000ge10000/Summer-Tv",
+  "path": "app/src/main/res/raw/user_result.m3u",
+  "url": "https://github.com/10000ge10000/Summer-Tv/blob/8014cc9a3f6c6ae42468deca8188d1f4e26fb956/app/src/main/res/raw/user_result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "junchao321/JunTV",
+  "path": "output/ipv4/result.m3u",
+  "url": "https://github.com/junchao321/JunTV/blob/13fd90f3710a24c7cb9119fb4c98cdce764be053/output/ipv4/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "adminouyang/231006",
+  "path": "py/TV/output/ipv4/result.m3u",
+  "url": "https://github.com/adminouyang/231006/blob/7b3759c314ec342da5c9c6f6eebd9dc86cffc817/py/TV/output/ipv4/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "adminouyang/231006",
+  "path": "py/优质源/output/ipv4/result.m3u",
+  "url": "https://github.com/adminouyang/231006/blob/7b3759c314ec342da5c9c6f6eebd9dc86cffc817/py/优质源/output/ipv4/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "vipxb/zhibo",
+  "path": "output/ipv6/result.m3u",
+  "url": "https://github.com/vipxb/zhibo/blob/b5ef18979b07d57a88f50808ae15245729c03320/output/ipv6/result.m3u"
+ },
+ {
+  "q": "filename:result.m3u EXTINF",
+  "repo": "CountOfGrubby/IPTVUpdateTool",
+  "path": "output/result.m3u",
+  "url": "https://github.com/CountOfGrubby/IPTVUpdateTool/blob/62f41e8a5ad902204b3d06b7223abff1a31ad60d/output/result.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/百视TV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/百视TV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "fanmingming/live",
+  "path": "tv/m3u/itv.m3u",
+  "url": "https://github.com/fanmingming/live/blob/8be5bd574cd7fa0f1f194593f065f44661020eae/tv/m3u/itv.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/广东iptv.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/广东iptv.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/重庆电信IPTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/重庆电信IPTV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/福建移动iptv.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/福建移动iptv.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "akiralereal/iptv",
+  "path": "IPTV.m3u",
+  "url": "https://github.com/akiralereal/iptv/blob/cebbd2c50bd88c930b8e7d09a7fcb7c4e45810f6/IPTV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "imDazui/Tvlist-awesome-m3u-m3u8",
+  "path": "m3u/CCTV.m3u",
+  "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8/blob/e2c4e42154a6726e76efad43188a61c6a61f11a8/m3u/CCTV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "hououinkami/AppleTV",
+  "path": "IPTV.m3u",
+  "url": "https://github.com/hououinkami/AppleTV/blob/3c1b06bd3929fd2fb5ac8795efbfb6c22a4e5d87/IPTV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "DangJin/awesome-iptv",
+  "path": "IPTV.m3u",
+  "url": "https://github.com/DangJin/awesome-iptv/blob/b182d7b00167a09ba5574c44e451293d6f542d62/IPTV.m3u"
+ },
+ {
+  "q": "EXTINF 卫视 filename:tv.m3u",
+  "repo": "wwb521/live",
+  "path": "tv.m3u",
+  "url": "https://github.com/wwb521/live/blob/d0b61e82f85871c57dca59d9c6803cab0e3838a2/tv.m3u"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "liangziq007/ALBB-YSTV",
+  "path": "live.txt",
+  "url": "https://github.com/liangziq007/ALBB-YSTV/blob/18f447de4e9fe1935773a36d9528b16c6c57b997/live.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "xzqcsa/ysc",
+  "path": "xzqzy/lib/live.txt",
+  "url": "https://github.com/xzqcsa/ysc/blob/19af99ad759d61eb9692ee99f2e0440c11cf45a5/xzqzy/lib/live.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "lwd461235458/Tvbox-Sin",
+  "path": "lives/lf_live.txt",
+  "url": "https://github.com/lwd461235458/Tvbox-Sin/blob/b6e2d3c6f4011adb96544853ad52f2b6d616db96/lives/lf_live.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "samhorse/samhorse.github.io",
+  "path": "tvblive.txt",
+  "url": "https://github.com/samhorse/samhorse.github.io/blob/d4d5cf1f4cbe66d6df04a514e95e8eef0aac81b2/tvblive.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "yhf3721a/live",
+  "path": "tv/m3u/live.txt",
+  "url": "https://github.com/yhf3721a/live/blob/d3b823f49b6c229029cdf33b8c739e01f81b6f45/tv/m3u/live.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "samhorse/CatVodTV",
+  "path": "smtlive.txt",
+  "url": "https://github.com/samhorse/CatVodTV/blob/d39cdcb26dac5d2b37b5ea51931fa2f6ca2be219/smtlive.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "samhorse/CatVodTV",
+  "path": "4gtvlive.txt",
+  "url": "https://github.com/samhorse/CatVodTV/blob/d39cdcb26dac5d2b37b5ea51931fa2f6ca2be219/4gtvlive.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "WillDawnlll/dotfiles",
+  "path": "tvbox/mylive.txt",
+  "url": "https://github.com/WillDawnlll/dotfiles/blob/3552657efec7dc346f9884151673750ec06ba1a1/tvbox/mylive.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "lorisffs/lanjing_live",
+  "path": "TVbox_Free/LIVE/Free/tvbox_live.txt",
+  "url": "https://github.com/lorisffs/lanjing_live/blob/8eb9500011d7799282e9222bb59ec0cdb695b25d/TVbox_Free/LIVE/Free/tvbox_live.txt"
+ },
+ {
+  "q": "filename:live.txt 直播源",
+  "repo": "terryllt/live_for_telecom",
+  "path": "live.txt",
+  "url": "https://github.com/terryllt/live_for_telecom/blob/e6b8d39a9b16ba75718767144b857b7ddde0bda1/live.txt"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "liu673cn/bug",
+  "path": "vod/xpg.json",
+  "url": "https://github.com/liu673cn/bug/blob/7820ab8e94f060401f791a646df760404276098e/vod/xpg.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "liu673cn/bug",
+  "path": "vod/m.json",
+  "url": "https://github.com/liu673cn/bug/blob/7820ab8e94f060401f791a646df760404276098e/vod/m.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "liu673cn/bug",
+  "path": "vod/701/meowcf.json",
+  "url": "https://github.com/liu673cn/bug/blob/7820ab8e94f060401f791a646df760404276098e/vod/701/meowcf.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "YuanHsing/freed",
+  "path": "ZY-Player/ZY-Player-PC.json",
+  "url": "https://github.com/YuanHsing/freed/blob/60de9d547b665f96f5939dc7d3d604729d6abff7/ZY-Player/ZY-Player-PC.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "Dong-learn9/TVBox-zyjk",
+  "path": "py/tvbox.json",
+  "url": "https://github.com/Dong-learn9/TVBox-zyjk/blob/adb3ff7df4e0465c23bdf62b2c9536de25c08db2/py/tvbox.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "liu673cn/bug",
+  "path": "vod/701/dc.json",
+  "url": "https://github.com/liu673cn/bug/blob/7820ab8e94f060401f791a646df760404276098e/vod/701/dc.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "YuanHsing/freed",
+  "path": "tv/searchUrl.json",
+  "url": "https://github.com/YuanHsing/freed/blob/60de9d547b665f96f5939dc7d3d604729d6abff7/tv/searchUrl.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "YuanHsing/freed",
+  "path": "ZY-Player/ZY-Player-PC2.json",
+  "url": "https://github.com/YuanHsing/freed/blob/60de9d547b665f96f5939dc7d3d604729d6abff7/ZY-Player/ZY-Player-PC2.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "YuanHsing/freed",
+  "path": "TVBox/meow.json",
+  "url": "https://github.com/YuanHsing/freed/blob/60de9d547b665f96f5939dc7d3d604729d6abff7/TVBox/meow.json"
+ },
+ {
+  "q": "maccms api.php/provide/vod filename:json",
+  "repo": "YuanHsing/freed",
+  "path": "tv/searchUrl2.json",
+  "url": "https://github.com/YuanHsing/freed/blob/60de9d547b665f96f5939dc7d3d604729d6abff7/tv/searchUrl2.json"
+ }
+]

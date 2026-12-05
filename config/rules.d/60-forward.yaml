@@ -1,0 +1,14 @@
+# 60 · forward —— /p/ 转发策略。inject_referer 必须为 false（红线：不伪造 Referer）
+# allow_domains 为 ["*"] 表示任意公网主机；私网 / 回环 / 组播 / 链路本地无条件拒绝
+kind: forward
+signature_ttl_secs: 86400
+allow_domains: ["*"]
+ports: [80, 443, 8080]
+# allow_private_hosts：允许解析到私网 / 回环地址的主机名，仅供测试或明确的局域网源使用；默认为空（SSRF 防护）
+allow_private_hosts: []
+inject_referer: false
+user_agent: "cnstream/<version> (+https://github.com/dolacmeo/cnstream)"
+limits:
+  max_concurrency: 64
+  per_domain_rps: 5
+  upstream_timeout_secs: 15

@@ -1,0 +1,91 @@
+{
+ "schema": "cnstream/official-streams/v1",
+ "generatedAt": "2026-12-04T12:36:07+08:00",
+ "note": "官方页面直接给出的 m3u8（静态页 + 浏览器抓取）；gate=keyed 表示带签名/时效参数，按红线只登记不逆向",
+ "streams": [
+  {
+   "site_id": "jx-jxntv",
+   "site_name": "江西广播电视台",
+   "level": "province",
+   "province": "江西",
+   "name": "江西广播电视台",
+   "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1044.m3u8",
+   "type": "radio",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "official site page scan"
+  },
+  {
+   "site_id": "jx-jxntv",
+   "site_name": "江西广播电视台",
+   "level": "province",
+   "province": "江西",
+   "name": "江西广播电视台",
+   "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1034.m3u8",
+   "type": "radio",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "official site page scan"
+  },
+  {
+   "site_id": "jx-jxntv",
+   "site_name": "江西广播电视台",
+   "level": "province",
+   "province": "江西",
+   "name": "江西广播电视台",
+   "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1054.m3u8",
+   "type": "radio",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "official site page scan"
+  },
+  {
+   "site_id": "jx-jxntv",
+   "site_name": "江西广播电视台",
+   "level": "province",
+   "province": "江西",
+   "name": "江西广播电视台",
+   "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm974.m3u8",
+   "type": "radio",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "official site page scan"
+  },
+  {
+   "site_id": "cq-cbg",
+   "site_name": "重庆广播电视集团",
+   "level": "province",
+   "province": "重庆",
+   "name": "重庆广播电视集团",
+   "url": "https://zbxclive.cbg.cn/app_2/ls_1.stream/playlist.m3u8",
+   "type": "iptv",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "official site page scan"
+  },
+  {
+   "site_id": "sd-iqilu",
+   "site_name": "山东广播电视台",
+   "level": "province",
+   "province": "山东",
+   "name": "山东广播电视台",
+   "url": "https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=REDACTED&t=1796357536",
+   "type": "iptv",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "browser-capture:https://v.iqilu.com/live/sdtv/"
+  },
+  {
+   "site_id": "hn-mgtv",
+   "site_name": "湖南广播电视台",
+   "level": "province",
+   "province": "湖南",
+   "name": "湖南广播电视台",
+   "url": "https://phoneqqhd.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MiZ1aXA9MTExLjQyLjYwLjE5MyZ0ZXJtPTQmbWFjaWQ9ZWEyYjU2OGYtN2Q2MC00M2JhLWJkNjEtZWU1NGZjY2YwYzMwJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1xcV9waG9uZV9saXZlMiZlcz0xNzk2NDExNTQwJnV1aWQ9YzMyZjlkM2JiZTA0NjlmMTg1ZDlkZjJhODk5MGIwMDMtNmYyYTNjYzEmcz1jOGQ1ODBlNjRjOWRhYzk3MDM1MDY2MjgzMzE1ZDkzYSZ1aWQ9Jm5kdj1wY193ZWItaW1nb3R2LXBjaDUtMS4yLjMmdj0yJmFzPTAmX2NhckNvZGU9MA,,/QCHDZBNEWS1540.m3u8?sftc=v1.1.1-alpha.11ds1_vtp2&ftc=webP1",
+   "type": "iptv",
+   "gate": "public",
+   "manifest_ok": true,
+   "evidence": "browser-capture:https://www.mgtv.com/live/"
+  }
+ ]
+}

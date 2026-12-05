@@ -1,0 +1,1677 @@
+{
+ "schema": "cnstream/official-sites/v1",
+ "generatedAt": "2026-12-04T12:36:07+08:00",
+ "note": "首页与直播页扫描结果；m3u8 仅做 manifest 校验，未做可用性探测",
+ "summary": {
+  "total": 70,
+  "home_ok": 59,
+  "with_live_page": 50,
+  "with_m3u8": 7,
+  "manifest_ok": 5,
+  "public": 5,
+  "keyed": 0
+ },
+ "sites": [
+  {
+   "id": "central-cctv",
+   "name": "央视网",
+   "level": "central",
+   "province": "",
+   "url": "https://tv.cctv.com/live/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://tv.cctv.com/live/cctv1/",
+     "status": 200,
+     "bytes": 31429
+    },
+    {
+     "url": "https://tv.cctv.com/live/cctv2/",
+     "status": 200,
+     "bytes": 28338
+    },
+    {
+     "url": "https://tv.cctv.com/live/cctv3/",
+     "status": 200,
+     "bytes": 31357
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "central-cnr",
+   "name": "央广网",
+   "level": "central",
+   "province": "",
+   "url": "https://www.cnr.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.cnr.cn/live/",
+     "status": 200,
+     "bytes": 6635
+    },
+    {
+     "url": "https://www.cnr.cn/zhibo/",
+     "status": 200,
+     "bytes": 6635
+    },
+    {
+     "url": "https://www.cnr.cn/live/index.html",
+     "status": 200,
+     "bytes": 6635
+    }
+   ],
+   "m3u8": [
+    "https://mediastorage.cnr.cn/record/audio/cnr/CNRCDP/2026/1204/f403e00697a34f8ab9ca6b7d19480dd8/f403e00697a34f8ab9ca6b7d19480dd8.m3u8?auth=REDACTED",
+    "https://mediastorage.cnr.cn/record/audio/cnr/CNRCDP/2026/1204/60e54610c9444540aad2d4a40ad0659e/60e54610c9444540aad2d4a40ad0659e.m3u8?auth=REDACTED",
+    "https://mediastorage.cnr.cn/record/audio/cnr/CNRCDP/2026/1201/a50e3e96b0fc4233941ccc146feca053/a50e3e96b0fc4233941ccc146feca053.m3u8?auth=REDACTED",
+    "https://mediastorage.cnr.cn/record/audio/cnr/CNRCDP/2026/1130/9012c41c0405416294ae0c6b7a377e55/9012c41c0405416294ae0c6b7a377e55.m3u8?auth=REDACTED",
+    "https://mediastorage.cnr.cn/record/audio/cnr/CNRCDP/2026/1127/65b368901bba4264aad9c052909f83ab/65b368901bba4264aad9c052909f83ab.m3u8?auth=REDACTED"
+   ],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "central-cri",
+   "name": "国际在线",
+   "level": "central",
+   "province": "",
+   "url": "https://www.cri.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://news.cri.cn/zhibo",
+     "status": 200,
+     "bytes": 50080
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "bj-btime",
+   "name": "北京时间",
+   "level": "province",
+   "province": "北京",
+   "url": "https://www.btime.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.btime.com/live",
+     "status": 200,
+     "bytes": 229196
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "tj-enorth",
+   "name": "津云（天津）",
+   "level": "province",
+   "province": "天津",
+   "url": "https://tjtv.enorth.com.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "he-hebtv",
+   "name": "河北广播电视台",
+   "level": "province",
+   "province": "河北",
+   "url": "https://www.hebtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.hebrts.cn/19/19js/xzb/zb/index.shtml",
+     "status": 200,
+     "bytes": 58047
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "sx-sxrtv",
+   "name": "山西广播电视台",
+   "level": "province",
+   "province": "山西",
+   "url": "https://www.sxrtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.sxrtv.com/webs/live/list.shtml",
+     "status": 200,
+     "bytes": 31488
+    },
+    {
+     "url": "http://hhplus.juyun.tv/live.php?id=84102",
+     "status": 200,
+     "bytes": 12016
+    },
+    {
+     "url": "http://hhplus.juyun.tv/live_watch.php?id=103761",
+     "status": 200,
+     "bytes": 12866
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "nm-nmtv",
+   "name": "内蒙古广播电视台",
+   "level": "province",
+   "province": "内蒙古",
+   "url": "https://www.nmtv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.nmtv.cn/live/",
+     "status": 200,
+     "bytes": 783
+    },
+    {
+     "url": "https://www.nmtv.cn/zhibo/",
+     "status": 200,
+     "bytes": 783
+    },
+    {
+     "url": "https://www.nmtv.cn/live/index.html",
+     "status": 200,
+     "bytes": 783
+    },
+    {
+     "url": "https://www.nmtv.cn/tv/live/",
+     "status": 200,
+     "bytes": 783
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "ln-lntv",
+   "name": "辽宁广播电视台",
+   "level": "province",
+   "province": "辽宁",
+   "url": "https://www.lntv.cn/",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "jl-jlntv",
+   "name": "吉林广播电视台",
+   "level": "province",
+   "province": "吉林",
+   "url": "https://www.jlntv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.jlntv.cn/live?id=102",
+     "status": 200,
+     "bytes": 1029208
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "hl-hljtv",
+   "name": "黑龙江广播电视台",
+   "level": "province",
+   "province": "黑龙江",
+   "url": "https://www.hljtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.dbw.cn/zhibodan/zhibo_dan/",
+     "status": 200,
+     "bytes": 17796
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "sh-smg",
+   "name": "上海广播电视台",
+   "level": "province",
+   "province": "上海",
+   "url": "https://www.smg.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.smg.cn/live/",
+     "status": 200,
+     "bytes": 31068
+    },
+    {
+     "url": "https://www.smg.cn/zhibo/",
+     "status": 200,
+     "bytes": 31068
+    },
+    {
+     "url": "https://www.smg.cn/tv/live/",
+     "status": 200,
+     "bytes": 31068
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "js-jstv",
+   "name": "江苏广播电视总台",
+   "level": "province",
+   "province": "江苏",
+   "url": "https://www.jstv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.jstv.com/live/",
+     "status": 200,
+     "bytes": 2
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "zj-cztv",
+   "name": "浙江广播电视集团",
+   "level": "province",
+   "province": "浙江",
+   "url": "https://www.cztv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.cztv.com/live/",
+     "status": 200,
+     "bytes": 3087
+    },
+    {
+     "url": "https://www.cztv.com/zhibo/",
+     "status": 200,
+     "bytes": 3087
+    },
+    {
+     "url": "https://www.cztv.com/live/index.html",
+     "status": 200,
+     "bytes": 3087
+    },
+    {
+     "url": "https://www.cztv.com/tv/live/",
+     "status": 200,
+     "bytes": 3087
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "ah-ahtv",
+   "name": "安徽广播电视台",
+   "level": "province",
+   "province": "安徽",
+   "url": "https://www.ahtv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.ahtv.cn/live/",
+     "status": 200,
+     "bytes": 100
+    },
+    {
+     "url": "https://www.ahtv.cn/live/index.html",
+     "status": 200,
+     "bytes": 100
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "fj-fjtv",
+   "name": "福建广播影视集团",
+   "level": "province",
+   "province": "福建",
+   "url": "https://www.fjtv.net/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://live.fjtv.net/zhpd/",
+     "status": 200,
+     "bytes": 39279
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "jx-jxntv",
+   "name": "江西广播电视台",
+   "level": "province",
+   "province": "江西",
+   "url": "https://www.jxntv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.jxntv.cn/live/",
+     "status": 200,
+     "bytes": 1984
+    },
+    {
+     "url": "https://www.jxntv.cn/live/radio/",
+     "status": 200,
+     "bytes": 17186
+    },
+    {
+     "url": "https://www.jxntv.cn/live/#/jxtv8",
+     "status": 200,
+     "bytes": 1984
+    }
+   ],
+   "m3u8": [
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1044.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1034.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1054.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1019.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm974.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm992.m3u8",
+    "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm969.m3u8"
+   ],
+   "flv": [],
+   "streams": [
+    {
+     "site_id": "jx-jxntv",
+     "site_name": "江西广播电视台",
+     "level": "province",
+     "province": "江西",
+     "name": "江西广播电视台",
+     "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1044.m3u8",
+     "type": "radio",
+     "gate": "public",
+     "manifest_ok": true,
+     "evidence": "official site page scan"
+    },
+    {
+     "site_id": "jx-jxntv",
+     "site_name": "江西广播电视台",
+     "level": "province",
+     "province": "江西",
+     "name": "江西广播电视台",
+     "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1034.m3u8",
+     "type": "radio",
+     "gate": "public",
+     "manifest_ok": true,
+     "evidence": "official site page scan"
+    },
+    {
+     "site_id": "jx-jxntv",
+     "site_name": "江西广播电视台",
+     "level": "province",
+     "province": "江西",
+     "name": "江西广播电视台",
+     "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm1054.m3u8",
+     "type": "radio",
+     "gate": "public",
+     "manifest_ok": true,
+     "evidence": "official site page scan"
+    },
+    {
+     "site_id": "jx-jxntv",
+     "site_name": "江西广播电视台",
+     "level": "province",
+     "province": "江西",
+     "name": "江西广播电视台",
+     "url": "https://fm-live-pull.jxtvcn.com.cn/live-jxrtv/fm974.m3u8",
+     "type": "radio",
+     "gate": "public",
+     "manifest_ok": true,
+     "evidence": "official site page scan"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "sd-iqilu",
+   "name": "山东广播电视台",
+   "level": "province",
+   "province": "山东",
+   "url": "https://www.iqilu.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.iqilu.com/html/live/",
+     "status": 200,
+     "bytes": 18073
+    },
+    {
+     "url": "https://v.iqilu.com/live/sdtv/",
+     "status": 200,
+     "bytes": 28123
+    },
+    {
+     "url": "https://v.iqilu.com/live/ggpd/",
+     "status": 200,
+     "bytes": 33101
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "ha-hntv",
+   "name": "河南广播电视台",
+   "level": "province",
+   "province": "河南",
+   "url": "http://www.hntv.tv/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.hntv.tv/jqrm/page/1/48",
+     "status": 200,
+     "bytes": 179773
+    },
+    {
+     "url": "https://www.hntv.tv/news/0/2128672873883721730?v=1.0&from=dxhome",
+     "status": 200,
+     "bytes": 3228
+    },
+    {
+     "url": "https://www.hntv.tv/dxzb/article/1/2126619306508890113?v=1.0&from=dxhome",
+     "status": 200,
+     "bytes": 3245
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "hb-hbtv",
+   "name": "湖北广播电视台",
+   "level": "province",
+   "province": "湖北",
+   "url": "https://www.hbtv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.hbtv.com.cn/cjy_zhibo",
+     "status": 200,
+     "bytes": 41668
+    },
+    {
+     "url": "https://www.hbtv.com.cn/p/4645094.html",
+     "status": 200,
+     "bytes": 33180
+    }
+   ],
+   "m3u8": [
+    "https://app.cjyun.org/video/player/index?video=https://video.cjyun.org/fs/record/20261202/b2d/ts/index.m3u8&thumb=/data/go-vms/record/20261202/b2d/thumb/b2d59323-1407-4b6d-ae61-4da0ee5c1306.jpg&sid=10008&autoStart=0&customid=15&id=0&access_type=0&type=replay&channel=",
+    "https://zgfb.showchina.org/sciolive/scioLivexD1cW.m3u8?auth_key=1796347662-0-0-2061b843f3294089a9facf98dfbb5ca2",
+    "https://app.cjyun.org/video/player/index?video=https://zgfb.showchina.org/sciolive/scioLivexD1cW.m3u8?auth_key=1796347662-0-0-2061b843f3294089a9facf98dfbb5ca2&thumb=https://zgfb.showchina.org/sciolive/thumb.jpg&sid=10008&autoStart=0&customid=15&id=0&access_type=0&channel=",
+    "https://app.cjyun.org/video/player/index?video=https://zgfb.showchina.org/sciolive/scioLivexD1cW.m3u8?auth_key=1796347662-0-0-2061b843f3294089a9facf98dfbb5ca2&thumb=https://zgfb.showchina.org/sciolive/thumb.jpg&sid=10008&autoStart=0&customid=15&id=0&access_type=0",
+    "https://video.cjyun.org/fs/record/20261202/b2d/ts/index.m3u8",
+    "https://app.cjyun.org/video/player/index?video=https://video.cjyun.org/fs/record/20261202/b2d/ts/index.m3u8&thumb=/data/go-vms/record/20261202/b2d/thumb/b2d59323-1407-4b6d-ae61-4da0ee5c1306.jpg&sid=10008&autoStart=0&customid=15&id=0&access_type=0&type=replay"
+   ],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "hn-mgtv",
+   "name": "湖南广播电视台",
+   "level": "province",
+   "province": "湖南",
+   "url": "https://www.mgtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.mgtv.com/live/",
+     "status": 200,
+     "bytes": 21340
+    },
+    {
+     "url": "https://www.mgtv.com/zhibo/",
+     "status": 200,
+     "bytes": 21340
+    },
+    {
+     "url": "https://www.mgtv.com/live/index.html",
+     "status": 200,
+     "bytes": 21340
+    },
+    {
+     "url": "https://www.mgtv.com/tv/live/",
+     "status": 200,
+     "bytes": 21340
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "gd-gdtv",
+   "name": "广东广播电视台",
+   "level": "province",
+   "province": "广东",
+   "url": "https://www.gdtv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.gdtv.cn/live/",
+     "status": 200,
+     "bytes": 3160
+    },
+    {
+     "url": "https://www.gdtv.cn/zhibo/",
+     "status": 200,
+     "bytes": 3160
+    },
+    {
+     "url": "https://www.gdtv.cn/live/index.html",
+     "status": 200,
+     "bytes": 3160
+    },
+    {
+     "url": "https://www.gdtv.cn/tv/live/",
+     "status": 200,
+     "bytes": 3160
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "gx-gxtv",
+   "name": "广西广播电视台",
+   "level": "province",
+   "province": "广西",
+   "url": "https://www.gxtv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://tv.gxtv.cn",
+     "status": 200,
+     "bytes": 7405
+    },
+    {
+     "url": "https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html",
+     "status": 200,
+     "bytes": 5543
+    },
+    {
+     "url": "https://tv.gxtv.cn/channel/channelivePlay_f3335975f9fe11e88bcfe41f13b60c62.html",
+     "status": 200,
+     "bytes": 5543
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "hi-bluehn",
+   "name": "海南广播电视总台",
+   "level": "province",
+   "province": "海南",
+   "url": "https://www.bluehn.com/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "cq-cbg",
+   "name": "重庆广播电视集团",
+   "level": "province",
+   "province": "重庆",
+   "url": "https://www.cbg.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://zhuanti.cbg.cn/zhibo/daonianhui/live.html",
+     "status": 200,
+     "bytes": 1582
+    }
+   ],
+   "m3u8": [
+    "https://zbxclive.cbg.cn/app_2/ls_1.stream/playlist.m3u8",
+    "https://qxlmlive9.cbg.cn/app_2/ls_67.stream/playlist.m3u8"
+   ],
+   "flv": [],
+   "streams": [
+    {
+     "site_id": "cq-cbg",
+     "site_name": "重庆广播电视集团",
+     "level": "province",
+     "province": "重庆",
+     "name": "重庆广播电视集团",
+     "url": "https://zbxclive.cbg.cn/app_2/ls_1.stream/playlist.m3u8",
+     "type": "iptv",
+     "gate": "public",
+     "manifest_ok": true,
+     "evidence": "official site page scan"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "sc-sctv",
+   "name": "四川广播电视台",
+   "level": "province",
+   "province": "四川",
+   "url": "https://www.sctv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.sctv.com/live/list",
+     "status": 200,
+     "bytes": 69444
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "gz-gztv",
+   "name": "贵州广播电视台",
+   "level": "province",
+   "province": "贵州",
+   "url": "https://www.gztv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.gztv.com/live/",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/zhibo/",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/live/index.html",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/tv/live/",
+     "status": 200,
+     "bytes": 35
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "yn-yntv",
+   "name": "云南广播电视台",
+   "level": "province",
+   "province": "云南",
+   "url": "https://www.yntv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.yntv.cn/live.html",
+     "status": 200,
+     "bytes": 48147
+    },
+    {
+     "url": "https://www.yntv.cn/live.html?name=yunnanweishi",
+     "status": 200,
+     "bytes": 48147
+    },
+    {
+     "url": "https://www.yntv.cn/live.html?name=yunnandushi",
+     "status": 200,
+     "bytes": 48147
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "xz-xztv",
+   "name": "西藏广播电视台",
+   "level": "province",
+   "province": "西藏",
+   "url": "https://www.xztv.cn/",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "sn-sxtv",
+   "name": "陕西广播电视台",
+   "level": "province",
+   "province": "陕西",
+   "url": "https://www.sxtv.cn/",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "gs-gstv",
+   "name": "甘肃广播电视总台",
+   "level": "province",
+   "province": "甘肃",
+   "url": "https://www.gstv.com.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "qh-qhtv",
+   "name": "青海广播电视台",
+   "level": "province",
+   "province": "青海",
+   "url": "https://www.qhtv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.qhtv.com.cn/live/",
+     "status": 200,
+     "bytes": 578
+    },
+    {
+     "url": "https://www.qhtv.com.cn/zhibo/",
+     "status": 200,
+     "bytes": 578
+    },
+    {
+     "url": "https://www.qhtv.com.cn/live/index.html",
+     "status": 200,
+     "bytes": 578
+    },
+    {
+     "url": "https://www.qhtv.com.cn/tv/live/",
+     "status": 200,
+     "bytes": 578
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "nx-nxtv",
+   "name": "宁夏广播电视台",
+   "level": "province",
+   "province": "宁夏",
+   "url": "https://www.nxtv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.nxtv.com.cn/19/19zb/",
+     "status": 200,
+     "bytes": 13129
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "xj-xjtvs",
+   "name": "新疆广播电视台",
+   "level": "province",
+   "province": "新疆",
+   "url": "https://www.xjtvs.com.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-hcrt",
+   "name": "杭州文广",
+   "level": "city",
+   "province": "浙江",
+   "url": "https://www.hcrt.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-nbs",
+   "name": "南京广电",
+   "level": "city",
+   "province": "江苏",
+   "url": "https://www.nbs.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.nbs.cn/live/?id=109152",
+     "status": 200,
+     "bytes": 14709
+    },
+    {
+     "url": "https://www.nbs.cn/live/?id=109153",
+     "status": 200,
+     "bytes": 14709
+    },
+    {
+     "url": "https://www.nbs.cn/live/?id=110094",
+     "status": 200,
+     "bytes": 14709
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-tyrtv",
+   "name": "太原广播电视台",
+   "level": "city",
+   "province": "山西",
+   "url": "http://tyrtv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://tyrtv.cn/live/",
+     "status": 200,
+     "bytes": 10905
+    },
+    {
+     "url": "http://tyrtv.cn/zhibo/",
+     "status": 200,
+     "bytes": 10797
+    },
+    {
+     "url": "http://tyrtv.cn/live/index.html",
+     "status": 200,
+     "bytes": 11069
+    },
+    {
+     "url": "http://tyrtv.cn/tv/live/",
+     "status": 200,
+     "bytes": 14358
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-cditv",
+   "name": "成都广播电视台",
+   "level": "city",
+   "province": "四川",
+   "url": "https://www.cditv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.cditv.cn/list/4845/1.html",
+     "status": 200,
+     "bytes": 1819
+    },
+    {
+     "url": "https://www.cditv.cn/web/show/4845-563.html",
+     "status": 200,
+     "bytes": 18969
+    },
+    {
+     "url": "https://www.cditv.cn/web/show/4844-576.html",
+     "status": 200,
+     "bytes": 21427
+    }
+   ],
+   "m3u8": [
+    "https://cdn1.cditv.cn/cdtv1/CDTV1.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv2/CDTV2.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv3/CDTV3.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv4/CDTV4.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv5/CDTV5.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv6/CDTV6.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/dangjiaohigh/dangjiaoHigh.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/fm998/FM998.flv/playlist.m3u8"
+   ],
+   "flv": [
+    "https://cdn1.cditv.cn/cdtv1/CDTV1.flv/playlist.m3u8",
+    "https://cdn1.cditv.cn/cdtv1high/CDTV1High.flv/playlist.m3u8",
+    "https://quxian.pull.cditv.cn/live/pengzhou.flv/playlist.m3u8"
+   ],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-zohi",
+   "name": "厦门广电",
+   "level": "city",
+   "province": "福建",
+   "url": "https://www.zohi.tv/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.zohi.tv/app/tv/804",
+     "status": 200,
+     "bytes": 39657
+    },
+    {
+     "url": "http://www.zohi.tv/wlzb215/index.html",
+     "status": 200,
+     "bytes": 142884
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-gztv",
+   "name": "广州广播电视台",
+   "level": "city",
+   "province": "广东",
+   "url": "https://www.gztv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.gztv.com/live/",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/zhibo/",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/live/index.html",
+     "status": 200,
+     "bytes": 35
+    },
+    {
+     "url": "https://www.gztv.com/tv/live/",
+     "status": 200,
+     "bytes": 35
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "prov-sn-snrtv",
+   "name": "陕西网络广播电视台",
+   "level": "province",
+   "province": "陕西",
+   "url": "http://www.snrtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://live.cnwest.com/",
+     "status": 200,
+     "bytes": 59134
+    },
+    {
+     "url": "http://live.snrtv.com/",
+     "status": 200,
+     "bytes": 10471
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "prov-gz-gzstv",
+   "name": "贵州网络广播电视台",
+   "level": "province",
+   "province": "贵州",
+   "url": "https://www.gzstv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.gzstv.cn/tv/live/",
+     "status": 200,
+     "bytes": 28338
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-jn-ijntv",
+   "name": "济南广播电视台",
+   "level": "city",
+   "province": "山东",
+   "url": "https://ijntv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://ijntv.cn/live/index.html",
+     "status": 200,
+     "bytes": 7532
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-zz-zzradio",
+   "name": "郑州广播电视台",
+   "level": "city",
+   "province": "河南",
+   "url": "http://www.zzradio.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-wh-whtv",
+   "name": "武汉广播电视台",
+   "level": "city",
+   "province": "湖北",
+   "url": "http://www.whtv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.whtv.com.cn/stream/381189.html",
+     "status": 200,
+     "bytes": 80290
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-hk-hkbtv",
+   "name": "海口广播电视台",
+   "level": "city",
+   "province": "海南",
+   "url": "https://www.hkbtv.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-km-radiokm",
+   "name": "昆明广播电视台",
+   "level": "city",
+   "province": "云南",
+   "url": "http://m.radiokm.com/",
+   "home_status": 404,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-dl-dltv",
+   "name": "大连广播电视台",
+   "level": "city",
+   "province": "辽宁",
+   "url": "http://wap.dltv.cn/wap/star.html",
+   "home_status": 502,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-qd-qtv",
+   "name": "青岛广播电视台",
+   "level": "city",
+   "province": "山东",
+   "url": "http://www.qtv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.qtv.com.cn/live/tv/",
+     "status": 200,
+     "bytes": 18553
+    },
+    {
+     "url": "https://www.qtv.com.cn/live/radio/",
+     "status": 200,
+     "bytes": 19574
+    },
+    {
+     "url": "https://www.qtv.com.cn/live/citylive/",
+     "status": 200,
+     "bytes": 327
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-sz-sztv",
+   "name": "深圳广播电影电视集团",
+   "level": "city",
+   "province": "广东",
+   "url": "https://www.sztv.com.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.sztv.com.cn/live/",
+     "status": 200,
+     "bytes": 13038
+    },
+    {
+     "url": "https://www.sztv.com.cn/zhibo/",
+     "status": 200,
+     "bytes": 13038
+    },
+    {
+     "url": "https://www.sztv.com.cn/live/index.html",
+     "status": 200,
+     "bytes": 13038
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-cc-ccnmc",
+   "name": "长春广播电视台",
+   "level": "city",
+   "province": "吉林",
+   "url": "https://ccnmc.cn/",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-xm-zohi-app",
+   "name": "厦门广电直播页",
+   "level": "city",
+   "province": "福建",
+   "url": "https://www.zohi.tv/app/tv/804",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.zohi.tv/app/tv/804",
+     "status": 200,
+     "bytes": 39657
+    },
+    {
+     "url": "http://www.zohi.tv/wlzb215/index.html",
+     "status": 200,
+     "bytes": 142884
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "county-fl-chinamcloud",
+   "name": "涪陵区融媒体中心",
+   "level": "county",
+   "province": "重庆",
+   "url": "https://web.chinamcloud.com/flt/sy/index.shtml",
+   "home_status": 200,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "county-qj-cbg",
+   "name": "黔江手机台",
+   "level": "county",
+   "province": "重庆",
+   "url": "https://qianjiang.cbg.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://qianjiang.cbg.cn/list/15931/",
+     "status": 200,
+     "bytes": 2942
+    },
+    {
+     "url": "https://qianjiang.cbg.cn/list/15936/",
+     "status": 200,
+     "bytes": 2943
+    },
+    {
+     "url": "https://qianjiang.cbg.cn/a/2024/11/07/78cb2acc2fa74132bfa12238e18d8eed.html",
+     "status": 200,
+     "bytes": 3164
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "county-wz-zimtv",
+   "name": "万州台（第三方直播页）",
+   "level": "county",
+   "province": "重庆",
+   "url": "https://tv.zimtv.cn/461",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-sy-sytv",
+   "name": "沈阳广播电视台",
+   "level": "city",
+   "province": "辽宁",
+   "url": "http://www.sy-tv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.sy-tv.com/live/",
+     "status": 200,
+     "bytes": 13963
+    },
+    {
+     "url": "http://www.sy-tv.com/zhibo/",
+     "status": 200,
+     "bytes": 15974
+    },
+    {
+     "url": "http://www.sy-tv.com/live/index.html",
+     "status": 200,
+     "bytes": 13554
+    },
+    {
+     "url": "http://www.sy-tv.com/tv/live/",
+     "status": 200,
+     "bytes": 13765
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-hf-hfbtv",
+   "name": "合肥广播电视台",
+   "level": "city",
+   "province": "安徽",
+   "url": "https://www.hfbtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.hfbtv.com/live/",
+     "status": 200,
+     "bytes": 12298
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-fz-fzrtv",
+   "name": "福州广播电视台",
+   "level": "city",
+   "province": "福建",
+   "url": "http://www.fzrtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.fzrtv.com/8ea58957",
+     "status": 200,
+     "bytes": 10582
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-nc-nctv",
+   "name": "南昌广播电视台",
+   "level": "city",
+   "province": "江西",
+   "url": "https://www.nctv.net.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.nctv.net.cn/live?channel=1",
+     "status": 200,
+     "bytes": 18952
+    },
+    {
+     "url": "https://www.nctv.net.cn/live?channel=2",
+     "status": 200,
+     "bytes": 18952
+    },
+    {
+     "url": "https://www.nctv.net.cn/live?channel=3",
+     "status": 200,
+     "bytes": 18952
+    }
+   ],
+   "m3u8": [
+    "https://live.nctv.net.cn/live/nctv1.m3u8?txSecret=REDACTED&amp;txTime=6B1353C5",
+    "https://live.nctv.net.cn/live/nctv2.m3u8?txSecret=REDACTED&amp;txTime=6B1353C5",
+    "https://live.nctv.net.cn/live/fm917.m3u8?txSecret=REDACTED&amp;txTime=6B1353C5&amp;only-audio=1",
+    "https://live.nctv.net.cn/live/fm951.m3u8?txSecret=REDACTED&amp;txTime=6B1353C5&amp;only-audio=1"
+   ],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-cs-csbtv",
+   "name": "长沙广播电视台",
+   "level": "city",
+   "province": "湖南",
+   "url": "https://www.csbtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.csbtv.com/live/",
+     "status": 200,
+     "bytes": 1678
+    },
+    {
+     "url": "https://www.csbtv.com/zhibo/",
+     "status": 200,
+     "bytes": 1678
+    },
+    {
+     "url": "https://www.csbtv.com/tv/live/",
+     "status": 200,
+     "bytes": 1678
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-nn-nntv",
+   "name": "南宁广播电视台",
+   "level": "city",
+   "province": "广西",
+   "url": "https://www.nntv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www-n.nntv.cn/nnnews/zhibo/index.html",
+     "status": 200,
+     "bytes": 22876
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-xa-xantv",
+   "name": "西安广播电视台",
+   "level": "city",
+   "province": "陕西",
+   "url": "http://www.xantv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://v.xiancity.cn/folder6/folder75/folder666/index.html",
+     "status": 200,
+     "bytes": 39886
+    },
+    {
+     "url": "http://v.xiancity.cn/folder8/",
+     "status": 200,
+     "bytes": 29547
+    }
+   ],
+   "m3u8": [
+    "https://stream.xiancity.cn/live/7/index.m3u8"
+   ],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-lz-lztv",
+   "name": "兰州广播电视台",
+   "level": "city",
+   "province": "甘肃",
+   "url": "http://www.lztv.tv/",
+   "home_status": 502,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-xn-xntv",
+   "name": "西宁广播电视台",
+   "level": "city",
+   "province": "青海",
+   "url": "https://www.xntv.tv/",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-yc-ycgbtv",
+   "name": "银川广播电视网",
+   "level": "city",
+   "province": "宁夏",
+   "url": "http://www.ycgbtv.com.cn/",
+   "home_status": 502,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-nb-nbgdjt",
+   "name": "宁波广播电视集团",
+   "level": "city",
+   "province": "浙江",
+   "url": "https://www.nbgdjt.com/",
+   "home_status": null,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-ls-lasatv",
+   "name": "拉萨广播电视网",
+   "level": "city",
+   "province": "西藏",
+   "url": "https://www.lasatv.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.lasatv.cn/live/",
+     "status": 200,
+     "bytes": 9851
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-ts-tsr",
+   "name": "唐山广电网",
+   "level": "city",
+   "province": "河北",
+   "url": "https://www.tsr.he.cn/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "https://www.tsr.he.cn/news/shehui.shtml",
+     "status": 200,
+     "bytes": 19511
+    },
+    {
+     "url": "https://www.tsr.he.cn/livebroadcast/zhibo.shtml",
+     "status": 200,
+     "bytes": 10240
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  },
+  {
+   "id": "city-xz-wifixz",
+   "name": "徐州广电",
+   "level": "city",
+   "province": "江苏",
+   "url": "http://www.wifixz.com/",
+   "home_status": 502,
+   "live_pages": [],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": "home-unreachable"
+  },
+  {
+   "id": "city-bd-bdrtv",
+   "name": "保定广播电视台",
+   "level": "city",
+   "province": "河北",
+   "url": "http://www.bdrtv.com/",
+   "home_status": 200,
+   "live_pages": [
+    {
+     "url": "http://www.bdrtv.com/live/",
+     "status": 200,
+     "bytes": 114
+    },
+    {
+     "url": "http://www.bdrtv.com/zhibo/",
+     "status": 200,
+     "bytes": 114
+    },
+    {
+     "url": "http://www.bdrtv.com/live/index.html",
+     "status": 200,
+     "bytes": 114
+    },
+    {
+     "url": "http://www.bdrtv.com/tv/live/",
+     "status": 200,
+     "bytes": 114
+    }
+   ],
+   "m3u8": [],
+   "flv": [],
+   "streams": [],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+services:
+  cnstream:
+    image: cnstream/server:dev
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    container_name: cnstream
+    restart: unless-stopped
+    # 端口映射写死回环地址：本地转发只服务本机（红线 §2-5）；需要局域网访问时改成具体网段并同步调整 rules.d/60-forward
+    ports:
+      - "127.0.0.1:8931:8931"
+    volumes:
+      - ../config:/app/config:ro      # 源 / 规则 / 脚本 / 锚点：改文件后 POST /api/v1/admin/reload 即生效
+      - ../data:/app/data             # state.db、admin.token、secret.key
+      - ../cache:/app/cache           # 源响应快照
+    environment:
+      RUST_LOG: ${RUST_LOG:-info}
+      # 管理口令默认来自 data/admin.token；也可以在这里覆盖：
+      # CNSTREAM_ADMIN_TOKEN: change-me

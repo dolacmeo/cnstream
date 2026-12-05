@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dolacmeo/cnstream/schemas/vod-sites.schema.json",
+  "title": "out/vod-sites.json（只含接口元信息，禁止播放地址）",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "runId",
+    "sites"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cnstream/vod-sites/v1"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "apiBase",
+          "checkedAt",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "apiBase": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lastUpdate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checkedAt": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "http_error",
+              "timeout",
+              "schema_error",
+              "skipped"
+            ]
+          },
+          "ttfbMs": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

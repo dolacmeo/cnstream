@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dolacmeo/cnstream/schemas/streams-private.schema.json",
+  "title": "out/streams.private.json（含地址）",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "runId",
+    "egressRegion",
+    "counts",
+    "sources",
+    "channels",
+    "streams",
+    "domains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cnstream/private/v1"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "egressRegion": {
+      "enum": [
+        "cn",
+        "overseas"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "sources",
+        "entries",
+        "streams",
+        "domains",
+        "mappedChannels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "streams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "domains": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mappedChannels": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "name",
+          "type",
+          "origin",
+          "priority",
+          "entryCount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "iptv",
+              "radio",
+              "vod",
+              "live"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "official",
+              "commercial",
+              "community",
+              "personal"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ]
+          },
+          "entryCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fetchStatus": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channelId",
+          "mediaType",
+          "name",
+          "streamKeys"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "mediaType": {
+            "enum": [
+              "tv",
+              "radio"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "streamKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "best": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "protocol": {
+                "type": "string"
+              },
+              "codec": {
+                "type": "string"
+              },
+              "quality": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "streamKey",
+          "url",
+          "type",
+          "domain",
+          "domainStatus",
+          "sources",
+          "firstSeen",
+          "lastSeen"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "streamKey": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^[a-z]+://"
+          },
+          "type": {
+            "enum": [
+              "iptv",
+              "radio",
+              "vod",
+              "live"
+            ]
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "codec": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "domain": {
+            "type": "string"
+          },
+          "domainStatus": {
+            "enum": [
+              "active",
+              "suspect",
+              "dead",
+              "blocked"
+            ]
+          },
+          "officialCorroborated": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "firstSeen": {
+            "type": "string"
+          },
+          "lastSeen": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "national",
+              "province",
+              "city",
+              "county",
+              "hmt",
+              "overseas"
+            ]
+          }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domain",
+          "status",
+          "streamCount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspect",
+              "dead",
+              "blocked"
+            ]
+          },
+          "streamCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failStreakDays": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastOkAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blacklisted": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

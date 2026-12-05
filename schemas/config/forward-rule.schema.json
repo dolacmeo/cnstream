@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "ForwardLimits": {
+      "additionalProperties": false,
+      "description": "Forwarding limits.",
+      "properties": {
+        "max_concurrency": {
+          "default": 64,
+          "description": "Max concurrent upstream requests.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "per_domain_rps": {
+          "default": 5.0,
+          "description": "Requests per second per upstream domain.",
+          "format": "double",
+          "type": "number"
+        },
+        "upstream_timeout_secs": {
+          "default": 15,
+          "description": "Upstream timeout in seconds.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Media forwarding policy.",
+  "properties": {
+    "allow_domains": {
+      "default": [
+        "*"
+      ],
+      "description": "Upstream hosts allowed through /p/ ([\"*\"] = any public host).",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "inject_referer": {
+      "default": false,
+      "description": "Must stay false: injecting Referer is a red line.",
+      "type": "boolean"
+    },
+    "limits": {
+      "$ref": "#/$defs/ForwardLimits",
+      "default": {
+        "max_concurrency": 64,
+        "per_domain_rps": 5.0,
+        "upstream_timeout_secs": 15
+      },
+      "description": "Limits."
+    },
+    "ports": {
+      "default": [
+        80,
+        443,
+        8080
+      ],
+      "description": "Upstream ports allowed through /p/.",
+      "items": {
+        "format": "uint16",
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "signature_ttl_secs": {
+      "default": 86400,
+      "description": "Signed /p/ URL lifetime in seconds.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "user_agent": {
+      "default": "cnstream/<version> (+https://github.com/dolacmeo/cnstream)",
+      "description": "User-Agent sent upstream; <version> is replaced at use time.",
+      "type": "string"
+    }
+  },
+  "title": "ForwardRule",
+  "type": "object"
+}

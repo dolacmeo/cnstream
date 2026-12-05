@@ -1,0 +1,185 @@
+schema: cnstream/sources/v1
+updated: '2026-12-05'
+sources:
+- source_id: live-acfun
+  name: AcFun 直播
+  url: https://live.acfun.cn/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=live.acfun.cn/api/channel/list；resolve=id.app.acfun.cn visitor login -> api.kuaishouzt.com startPlay；signing=visitor_st 票据（公开访客接口）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-bilibili
+  name: 哔哩哔哩
+  url: https://live.bilibili.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=api:room/v1/area/getRoomList；resolve=api:xlive/playUrl/playUrl；signing=none（服务端 expires）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-cc
+  name: 网易 CC
+  url: https://cc.163.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=cc.163.com/api/category/live/?format=json&start=0&size=30；resolve=vapi.cc.163.com/video_play_url/<ccid>；signing=none（公开接口）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-douyin
+  name: 抖音直播
+  url: https://live.douyin.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=live.douyin.com/category/1 → web_rid；resolve=live.douyin.com/webcast/room/web/enter（优先 flv_pull_url）；signing=expire/sign 由服务端给，分钟级时效；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-douyu
+  name: 斗鱼直播
+  url: https://www.douyu.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=www.douyu.com/gapi/rkc/directory/2_1/N；resolve=playweb.douyucdn.cn hlsH5Preview → hw-tct.douyucdn.cn/live/<rtmp_live>；signing=auth=md5(rid+毫秒)；txSecret 由服务端给；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-huya
+  name: 虎牙直播
+  url: https://www.huya.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=www.huya.com/g/N → roomid；resolve=mp.huya.com/cache.php profileRoom → sFlvUrl/sStreamName/sFlvAntiCode；signing=anti-code 由服务端直给，不重算；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-inke
+  name: 映客直播
+  url: https://www.inke.cn/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=webapi.busi.inke.cn/web/Live_hot_pc；resolve=列表项 stream_addr 直给（无需 live_share_pc）；signing=none（公开接口）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-kuaishou
+  name: 快手直播
+  url: https://live.kuaishou.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=live.kuaishou.com/live_api/liveroom/recommend；resolve=同接口 playUrls[].adaptationSet.representation[].url；signing=none（服务端直给）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-kugou
+  name: 酷狗直播
+  url: https://fanxing.kugou.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=fx1.service.kugou.com/mfanxing-home/h5/cdn/room/index/list；resolve=fx1.service.kugou.com/video/mo/live/pull/h5/v3/streamaddr；signing=txSecret 服务端给；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-laifeng
+  name: 来疯直播
+  url: https://www.laifeng.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=yapi.laifeng.com mtop.youku.laifeng.rec.pc.attention.get；resolve=liveplaycontrol → micInfo.mcs[].ms.playInfo.{hls,httpFlv}[].Url；signing=auth_key（播放信息内直给）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-migu
+  name: 咪咕体育
+  url: https://www.miguvideo.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=v0-sc.miguvideo.com vms-match/v6 .../normal-match-list（按 matchStatus=1 过滤进行中）；resolve=basic-data/<mgdbId>→pId；play.miguvideo.com/playurl/v1 + sign=md5(md5(ts+pid+ver)+suffix) + salt；再拼 ddCalcu（上游 ddCalcuURL.js 交错算法）+ sv=10004&ct=android；signing=salt=1230024 + 固定后缀；ddCalcu 指定位交织（无需登录、无需 WASM）；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-showself
+  name: 秀色直播
+  url: https://www.showself.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=www.showself.com/json/CommonRooms.json；resolve=visitor token → POST /v2/rooms/<rid>/members（_ajaxData1=md5(排序参数+sh0wselfh5)）；signing=访客票据 + md5 签名，无需登录；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'
+- source_id: live-yy
+  name: YY 直播
+  url: https://www.yy.com/
+  type: live
+  kind: json
+  origin: commercial
+  priority: p2
+  license: unknown
+  robots: respect
+  enabled: false
+  expect_format: api
+  scope_hint: cn
+  note: 平台接口：enumerate=www.yy.com/apiSearch/doSearch.json?t=120（docs[].ssid + liveOn）；resolve=interface.yy.com/hls/new/get/<ssid>/<ssid>/1200（jsonp3）；signing=jsonp 回调，无客户端签名；实测 verified
+  added_at: '2026-12-04T15:51:30+08:00'

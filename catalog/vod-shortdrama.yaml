@@ -1,0 +1,198 @@
+schema: cnstream/vod-shortdrama/v1
+updated: "2026-12-04"
+note: 短剧（竖屏微短剧）平台调查。原则同 VOD：只登记平台与元数据接口，不存任何播放地址、不逆向 App、不做登录。
+
+scope_decision:
+  include: "影视成品中的短剧（有剧集结构的竖屏剧）"
+  exclude: "网盘资源索引、App 接口逆向、付费解析服务、境外观看站"
+
+platforms:
+  - id: hongguo
+    name: 红果短剧
+    operator: 字节跳动
+    scale: "约 2.87 亿 MAU（awesome-chinese-short-drama 引用，2026-07）"
+    surface: app-only
+    status: excluded-app-only
+    evidence: "hongguo.com 与 hongguo.com/ 均 ConnectError/Timeout，无 Web 站点；开源项目均为第三方客户端或付费解析服务"
+    oss_refs:
+      - "yangbin1322/hongguo-player（5817★，非官方桌面客户端，需 App 接口）"
+      - "parallelpan/hongguo-downloader（1128★，粘贴分享链接付费解析，商业服务）"
+      - "N3urda/hongguoTV（2190★，安卓 TV 客户端）"
+      - "jackotom/hongguo-drama（3034★，已暂停维护）"
+  - id: hema
+    name: 河马剧场
+    scale: "约 4200 万 MAU（同上来源）"
+    surface: web-blocked
+    status: blocked-cloudflare
+    evidence: "www.hemajuchang.com 返回 403 Cloudflare 挑战页（Just a moment...）"
+  - id: douyin-short
+    name: 抖音短剧
+    surface: app-and-site
+    status: 需要登录态
+    evidence: "douyin.com/duanju 404；抖音站点本身对搜索/详情要求登录（已知）"
+  - id: kuaishou-short
+    name: 快手星芒短剧
+    surface: app-and-site
+    status: not-assessed
+    evidence: "本次未探测；快手直播接口已通，短剧频道待定位"
+  - id: iqiyi-short
+    name: 爱奇艺短剧
+    surface: web
+    status: channel-not-located
+    evidence: "pcw-api recommend 的 channel_id 1-34 逐个抽样未发现独立短剧频道；短剧应混在剧集/微剧下，需查 site 频道接口"
+  - id: tencent-short
+    name: 腾讯视频短剧
+    surface: web
+    status: channel-not-located
+    evidence: "v.qq.com/channel/short_play 返回「那条视频不见了」；短剧入口路径未确认"
+  - id: youku-short
+    name: 优酷短剧
+    surface: web
+    status: channel-not-located
+    evidence: "youku.com 首页 1 MB 页面含「短剧」字样，但频道接口路径未定位"
+  - id: mgtv-short
+    name: 芒果TV短剧
+    surface: web
+    status: channel-not-located
+    evidence: "mgtv.com/duanju/ 返回首页壳；需从站内导航定位"
+
+aggregators_rejected:
+  - id: duanju-click
+    name: "duanju.click 短剧搜索 API"
+    status: dead
+    evidence: "https://www.duanju.click/api/short/quark?list 返回 ConnectError"
+    why_rejected: "返回夸克/百度网盘分享链接，属资源索引，不属平台元数据"
+  - id: awesome-chinese-short-drama
+    name: "scccslience-cell/awesome-chinese-short-drama"
+    status: reference-only
+    why_rejected: "其 Web 站（xindongduanju.com / shortdrama.st / chinesedramafree.com）均为境外英文站，超出中国范围"
+
+recommendation:
+  - "短剧头部平台（红果/河马）为 App 独占，无公开 Web 元数据，按红线不逆向，结论为不接入"
+  - "真正可收的是主流长视频平台的短剧频道（爱奇艺/腾讯/优酷/芒果），需先定位频道参数，再复用 vod_filter 的成品筛选"
+  - "短剧筛选规则：有剧集结构（集数≥10）且单集 45s–5min、竖屏；不适用电视剧的 15min 门槛"
+
+oss_survey:
+  note: "短剧开源项目实测（2026-12-04）。多站源客户端把『站源』做成了可枚举对象，实测后结论：可行站源几乎都是灰色聚合站，至少一个含成人内容，按合规红线全部排除。"
+  projects:
+    - repo: "kuoluoss/zhenguojian"
+      stars: 505
+      license: GPL-3.0
+      what: "多站源短剧客户端（真果鉴），Go 核心 native/core/provider_*.go，7 个站源"
+      usage: "只读端点事实，未拷贝代码（GPL 不可搬运）"
+    - repo: "Topkill/guoapp3"
+      stars: 42
+      license: none
+      what: "真果鉴的上游项目（Flutter + Go）"
+      usage: "仅阅读"
+    - repo: "DRDRDRRDDRDR/huangguo-web"
+      stars: 305
+      license: none
+      what: "黄果短剧解析站（Cloudflare Worker 代理）"
+      usage: "仅阅读，未采用"
+    - repo: "vps1986/hghub-clone"
+      stars: 277
+      license: none
+      what: "HGhub 复刻：竖屏短剧网页 + 播放解析代理"
+      usage: "仅阅读，未采用"
+    - repo: "Erlmo/shortplay"
+      stars: 156
+      license: none
+      what: "番茄/红果短剧 DRM 解密播放器"
+      usage: "排除：DRM 解密违反红线"
+    - repo: "iosrxwy/fanqiehehe"
+      stars: 101
+      license: MIT
+      what: "iOS 番茄小说/短剧 去广告解锁会员"
+      usage: "排除：破解会员"
+    - repo: "abclq/home-dns-adblock"
+      stars: 189
+      license: MIT
+      what: "红果/番茄等 App 域名清单（DNS 拦截用）"
+      usage: "仅作域名参考"
+  site_sources_measured:
+    - id: hongguo
+      name: 红果短剧
+      api_hosts: ["api5-normal-sinfonlineb.fqnovel.com", "api5-normal-hl.fqnovel.com"]
+      needs: "App UA（com.phoenix.read/74332）+ 签名（provider_hongguo_sign.go）"
+      status: excluded-app-reverse
+      scale_note: "客户端剧库约 2600 部"
+    - id: huangguo
+      name: 黄果剧场（原黄果视频）
+      hosts: ["huangguoai.com", "huangguoai.fit"]
+      mirror_hosts: ["thu.agdkczeyx.cc", "ttvoij.ediayikma.cc", "thu.ediayikma.cc", "pku.ediayikma.cc", "fdu.ediayikma.cc"]
+      paths: ["/detail/", "/video/"]
+      measured: "huangguoai.com 200（HTML，混淆 JS）；huangguoai.fit 403 Cloudflare"
+      status: excluded-adult-adjacent
+      reason: "首页可见「校园青春AI成人短剧」专辑，内容含成人向"
+    - id: languo
+      name: 蓝果
+      hosts: ["languo.ai"]
+      api_base: "https://api1.languotv.com（页面 meta ll-api-base 暴露）"
+      paths: ["/duanju/hot/", "/ranking/", "/duanju/", "/video/"]
+      measured: "languo.ai/duanju/hot/ 200，78 KB HTML，热榜标题为露骨成人内容"
+      status: excluded-adult
+      reason: "热榜即为色情标题，直接排除"
+    - id: huangdou
+      name: 黄豆
+      hosts: ["tideember.cc", "xqjurgek.top"]
+      paths: ["/api", "/home", "/drama/play"]
+      measured: "两个域名均 ConnectError"
+      status: dead
+  conclusion: "短剧的开源路线只能拿到灰色聚合站（黄果/蓝果/黄豆）与需 App 逆向的红果；前两者含成人内容、后一个越过红线，因此不接入。合规可收的短剧只能是主流长视频平台的短剧频道。"
+
+targets_status:
+  note: 用户确认的目标站（2026-12-04）：红果短剧 / 河马剧场 / 抖音短剧 / 快手星芒 / 爱奇艺·腾讯·优酷·芒果短剧。目标站的开源实现可以采用。
+  items:
+    - id: douyin
+      name: 抖音短剧
+      status: verified
+      endpoint: "GET https://api.amemv.com/aweme/v1/series/billboard/?billboard_type=<1|2|3|4|8>&sub_billboard_type=1&use_new_billboard=1"
+      discovered_by: "zhangbaio/hongguo :: docs/DOUYIN_BOARD_RE.md（原文实测：无需 App/签名/cookie）"
+      fields: "series_id / series_name / stats.total_episode / stats.play_vv / cover_url / desc"
+      measured: "5 个大榜 × 15 条 = 75 条，HTTP 200 JSON"
+      adopted: true
+    - id: kuaishou
+      name: 快手星芒短剧
+      status: verified
+      endpoint: "GET https://api.e.kuaishou.com/rest/miniSeries/wd/hotRank/queryListNew?classifyId=<id>&sourceType=0&count=50"
+      discovered_by: "zhangbaio/hongguo :: docs/KUAISHOU_BOARD_RE.md"
+      fields: "courseId / courseName / episodeDesc / score / computeLabelList[].desc / tagNameList"
+      measured: "12 个子榜共 476 条，HTTP 200 JSON"
+      adopted: true
+    - id: hema
+      name: 河马剧场
+      status: blocked-params
+      endpoint: "POST https://freevideo.zqqds.cn/free-video-portal/portal/<code>（门户私有接口，路径码 1103/1121/1125/1132）"
+      discovered_by: "Gavinme/hmjc-flutter :: lib/core/portal_api.dart + lib/data/content_repository.dart"
+      measured: "端点可达（200），返回 code=1「参数非法」——需 datas 公参加密/签名（portal_crypto.dart）"
+      adopted: partial
+    - id: hongguo
+      name: 红果短剧
+      status: needs-sign
+      endpoint: "App 接口 api5-normal-*.fqnovel.com；需 metasec 签名 + 设备参数"
+      discovered_by: "zhangbaio/hongguo（docs/红果metasec签名、设备池）；zhenguojian :: provider_hongguo_sign.go"
+      adopted: false
+      blocked_reason: "签名/设备层较重；且该仓另含 DRM（spade 解密）与 unidbg 设备模拟，不在本项目采用范围"
+    - id: iqiyi
+      name: 爱奇艺短剧（含长剧频道）
+      status: verified
+      endpoint: "GET https://pcw-api.iqiyi.com/search/recommend/list?channel_id=<n>"
+      measured: "channel 1/2/3/4/6 = 电影/剧集/纪录/动漫/综艺，100/100 通过成品筛选"
+      adopted: true
+    - id: tencent
+      name: 腾讯视频短剧
+      status: channel-not-located
+      discovered_by: "soimort/you-get extractors/qq.py（vv.video.qq.com/getinfo 需 vid）"
+      adopted: false
+    - id: youku
+      name: 优酷短剧
+      status: channel-not-located
+      discovered_by: "soimort/you-get extractors/youku.py"
+      adopted: false
+    - id: mgtv
+      name: 芒果TV短剧
+      status: channel-not-located
+      discovered_by: "soimort/you-get extractors/mgtv.py（pcweb.api.mgtv.com/video/info + episode/list）"
+      adopted: false
+  summary: "6 个目标里 3 个已打通（抖音、快手、爱奇艺），河马卡在公参加密，红果卡在签名，腾讯/优酷/芒果卡在频道定位。"

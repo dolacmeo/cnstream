@@ -1,0 +1,85 @@
+{
+ "imDazui/Tvlist-awesome-m3u-m3u8": [
+  "https://iptv-org.github.io/iptv/index.m3u",
+  "https://iptv-org.github.io/iptv/index.nsfw.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/国内电视台202509.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/移动IPV6IPTV直播源.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/移动ipv6.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/百视TV.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/重庆广电cqccn.m3u",
+  "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/CCTV+卫视-上海联通源.m3u"
+ ],
+ "joevess/IPTV": [
+  "https://mirror.ghproxy.com/raw.githubusercontent.com/joevess/IPTV/main/home.m3u8",
+  "https://mirror.ghproxy.com/raw.githubusercontent.com/joevess/IPTV/main/sources/home_sources.m3u8",
+  "https://mirror.ghproxy.com/raw.githubusercontent.com/joevess/IPTV/main/iptv.m3u8",
+  "https://mirror.ghproxy.com/raw.githubusercontent.com/joevess/IPTV/main/sources/iptv_sources.m3u8",
+  "https://raw.githubusercontent.com/joevess/IPTV/main/home.m3u8",
+  "https://raw.githubusercontent.com/joevess/IPTV/main/sources/home_sources.m3u8",
+  "https://raw.githubusercontent.com/joevess/IPTV/main/iptv.m3u8",
+  "https://raw.githubusercontent.com/joevess/IPTV/main/sources/iptv_sources.m3u8"
+ ],
+ "suxuang/myIPTV": [
+  "https://gh-proxy.org/raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u_",
+  "https://gh-proxy.org/raw.githubusercontent.com/suxuang/myIPTV/main/移动专享.txt_"
+ ],
+ "YanG-1989/m3u": [
+  "https://live.yang-1989.eu.org/Live.m3u",
+  "https://raw.githubusercontent.com/YanG-1989/m3u/refs/heads/main/hosts.txt"
+ ],
+ "akiralereal/iptv": [
+  "http://your-ip:1905/interface.m3u`（推荐带",
+  "http://你的IP:1905/interface.m3u?profile=woshi`。各档共享同一份底层频道与",
+  "http://ip:port/密码/interface.m3u`、`http://ip:port/密码/admin`"
+ ],
+ "EvilCult/iptv-m3u-maker": [],
+ "ngo5/IPTV": [
+  "https://live.zbds.org/tv/iptv6.m3u|IPV6|✔️|✔️|",
+  "https://live.zbds.org/tv/iptv4.m3u|IPV4|✔️|✔️|",
+  "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u|IPV6|✔️|✔️|",
+  "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u|IPV4|✔️|✔️|",
+  "http://82.156.243.185:54321/other.m3u|IPV4|❌|❌|",
+  "https://live.fanmingming.cn/tv/m3u/ipv6.m3u|IPV6|✔️|✔️|",
+  "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u|IPV4|❌|✔️|",
+  "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u|IPV4|✔️|❌|"
+ ],
+ "qist/tvbox": [
+  "https://jihulab.com/okcaptain/kko/raw/main/ok.txt",
+  "https://raw.githubusercontent.com/lm317379829/PyramidStore/pyramid/py.json",
+  "http://xhww.fun/小米/DEMO.json",
+  "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json",
+  "https://神器每日推送.tk/pz.json",
+  "http://pandown.pro/tvbox/tvbox.json",
+  "http://home.jundie.top:81/top98.json",
+  "https://raw.githubusercontent.com/hackyjso/box/main/jzy.txt"
+ ],
+ "gaotianliuyun/gao": [
+  "https://jihulab.com/okcaptain/kko/raw/main/ok.txt",
+  "https://999740.xyz/raw.githubusercontent.com/lm317379829/PyramidStore/pyramid/py.json",
+  "http://xhww.fun/小米/DEMO.json",
+  "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json",
+  "https://神器每日推送.tk/pz.json",
+  "http://pandown.pro/tvbox/tvbox.json",
+  "http://home.jundie.top:81/top98.json"
+ ],
+ "jinenge/tvbox": [
+  "https://jinenge.us.kg/app/tvbox/tvbox.json"
+ ],
+ "Lightconer/tvbox-ysc-config": [
+  "https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FLightconer%2Ftvbox-ysc-config%2Fmain%2Foutput%2Fshield.json",
+  "https://6296.kstore.vip/facat.json`",
+  "https://d.kstore.dev/download/9280/wex.json`",
+  "https://raw.liucn.cc/box/m.json`",
+  "https://szyyds.cn/tv/x.json`",
+  "http://xhztv.top/4k.json`",
+  "http://xmbjm.fh4u.org/dc.txt`",
+  "http://ztha.top/TVBox/GYCK.json`"
+ ],
+ "haoweigem/china-radio": [],
+ "Meroser/IPTV": [
+  "https://gitlab.com/Meroser/IPTV/-/raw/main/IPTV-demo.m3u",
+  "https://gitlab.com/Meroser/IPTV/-/raw/main/IPTV-demo.txt",
+  "https://gitlab.com/Meroser/IPTV/-/raw/main/IPTV-demo.m3u`[推荐✨]",
+  "https://gitlab.com/Meroser/IPTV/-/raw/main/IPTV-demo.txt`"
+ ]
+}

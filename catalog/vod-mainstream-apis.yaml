@@ -1,0 +1,68 @@
+schema: cnstream/vod-mainstream/v1
+updated: "2026-12-04"
+note: 主流视频平台元数据接口候选清单。只登记元数据接口，不登记任何媒体播放地址；playUrl 类字段为网页链接，也不入库。
+
+platforms:
+  - id: bilibili
+    name: 哔哩哔哩
+    status: verified
+    metadata_endpoints:
+      - "GET api.bilibili.com/x/web-interface/wbi/search/type?search_type=video&keyword=<kw>&page=1（需 wbi 签名）"
+      - "GET api.bilibili.com/x/web-interface/nav（取 wbi_img 的 img/sub key）"
+    fields: "bvid / title / author / play / pubdate"
+    measured: "keyword=电影 → code=0，result 20 条"
+    caveat: "ranking/v2 返回 -352（风控）、pgc/season 返回 code 非 0，需 cookie 或调整参数"
+    source: "SocialSisterYi/bilibili-API-collect；scripts/live_search.py 已有 wbi 实现"
+  - id: iqiyi
+    name: 爱奇艺
+    status: verified
+    metadata_endpoints:
+      - "GET pcw-api.iqiyi.com/search/recommend/list?channel_id=<1..>&data_type=1&mode=11&page_id=1&ret_num=20"
+    fields: "tvId / albumId / channelId / name / description / payMark"
+    measured: "channel_id=1 → code=A00000，data.list 有内容，has_next=1"
+    caveat: "返回里的 playUrl 是网页地址（非媒体流），按规则不入库；旧接口 hotplaylist 已 404"
+    source: "everyinfra/iqiyi-api（示例一致）；you-get extractors/iqiyi.py"
+  - id: tencent
+    name: 腾讯视频
+    status: endpoint-alive-needs-vid
+    metadata_endpoints:
+      - "GET vv.video.qq.com/getinfo?vids=<vid>&platform=10201&otype=json"
+    measured: "假 vid 返回 QZOutputJson code=61.1（端点存活，需有效 vids）"
+    caveat: "v.qq.com/x/bu/pagesheet/list 已 404；新版 pbaccess v RPC 需正确 payload（实测 ret=400）"
+    source: "soimort/you-get extractors/qq.py；yt-dlp extractor"
+  - id: mgtv
+    name: 芒果TV
+    status: candidate-unverified
+    metadata_endpoints:
+      - "GET pcweb.api.mgtv.com/video/info?vid=<vid>"
+      - "GET pcweb.api.mgtv.com/episode/list?video_id=<vid>&page=1&size=30"
+    caveat: "ranking/variety/channel 三个路径实测 10001/10004 参数异常；首页 SPA 未取到 vid，接口未验证"
+    source: "soimort/you-get extractors/mgtv.py（端点原文）"
+  - id: youku
+    name: 优酷
+    status: page-only
+    caveat: "list.youku.com/show/... 返回 15KB 空壳；开源实现主要解析播放页，片库元数据路由未定位"
+    source: "belerweb/youku-api（旧草案）、you-get extractors/youku.py"
+  - id: ixigua
+    name: 西瓜视频
+    status: page-only
+    caveat: "api/pc/v2/tag/detail 返回 HTML，路由不对"
+    source: "you-get extractors/ixigua.py；lux extractors/ixigua"
+
+open_source_refs:
+  - {repo: "SocialSisterYi/bilibili-API-collect", stars: 20103, license: "none-stated", use: "B站 API 文档"}
+  - {repo: "soimort/you-get", stars: 56846, license: "NOASSERTION", use: "各平台接口端点"}
+  - {repo: "iawia002/lux", stars: 31869, license: "MIT", use: "交叉验证"}
+  - {repo: "zhangn1985/ykdl", stars: 1542, license: "NOASSERTION", use: "站点覆盖清单"}
+  - {repo: "yt-dlp/yt-dlp", stars: 212742, license: "Unlicense", use: "最新接口形态"}
+
+filter_policy:
+  goal: "只保留影视成品（电影/剧集/动漫/综艺/纪录片），剔除碎片与 UGC"
+  script: "scripts/vod_filter.py"
+  scanner: "scripts/vod_scan_mainstream.py"
+  order: ["标题黑名单", "专辑/剧集结构优先", "分类白名单+时长门槛", "UGC 平台无 season_id 丢弃"]
+  reject_title: "预告|片花|花絮|片段|抢先|速看|解说|混剪|剪辑|二创|reaction|直播回放|回放|幕后|探班|资讯|新闻|广告|未播|NG|彩蛋|特辑|精彩看点|高能|名场面|cut|合集|盘点"
+  min_seconds: {film: 3600, series: 900, anime: 900, variety: 900, doc: 1200, kids: 300}
+  iqiyi_channels: {1: film, 2: series, 3: doc, 4: anime, 6: variety, deny: [5, 7, 8]}
+  measured: "爱奇艺 100/100 保留；B站 UGC 40/40 丢弃"
+  tags_added: ["category/film", "category/series", "category/anime", "category/variety", "feature/paid", "feature/vip"]

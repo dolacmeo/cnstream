@@ -1,0 +1,4 @@
+# 20 · normalize —— 匹配前的名称归一化；strip_noise 里的词在匹配前会被剔除
+kind: normalize
+to_simplified: true
+strip_noise: [高清, 超清, 蓝光, 标清, 纯净, HD, FHD, 4K, 8K, 直播, 频道]

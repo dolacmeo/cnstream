@@ -1,0 +1,749 @@
+schema: cnstream/sources/v1
+updated: '2026-12-05'
+sources:
+- source_id: cand-12f84bd9
+  name: 24live
+  url: https://urlzf.zone.id/iptv-api/output/user_result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-40105994
+  name: 斗鱼一起看
+  url: https://sub.ottiptv.cc/douyuyqk.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-516dac84
+  name: IPV6
+  url: https://raw.liucn.cc/box/lib/tv/ipv6.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-56068545
+  name: 极直播电视(php)
+  url: http://php.cqshushu.ggff.net/jzb.php?公众号【医工学习日志】
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-5b1b8bc0
+  name: Kimentanm
+  url: https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-5b644a13
+  name: 虎牙一起看
+  url: https://sub.ottiptv.cc/huyayqk.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-5c55cb47
+  name: 肥猫
+  url: http://我不是.肥猫.live/TV/tvzb.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-67ad199d
+  name: 16万•MV
+  url: https://gh.tryxd.cn/raw.githubusercontent.com/lystv/short/main/影视/tvb/MTV.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-6a9fba7c
+  name: 综合直播
+  url: http://193.123.86.190:14888/TV/iptv.php
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-75371e26
+  name: 直播
+  url: http://home.jundie.top:81/Cat/tv/live.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-84a64470
+  name: YY轮播
+  url: https://sub.ottiptv.cc/yylunbo.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-8e4a82ca
+  name: Guovin
+  url: https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-98a1a607
+  name: 88KQ
+  url: http://php.cqshushu.ggff.net/kqt.php?公众号【医工学习日志】
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-a1dae9cf
+  name: Kimentanm
+  url: https://ghproxy.net/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-a8e3867e
+  name: live
+  url: http://xhztv.top/xhz/live.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-afd21bd6
+  name: 港澳台
+  url: http://rihou.cc:567/gggg.nzk
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-cd37c925
+  name: SAO0
+  url: https://raw.liucn.cc/box/libs/tv/tvlive.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: cand-f574a5c7
+  name: 平台直播
+  url: http://118.89.172.248:8025/jar/zb.php
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: false
+  note: TVBox 配置发现的候选清单
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-4yt1k-result
+  name: 4yt1k m3u-autoupdate
+  url: https://raw.githubusercontent.com/4yt1k/m3u-autoupdate/master/output/ipv4/result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-akiralereal-iptv
+  name: akiralereal IPTV 聚合
+  url: https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-bestfan-cn-all
+  name: best-fan/iptv-sources 全国汇总
+  url: https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 86KB，Jenkins 自动构建，含状态标记
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-dangjin-awesome
+  name: DangJin awesome-iptv
+  url: https://raw.githubusercontent.com/DangJin/awesome-iptv/main/IPTV.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-fanmingming-itv
+  name: fanmingming/live 电视清单
+  url: https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 29k 星项目；44KB m3u，带 tvg-id
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-guovin-result-ipv4
+  name: Guovin/iptv-api 输出 IPv4
+  url: https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-houou-appletv
+  name: hououinkami AppleTV
+  url: https://raw.githubusercontent.com/hououinkami/AppleTV/main/IPTV.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-hujingguang-cntv1
+  name: hujingguang/ChinaIPTV 国内电视
+  url: https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 76KB，group-title 为省级分组
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-hujingguang-cntv2
+  name: hujingguang/ChinaIPTV 国内备用
+  url: https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV2_GuoNei.m3u8
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 16KB，国内线路备用
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-imdazui-baishi
+  name: imDazui 百视TV
+  url: https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E7%99%BE%E8%A7%86TV.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-imdazui-cctv-sh
+  name: imDazui CCTV+卫视-上海联通
+  url: https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/CCTV%2B%E5%8D%AB%E8%A7%86-%E4%B8%8A%E6%B5%B7%E8%81%94%E9%80%9A%E6%BA%90.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-imdazui-cn-tv
+  name: imDazui 国内电视台
+  url: https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%9B%BD%E5%86%85%E7%94%B5%E8%A7%86%E5%8F%B0202509.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-imdazui-cqgd
+  name: imDazui 重庆广电
+  url: https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E9%87%8D%E5%BA%86%E5%B9%BF%E7%94%B5cqccn.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-inliang-live-all
+  name: Inliang/tvbox 直播全集
+  url: https://raw.githubusercontent.com/Inliang/tvbox/main/lib/live-all.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 236KB，TVBox 生态
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-iptv-org-cn
+  name: iptv-org 中国电视清单
+  url: https://iptv-org.github.io/iptv/countries/cn.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: Unlicense
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 实测 158 条；含宗教/海外台，按标签过滤
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-joevess-iptv
+  name: joevess/IPTV 聚合
+  url: https://raw.githubusercontent.com/joevess/IPTV/main/iptv.m3u8
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-junchao-juntv
+  name: junchao321 JunTV
+  url: https://raw.githubusercontent.com/junchao321/JunTV/main/output/ipv4/result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-jundie-top98
+  name: 俊哥 TVBox 配置
+  url: http://home.jundie.top:81/top98.json
+  type: iptv
+  kind: tvbox
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: tvbox
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-liangziq-live
+  name: liangziq007 ALBB-YSTV
+  url: https://raw.githubusercontent.com/liangziq007/ALBB-YSTV/main/live.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-lightconer-4k
+  name: Lightconer 4K 配置
+  url: http://xhztv.top/4k.json
+  type: iptv
+  kind: tvbox
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: tvbox
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-locemix-tvbox-config
+  name: looomix TVBox 配置
+  url: https://raw.githubusercontent.com/looomix/TVbox-Configs/main/api/tvbox.json
+  type: iptv
+  kind: tvbox
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: tvbox
+  note: TVBox 完整配置：含 maccms 站点与 lives 清单，用于发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-ssili126-iptv
+  name: ssili126/tv 公开清单
+  url: https://raw.githubusercontent.com/ssili126/tv/main/temp/IPTV.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 157KB，,name,url 格式
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-ssili126-zbchannel
+  name: ssili126/tv 直播频道表
+  url: https://raw.githubusercontent.com/ssili126/tv/main/zbchannel.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 806KB，含大量组播（会按红线剔除）
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-terryllt-live
+  name: terryllt live_for_telecom
+  url: https://raw.githubusercontent.com/terryllt/live_for_telecom/main/live.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-tvboxorg-official
+  name: TVboxorg 官方配置
+  url: https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json
+  type: iptv
+  kind: tvbox
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: tvbox
+  note: TVBox 配置：23 个 lives 清单 + 160 个站点，用于发现候选源
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-vbskycn-iptv4
+  name: vbskycn/iptv IPv4 直播源
+  url: https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 65KB m3u，另有 txt 同源
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-vbskycn-iptv4-txt
+  name: vbskycn/iptv IPv4 TXT 版
+  url: https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 33KB，#genre# 分组格式
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-vipxb-zhibo
+  name: vipxb/zhibo 输出
+  url: https://raw.githubusercontent.com/vipxb/zhibo/master/output/ipv4/result.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-wwb521-live
+  name: wwb521 live
+  url: https://raw.githubusercontent.com/wwb521/live/main/tv.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: GitHub code search 发现
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-wyj20-playlist
+  name: wyj20/iptv-playlist 山东电信源
+  url: https://raw.githubusercontent.com/wyj20/iptv-playlist/main/playlist.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p4
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 6KB，56 频道，带时效 token
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-yang1989-live
+  name: YanG-1989 Live
+  url: https://live.yang-1989.eu.org/Live.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-yuechan-live
+  name: YueChan/Live
+  url: https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 本轮 GitHub 搜索新增
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: community-zilong-best-sorted
+  name: zilong7728/Collect-IPTV 精选
+  url: https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u
+  type: iptv
+  kind: m3u
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 90KB，529 频道，带生成时间
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: conv-0ba73e0d
+  name: my-tv直播
+  url: https://raw.githubusercontent.com/lwd461235458/Tvbox-Sin/main/lives/my-tv直播源.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 格式转换器从订阅索引/配置解析
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: conv-0f301f7d
+  name: zzz直播源
+  url: https://raw.githubusercontent.com/lwd461235458/Tvbox-Sin/main/lives/zzz直播源.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 格式转换器从订阅索引/配置解析
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: conv-1687b005
+  name: 精选源
+  url: https://raw.githubusercontent.com/lwd461235458/Tvbox-Sin/main/lives/精选源.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 格式转换器从订阅索引/配置解析
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: conv-93d76b24
+  name: live.txt
+  url: https://github.com/YuanHsing/freed/raw/master/tv/live.txt
+  type: iptv
+  kind: txt
+  origin: community
+  priority: p3
+  license: unknown
+  robots: respect
+  enabled: true
+  expect_format: txt
+  note: 格式转换器解析（订阅索引/TVBox 配置/proxy base64）
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: official-cq-cbg
+  name: 重庆广播电视集团
+  url: https://zbxclive.cbg.cn/app_2/ls_1.stream/playlist.m3u8
+  type: iptv
+  kind: html
+  origin: official
+  priority: p1
+  license: unknown
+  robots: respect
+  enabled: false
+  note: 官方入口侦察发现；official site page scan
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: official-hn-mgtv
+  name: 湖南广播电视台
+  url: https://phoneqqhd.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MiZ1aXA9MTExLjQyLjYwLjE5MyZ0ZXJtPTQmbWFjaWQ9ZWEyYjU2OGYtN2Q2MC00M2JhLWJkNjEtZWU1NGZjY2YwYzMwJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1xcV9waG9uZV9saXZlMiZlcz0xNzk2NDExNTQwJnV1aWQ9YzMyZjlkM2JiZTA0NjlmMTg1ZDlkZjJhODk5MGIwMDMtNmYyYTNjYzEmcz1jOGQ1ODBlNjRjOWRhYzk3MDM1MDY2MjgzMzE1ZDkzYSZ1aWQ9Jm5kdj1wY193ZWItaW1nb3R2LXBjaDUtMS4yLjMmdj0yJmFzPTAmX2NhckNvZGU9MA,,/QCHDZBNEWS1540.m3u8?sftc=v1.1.1-alpha.11ds1_vtp2&ftc=webP1
+  type: iptv
+  kind: html
+  origin: official
+  priority: p1
+  license: unknown
+  robots: respect
+  enabled: false
+  note: 官方入口侦察发现；browser-capture:https://www.mgtv.com/live/
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: official-migu-live
+  name: 咪咕直播轮播（移动 CDN）
+  url: https://raw.githubusercontent.com/bowin6699/migu-live/main/Migu-orig.m3u
+  type: iptv
+  kind: m3u
+  origin: official
+  priority: p1
+  license: MIT
+  robots: respect
+  enabled: true
+  expect_format: m3u
+  note: 42 路；302 目标 heidong.cdn.cmvideo.cn 已下线，换 CDN 主机 cache.ott.fifalive.itv.cmvideo.cn（技法 bowin6699/migu-live）
+  added_at: '2026-12-04T15:49:51+08:00'
+- source_id: official-sd-iqilu
+  name: 山东广播电视台
+  url: https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=57d958e88a5d662841fe760f356ee981&t=1796357536
+  type: iptv
+  kind: html
+  origin: official
+  priority: p1
+  license: unknown
+  robots: respect
+  enabled: false
+  note: 官方入口侦察发现；browser-capture:https://v.iqilu.com/live/sdtv/
+  added_at: '2026-12-04T15:49:51+08:00'

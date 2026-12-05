@@ -1,0 +1,4 @@
+# BuildKit 配置：本机引擎能 docker pull，但 BuildKit 在 "load metadata" 阶段解析不到 docker.io，
+# 所以把 docker.io 指到镜像站。用法见 docker-build.sh（临时 builder，构建后删除）。
+[registry."docker.io"]
+  mirrors = ["docker.m.daocloud.io"]

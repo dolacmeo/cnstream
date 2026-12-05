@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dolacmeo/cnstream/schemas/domains.schema.json",
+  "title": "out/domains.json（域名健康表）",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedAt",
+    "runId",
+    "egressRegion",
+    "domains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cnstream/domains/v1"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "egressRegion": {
+      "enum": [
+        "cn",
+        "overseas"
+      ]
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "suspectAfterDays": {
+          "type": "integer"
+        },
+        "deadAfterDays": {
+          "type": "integer"
+        },
+        "authoritativeRegion": {
+          "type": "string"
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domain",
+          "status",
+          "statusChangedAt",
+          "streamCount",
+          "sourceCount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "pattern": "^[a-z0-9.:-]+$"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "suspect",
+              "dead",
+              "blocked"
+            ]
+          },
+          "statusChangedAt": {
+            "type": "string"
+          },
+          "lastOkAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastFailAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "failStreakDays": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "official": {
+            "type": "boolean"
+          },
+          "orgGuess": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "streamCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sourceCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blacklistReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
