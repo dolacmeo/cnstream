@@ -1,0 +1,12 @@
+# CNStream Python 脚本依赖（Python 3.10+；实测 3.10.11）
+# 安装：python -m pip install -r requirements.txt
+# 脚本的入口、退出码与输出位置见 docs/scripts.md
+
+PyYAML>=6.0          # 所有 sources.d / rules.d / catalog YAML 读写
+jsonschema>=4.0      # scripts/check_contracts.py 的产物契约校验
+httpx>=0.27          # scripts/live_probe.py 等异步探测
+pycryptodome>=3.20   # scripts/live_sports.py 的 AES 解密
+
+# --- 可选：缺失时脚本会退化为不使用对应能力 ---
+# opencc-python-reimplemented>=0.1   # scripts/_cnmatch.py 繁简转换；缺失时按原文匹配
+# playwright>=1.40                   # scripts/vendor/douyin_login.py，仅手动扫码登录，永不参与采集

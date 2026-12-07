@@ -103,6 +103,19 @@ pub enum Priority {
     P4,
 }
 
+/// Compliance tier (docs/compliance.md §3): A official / B open licence / C unlicensed aggregation / D login-gated.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub enum Tier {
+    /// Official site or official CDN public address.
+    A,
+    /// Community list under an explicit open licence (CC0, MIT, ...).
+    B,
+    /// Aggregator / share repository without a licence; disabled by default.
+    C,
+    /// Needs a login, a crack or the site is gone; record the entry only.
+    D,
+}
+
 /// Robots policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]
@@ -111,6 +124,27 @@ pub enum Robots {
     Respect,
     /// Ignore robots.txt; must be justified in note.
     Ignore,
+}
+
+/// Headers the source's own interface expects (doplayer fixlist §S-2, 口径 A).
+///
+/// Only headers a browser visiting the platform's public page would send on its own.
+/// Cookies, tickets and逆向签名 must not appear here (docs/compliance.md §2).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct RequestProfile {
+    /// Referer a browser would send from the platform page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub referer: Option<String>,
+    /// Origin a browser would send from the platform page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
+    /// User-Agent override (desktop or mobile browser UA).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_agent: Option<String>,
+    /// Additional plain headers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extra_headers: Option<BTreeMap<String, String>>,
 }
 
 /// Per-source rate limit override.
@@ -144,6 +178,9 @@ pub struct Source {
     pub priority: Priority,
     /// License of the list (CC0, MIT, unknown, ...).
     pub license: String,
+    /// Compliance tier; omitted entries are derived from origin + license by [Source::effective_tier].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tier: Option<Tier>,
     /// Robots policy.
     pub robots: Robots,
     /// Enabled sources are fetched; default false (opt-in per source).
@@ -155,6 +192,9 @@ pub struct Source {
     /// Headers the source explicitly requires; never used to bypass hotlink protection.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub headers: Option<BTreeMap<String, String>>,
+    /// Structured request policy shared by the resolvers and the /p/ forwarder (口径 A).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request_profile: Option<RequestProfile>,
     /// Expected response format hint.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expect_format: Option<String>,
@@ -199,6 +239,50 @@ impl Source {
         if self.robots == Robots::Ignore && self.note.as_deref().unwrap_or("").trim().is_empty() {
             return Err(bad(format!("source '{id}': robots: ignore requires a note explaining why")));
         }
+        // Login-state capability stays out of the registry on purpose (compliance §2 红线 4).
+        let banned = ["cookie", "authorization", "set-cookie", "x-csrf-token", "x-auth-token"];
+        let check = |headers: &BTreeMap<String, String>, where_: &str| -> Result<(), ConfigError> {
+            for k in headers.keys() {
+                let k = k.to_lowercase();
+                if banned.iter().any(|b| k == *b || k.contains(b)) {
+                    return Err(bad(format!("source '{id}': {where_} must not carry login-state header '{k}' (docs/compliance.md §2)")));
+                }
+            }
+            Ok(())
+        };
+        if let Some(h) = &self.headers { check(h, "headers")?; }
+        if let Some(p) = &self.request_profile { if let Some(h) = &p.extra_headers { check(h, "request_profile.extra_headers")?; } }
         Ok(())
     }
+
+    /// Compliance tier actually stored in the database: the explicit value, else derived from origin and licence.
+    ///
+    /// Derivation follows docs/compliance.md §3 without changing any default: it only labels entries.
+    pub fn effective_tier(&self) -> Tier {
+        if let Some(t) = self.tier { return t; }
+        // maccms (Apple CMS) VOD aggregation sites are the highest-risk category: without an explicit
+        // open licence they are tier C even though they are registered as commercial entries.
+        if self.source_type == SourceType::Vod && self.kind == SourceKind::Maccms && !is_open_license(&self.license) {
+            return Tier::C;
+        }
+        derive_tier(self.origin, &self.license)
+    }
+}
+
+/// Derive the compliance tier from origin + licence (see docs/compliance.md §3 and docs/data-model.md §7).
+pub fn derive_tier(origin: Origin, license: &str) -> Tier {
+    let open = is_open_license(license);
+    match origin {
+        // A: the source is the official site / official CDN, or the platform's own public interface.
+        Origin::Official | Origin::Commercial => if open { Tier::B } else { Tier::A },
+        // B: a community list with an explicit open licence; C otherwise.
+        Origin::Community | Origin::Personal => if open { Tier::B } else { Tier::C },
+    }
+}
+
+/// True when the licence string names an explicit open licence rather than "unknown" / "none" / proprietary.
+pub fn is_open_license(license: &str) -> bool {
+    let l = license.trim().to_ascii_lowercase();
+    if l.is_empty() || l == "unknown" || l == "none" || l == "proprietary" || l == "unlicensed" || l == "no-license" { return false; }
+    l.starts_with("cc0") || l.starts_with("cc-by") || l.contains("mit") || l.contains("apache") || l.contains("bsd") || l.contains("gpl") || l.contains("mpl") || l.contains("isc") || l.contains("unlicense") || l.contains("public-domain") || l.contains("cc-")
 }

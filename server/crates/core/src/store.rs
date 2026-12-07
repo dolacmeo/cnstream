@@ -73,12 +73,29 @@ impl Store {
         Ok(Self { conn })
     }
 
-    /// Apply data/schema.sql (idempotent) and add tables the server needs.
+    /// Borrow the underlying connection (CLI subcommands and read helpers).
+    pub fn connection(&self) -> &Connection { &self.conn }
+
+    /// Apply data/schema.sql (idempotent) and add tables / columns the server needs.
+    ///
+    /// Databases created before those tables moved into schema.sql keep working: every table is created
+    /// with IF NOT EXISTS and every later column is added with a best-effort ALTER TABLE.
     pub fn ensure_schema(&self, schema_sql: &str) -> Result<(), String> {
         self.conn.execute_batch(schema_sql).map_err(|e| format!("schema.sql: {e}"))?;
-        self.conn.execute_batch("CREATE TABLE IF NOT EXISTS raw_cache (source_id TEXT PRIMARY KEY, url TEXT NOT NULL, fetched_at TEXT NOT NULL, etag TEXT, last_modified TEXT, http_status INTEGER, bytes INTEGER, sha256 TEXT, body_path TEXT);").map_err(|e| e.to_string())?;
-        self.conn.execute_batch("CREATE TABLE IF NOT EXISTS probe (stream_key TEXT PRIMARY KEY, ok INTEGER NOT NULL, http_status INTEGER, ttfb_ms INTEGER, checked_at TEXT NOT NULL, error_class TEXT);").map_err(|e| e.to_string())?;
+        self.conn.execute_batch(RAW_CACHE_DDL).map_err(|e| e.to_string())?;
+        self.conn.execute_batch(PROBE_DDL).map_err(|e| e.to_string())?;
+        self.conn.execute_batch(PROBE_HISTORY_DDL).map_err(|e| e.to_string())?;
+        self.ensure_columns();
         Ok(())
+    }
+
+    /// Add columns introduced after a database file was first created (SQLite has no ADD COLUMN IF NOT EXISTS).
+    fn ensure_columns(&self) {
+        for (table, column, ddl) in COLUMN_ADDITIONS {
+            let sql = format!("ALTER TABLE {table} ADD COLUMN {column} {ddl}");
+            // "duplicate column name" is the expected outcome on an up-to-date database.
+            let _ = self.conn.execute_batch(&sql);
+        }
     }
 
     /// Insert a run row.
@@ -97,10 +114,11 @@ impl Store {
     pub fn upsert_sources(&self, sources: &[Source]) -> Result<(), String> {
         let tx = self.conn.unchecked_transaction().map_err(|e| e.to_string())?;
         {
-            let mut stmt = tx.prepare("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,robots,enabled,scope_hint,expect_format,added_at,note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id) DO UPDATE SET name=excluded.name, url=excluded.url, type=excluded.type, kind=excluded.kind, origin=excluded.origin, priority=excluded.priority, license=excluded.license, robots=excluded.robots, enabled=excluded.enabled, scope_hint=excluded.scope_hint, expect_format=excluded.expect_format, note=excluded.note").map_err(|e| e.to_string())?;
+            let mut stmt = tx.prepare("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,tier,robots,request_profile,enabled,scope_hint,expect_format,added_at,note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id) DO UPDATE SET name=excluded.name, url=excluded.url, type=excluded.type, kind=excluded.kind, origin=excluded.origin, priority=excluded.priority, license=excluded.license, tier=excluded.tier, robots=excluded.robots, request_profile=excluded.request_profile, enabled=excluded.enabled, scope_hint=excluded.scope_hint, expect_format=excluded.expect_format, note=excluded.note").map_err(|e| e.to_string())?;
             for s in sources {
                 let j = |v: serde_json::Value| v.as_str().unwrap_or("unknown").to_string();
-                stmt.execute(params![s.source_id, s.name, s.url, j(serde_json::to_value(s.source_type).unwrap_or_default()), j(serde_json::to_value(s.kind).unwrap_or_default()), j(serde_json::to_value(s.origin).unwrap_or_default()), j(serde_json::to_value(s.priority).unwrap_or_default()), s.license, j(serde_json::to_value(s.robots).unwrap_or_default()), s.enabled as i64, s.scope_hint, s.expect_format, s.added_at.clone().unwrap_or_else(|| chrono::Utc::now().to_rfc3339()), s.note]).map_err(|e| e.to_string())?;
+                let profile = s.request_profile.as_ref().and_then(|p| serde_json::to_string(p).ok());
+                stmt.execute(params![s.source_id, s.name, s.url, j(serde_json::to_value(s.source_type).unwrap_or_default()), j(serde_json::to_value(s.kind).unwrap_or_default()), j(serde_json::to_value(s.origin).unwrap_or_default()), j(serde_json::to_value(s.priority).unwrap_or_default()), s.license, j(serde_json::to_value(s.effective_tier()).unwrap_or_default()), j(serde_json::to_value(s.robots).unwrap_or_default()), profile, s.enabled as i64, s.scope_hint, s.expect_format, s.added_at.clone().unwrap_or_else(|| chrono::Utc::now().to_rfc3339()), s.note]).map_err(|e| e.to_string())?;
             }
         }
         tx.commit().map_err(|e| e.to_string())
@@ -187,19 +205,74 @@ impl Store {
         }
         Ok(out)
     }
-    /// Record probe outcomes (upsert per stream).
+    /// Record probe outcomes: one live row per stream plus an append-only probe_history row.
+    ///
+    /// probe_history carries the same stream_key; rule 2 is satisfied because stream_key joins
+    /// stream_source(stream_key, source_id), so every probe stays traceable to its sources.
     pub fn record_probes(&self, results: &[crate::probe::ProbeResult], checked_at: &str) -> Result<usize, String> {
-        self.conn.execute_batch("CREATE TABLE IF NOT EXISTS probe (stream_key TEXT PRIMARY KEY, ok INTEGER NOT NULL, http_status INTEGER, ttfb_ms INTEGER, checked_at TEXT NOT NULL, error_class TEXT);").map_err(|e| e.to_string())?;
-        let _ = self.conn.execute_batch("ALTER TABLE probe ADD COLUMN quality INTEGER NOT NULL DEFAULT 0");
+        self.conn.execute_batch(PROBE_DDL).map_err(|e| e.to_string())?;
+        self.conn.execute_batch(PROBE_HISTORY_DDL).map_err(|e| e.to_string())?;
+        self.ensure_columns();
         let tx = self.conn.unchecked_transaction().map_err(|e| e.to_string())?;
         {
-            let mut stmt = tx.prepare("INSERT INTO probe(stream_key,ok,http_status,ttfb_ms,checked_at,error_class,quality) VALUES(?,?,?,?,?,?,?) ON CONFLICT(stream_key) DO UPDATE SET ok=excluded.ok, http_status=excluded.http_status, ttfb_ms=excluded.ttfb_ms, checked_at=excluded.checked_at, error_class=excluded.error_class, quality=excluded.quality").map_err(|e| e.to_string())?;
+            let mut latest = tx.prepare("INSERT INTO probe(stream_key,ok,http_status,ttfb_ms,checked_at,error_class,quality,protocol,codec,resolution,browser_playable) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(stream_key) DO UPDATE SET ok=excluded.ok, http_status=excluded.http_status, ttfb_ms=excluded.ttfb_ms, checked_at=excluded.checked_at, error_class=excluded.error_class, quality=excluded.quality, protocol=excluded.protocol, codec=excluded.codec, resolution=excluded.resolution, browser_playable=excluded.browser_playable").map_err(|e| e.to_string())?;
+            let mut history = tx.prepare("INSERT INTO probe_history(stream_key,source_id,checked_at,ok,http_status,ttfb_ms,error_class,protocol,codec,resolution,browser_playable) VALUES(?,?,?,?,?,?,?,?,?,?,?)").map_err(|e| e.to_string())?;
             for r in results {
-                stmt.execute(params![r.stream_key, r.ok as i64, r.http_status, r.ttfb_ms as i64, checked_at, r.error_class, r.quality as i64]).map_err(|e| e.to_string())?;
+                let flag = r.browser_playable.map(|v| v as i64);
+                latest.execute(params![r.stream_key, r.ok as i64, r.http_status, r.ttfb_ms as i64, checked_at, r.error_class, r.quality as i64, r.protocol, r.codec, r.resolution, flag]).map_err(|e| e.to_string())?;
+                history.execute(params![r.stream_key, Option::<String>::None, checked_at, r.ok as i64, r.http_status, r.ttfb_ms as i64, r.error_class, r.protocol, r.codec, r.resolution, flag]).map_err(|e| e.to_string())?;
             }
         }
         tx.commit().map_err(|e| e.to_string())?;
         Ok(results.len())
+    }
+
+    /// Write stream -> channel mappings for one run (rule 2: stream_key joins stream_source).
+    pub fn write_mappings(&self, rows: &[crate::candidates::MappingRow], mapped_at: &str) -> Result<usize, String> {
+        let tx = self.conn.unchecked_transaction().map_err(|e| e.to_string())?;
+        {
+            let mut stmt = tx.prepare("INSERT INTO stream_channel(stream_key,channel_id,media_type,evidence,score,mapped_at) VALUES(?,?,?,?,?,?) ON CONFLICT(stream_key,channel_id) DO UPDATE SET media_type=excluded.media_type, evidence=excluded.evidence, score=excluded.score, mapped_at=excluded.mapped_at").map_err(|e| e.to_string())?;
+            for r in rows {
+                stmt.execute(params![r.stream_key, r.channel_id, r.media_type, r.evidence, r.score, mapped_at]).map_err(|e| e.to_string())?;
+            }
+        }
+        tx.commit().map_err(|e| e.to_string())?;
+        Ok(rows.len())
+    }
+
+    /// Accumulate unmatched entry names for one run (docs/mapping.md: a miss is a clue for the anchor).
+    pub fn write_unmatched(&self, rows: &[crate::candidates::UnmatchedRow], seen_at: &str) -> Result<usize, String> {
+        let tx = self.conn.unchecked_transaction().map_err(|e| e.to_string())?;
+        {
+            let mut stmt = tx.prepare("INSERT INTO unmatched(source_id,name_norm,media_hint,count,first_seen,last_seen) VALUES(?,?,?,?,?,?) ON CONFLICT(source_id,name_norm) DO UPDATE SET count=unmatched.count+excluded.count, last_seen=excluded.last_seen, media_hint=COALESCE(excluded.media_hint, unmatched.media_hint)").map_err(|e| e.to_string())?;
+            for r in rows {
+                stmt.execute(params![r.source_id, r.name_norm, r.media_hint, r.count as i64, seen_at, seen_at]).map_err(|e| e.to_string())?;
+            }
+        }
+        tx.commit().map_err(|e| e.to_string())?;
+        Ok(rows.len())
+    }
+
+    /// Drop all unmatched rows so a map run can rebuild them from scratch (S-22).
+    pub fn clear_unmatched(&self) -> Result<(), String> {
+        self.conn.execute("DELETE FROM unmatched", []).map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// Map one run's entries to anchor channels: write stream_channel and unmatched (fixlist §S-15).
+    pub fn map_channels(&self, anchor: &crate::anchor::AnchorIndex, run_id: &str, mapped_at: &str) -> Result<crate::candidates::MapStats, String> {
+        let (mappings, unmatched, mut stats) = crate::candidates::map_run(&self.conn, anchor, run_id)?;
+        stats.mapped = self.write_mappings(&mappings, mapped_at)?;
+        // Housekeeping: a mapping must point at an existing stream row (S-22).
+        let _ = self.conn.execute("DELETE FROM stream_channel WHERE stream_key NOT IN (SELECT stream_key FROM stream)", []);
+        let rows: Vec<crate::candidates::UnmatchedRow> = unmatched.into_values().collect();
+        stats.unmatched = self.write_unmatched(&rows, mapped_at)?;
+        Ok(stats)
+    }
+
+    /// Checkpoint the WAL into the main file so data/state.db can be committed (rules.md 规则 4).
+    pub fn checkpoint(&self) -> Result<(), String> {
+        self.conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE)").map_err(|e| e.to_string())
     }
 
     /// stream_key -> ok for every probed stream.
@@ -209,6 +282,63 @@ impl Store {
         rows.collect::<Result<HashMap<_, _>, _>>().map_err(|e| e.to_string())
     }
 
+}
+
+/// Open a database for reading only with a busy timeout (docs/embedding.md §4).
+pub fn open_read_only(path: &Path) -> Result<Connection, String> {
+    let conn = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(|e| e.to_string())?;
+    conn.busy_timeout(std::time::Duration::from_secs(5)).map_err(|e| e.to_string())?;
+    Ok(conn)
+}
+
+/// DDL kept in the crate so a database created without data/schema.sql still gets the tables.
+const RAW_CACHE_DDL: &str = "CREATE TABLE IF NOT EXISTS raw_cache (source_id TEXT PRIMARY KEY, url TEXT NOT NULL, fetched_at TEXT NOT NULL, etag TEXT, last_modified TEXT, http_status INTEGER, bytes INTEGER, sha256 TEXT, body_path TEXT);";
+/// See data/schema.sql: the authoritative definition of probe.
+const PROBE_DDL: &str = "CREATE TABLE IF NOT EXISTS probe (stream_key TEXT PRIMARY KEY, ok INTEGER NOT NULL CHECK (ok IN (0,1)), http_status INTEGER, ttfb_ms INTEGER, checked_at TEXT NOT NULL, error_class TEXT, quality INTEGER NOT NULL DEFAULT 0, protocol TEXT, codec TEXT, resolution TEXT, browser_playable INTEGER);";
+/// See data/schema.sql: append-only probe history.
+const PROBE_HISTORY_DDL: &str = "CREATE TABLE IF NOT EXISTS probe_history (id INTEGER PRIMARY KEY AUTOINCREMENT, stream_key TEXT NOT NULL, source_id TEXT, checked_at TEXT NOT NULL, ok INTEGER NOT NULL CHECK (ok IN (0,1)), http_status INTEGER, ttfb_ms INTEGER, error_class TEXT, protocol TEXT, codec TEXT, resolution TEXT, browser_playable INTEGER);";
+
+/// Columns added to existing tables after a database was first created.
+const COLUMN_ADDITIONS: &[(&str, &str, &str)] = &[
+    ("probe", "quality", "INTEGER NOT NULL DEFAULT 0"),
+    ("probe", "protocol", "TEXT"),
+    ("probe", "codec", "TEXT"),
+    ("probe", "resolution", "TEXT"),
+    ("probe", "browser_playable", "INTEGER"),
+    ("source", "tier", "TEXT"),
+    ("source", "request_profile", "TEXT"),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn records_latest_probe_and_history_with_new_columns() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(&dir.path().join("state.db")).unwrap();
+        store.ensure_schema("").unwrap();
+        let result = crate::probe::ProbeResult {
+            stream_key: "0123456789abcdef".into(),
+            ok: true,
+            http_status: Some(200),
+            ttfb_ms: 42,
+            quality: 1080,
+            error_class: None,
+            protocol: Some("hls".into()),
+            codec: Some("h264".into()),
+            resolution: Some("1920x1080".into()),
+            browser_playable: Some(true),
+        };
+        store.record_probes(&[result.clone()], "2026-12-07T00:00:00+08:00").unwrap();
+        store.record_probes(&[result], "2026-12-07T01:00:00+08:00").unwrap();
+
+        let (protocol, codec, resolution, flag): (Option<String>, Option<String>, Option<String>, Option<i64>) =
+            store.connection().query_row("SELECT protocol, codec, resolution, browser_playable FROM probe", [], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))).unwrap();
+        assert_eq!((protocol.as_deref(), codec.as_deref(), resolution.as_deref(), flag), (Some("hls"), Some("h264"), Some("1920x1080"), Some(1)));
+        let history: i64 = store.connection().query_row("SELECT COUNT(*) FROM probe_history", [], |r| r.get(0)).unwrap();
+        assert_eq!(history, 2, "every probe is appended to probe_history");
+    }
 }
 
 fn merge_tags(a: Option<&str>, b: &str) -> String {

@@ -11,6 +11,7 @@ use crate::http::Problem;
 use crate::AppState;
 
 /// GET /api/v1/play/{id}
+#[utoipa::path(get, path = "/api/v1/play/{id}", responses((status = 200, description = "ok")))]
 pub async fn handle(State(state): State<Arc<AppState>>, Path(id): Path<String>, headers: axum::http::HeaderMap) -> Response {
     let anchor = state.anchor.load_full();
     let Some(ch) = anchor.by_id(&id) else { return Problem::new(StatusCode::NOT_FOUND, "play_unknown_channel", format!("no channel with id {id}")).into_response() };

@@ -1,12 +1,23 @@
-# 60 · forward —— /p/ 转发策略。inject_referer 必须为 false（红线：不伪造 Referer）
-# allow_domains 为 ["*"] 表示任意公网主机；私网 / 回环 / 组播 / 链路本地无条件拒绝
+# 60 · forward —— /p/ 转发策略。
+# 口径 A（docs/compliance.md §9）：header_profiles 只写「浏览器访问平台公开页面时会自然发送」的头
+# （Referer / Origin / User-Agent / 普通附加头）；默认为空，即不注入任何头，行为与旧版一致。
+# Cookie、票据、签名一律不写（红线第 2 条）。
 kind: forward
 signature_ttl_secs: 86400
 allow_domains: ["*"]
 ports: [80, 443, 8080]
 # allow_private_hosts：允许解析到私网 / 回环地址的主机名，仅供测试或明确的局域网源使用；默认为空（SSRF 防护）
 allow_private_hosts: []
+# 兼容字段；新配置请改用 header_profiles。两者都不得用于伪造来源。
 inject_referer: false
+# 每个条目的 domains 为精确主机或父域后缀（空 = 全部主机）；示例：
+#   - domains: ["bilivideo.com"]
+#     referer: "https://live.bilibili.com/"
+#     user_agent: "Mozilla/5.0 ..."
+header_profiles: []
+# true 时把 allow_domains 收紧为「源登记里出现过的域名集合」（清单 S-2 建议 2）；
+# 注意：媒体 CDN 域名通常与源站不同，收紧后可能大面积 blocked，默认关闭。
+derive_allow_domains_from_sources: false
 user_agent: "cnstream/<version> (+https://github.com/dolacmeo/cnstream)"
 limits:
   max_concurrency: 64

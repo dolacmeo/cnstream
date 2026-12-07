@@ -17,6 +17,15 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 DOMAIN = re.compile(r'(?<![\w.-])(?:[a-z0-9-]+\.)+(?:com|cn|net|org|tv|cc|io|xyz|top|ai|fit)(?![\w.-])', re.I)
+# 锚点频道 id 本身就是域名形态（如 cctv1.cn）；公开产物里的 channelId 是身份键，不是流地址。
+# 扫描域名前先把已登记的锚点 id 从文本里去掉，避免把频道 id 误判成域名泄漏。
+ANCHOR_IDS = set()
+_anchor = ROOT / 'config' / 'anchor' / 'cnrtinfos.json'
+if _anchor.exists():
+    import json as _json
+    for _ch in _json.loads(_anchor.read_text(encoding='utf-8')).get('channels', []):
+        if _ch.get('id'):
+            ANCHOR_IDS.add(_ch['id'])
 PLAY = re.compile(r'\.m3u8|\.mp4|playUrl|play_url|streamUrl|vod_play_url', re.I)
 SECRET_A = r'sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_|AKIA[0-9A-Z]{16}'
 SECRET_B = r'(?:password|passwd|secret|token|api[_-]?key)[ \t]*[=:][ \t]*[^\s]{8,}'
@@ -32,6 +41,10 @@ def scan_file(path, checks):
         text = path.read_text(encoding='utf-8', errors='ignore')
     except OSError:
         return
+    # Anchor channel ids are identity keys, not stream domains.
+    for anchor_id in ANCHOR_IDS:
+        if anchor_id in text:
+            text = text.replace(anchor_id, '""')
     for name, rx, msg in checks:
         for m in rx.finditer(text):
             hit = m.group(0)

@@ -72,6 +72,19 @@ pub struct AnchorIndex {
     channels: Vec<Channel>,
     by_key: HashMap<(String, String), usize>,
     by_id: HashMap<String, usize>,
+    /// Keys that come from the channel's primary name (used to tell `name` from `alias` evidence).
+    primary_keys: std::collections::HashSet<(String, String)>,
+}
+
+/// How a tvg-id / name matched an anchor channel (docs/mapping.md §4).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MatchKind {
+    /// The tvg-id equals the anchor id.
+    IdEqual,
+    /// The normalised name equals the anchor name.
+    Name,
+    /// The normalised name equals one of the anchor aliases.
+    Alias,
 }
 
 const NOISE: [&str; 22] = ["超高清", "uhd", "高清", "hd", "频道", "综合", "电视台", "高码", "标清", "普清", "超清", "ipv6", "itv", "pdtv", "咪咕", "北联", "东联", "斯特", "电信", "联通", "移动", "直播"];
@@ -136,14 +149,18 @@ impl AnchorIndex {
     fn build(channels: Vec<Channel>) -> Self {
         let mut by_key = HashMap::new();
         let mut by_id = HashMap::new();
+        let mut primary_keys = std::collections::HashSet::new();
         for (i, ch) in channels.iter().enumerate() {
             by_id.insert(ch.id.clone(), i);
-            for key in std::iter::once(ch.name.clone()).chain(ch.aliases.iter().cloned()) {
+            for (pos, key) in std::iter::once(ch.name.clone()).chain(ch.aliases.iter().cloned()).enumerate() {
                 let k = normalize_name(&key);
-                if !k.is_empty() { by_key.entry((ch.media_type.clone(), k)).or_insert(i); }
+                if k.is_empty() { continue; }
+                let bucket = (ch.media_type.clone(), k.clone());
+                if pos == 0 { primary_keys.insert(bucket.clone()); }
+                by_key.entry(bucket).or_insert(i);
             }
         }
-        Self { channels, by_key, by_id }
+        Self { channels, by_key, by_id, primary_keys }
     }
 
     /// Number of channels.
@@ -163,10 +180,18 @@ impl AnchorIndex {
 
     /// Look up by tvg-id (anchor id) first, then by normalised name; only channels of the given media type (tv / radio) match.
     pub fn find(&self, tvg_id: Option<&str>, name: &str, media: &str) -> Option<&Channel> {
-        if let Some(id) = tvg_id { if let Some(&i) = self.by_id.get(id) { if self.channels[i].media_type == media { return Some(&self.channels[i]); } } }
+        self.match_with_evidence(tvg_id, name, media).map(|(ch, _)| ch)
+    }
+
+    /// Like [Self::find], also reporting how the entry matched (used for stream_channel.evidence).
+    pub fn match_with_evidence(&self, tvg_id: Option<&str>, name: &str, media: &str) -> Option<(&Channel, MatchKind)> {
+        if let Some(id) = tvg_id { if let Some(&i) = self.by_id.get(id) { if self.channels[i].media_type == media { return Some((&self.channels[i], MatchKind::IdEqual)); } } }
         let key = normalize_name(name);
         if key.is_empty() { return None; }
-        self.by_key.get(&(media.to_string(), key)).map(|&i| &self.channels[i])
+        let bucket = (media.to_string(), key);
+        let &i = self.by_key.get(&bucket)?;
+        let kind = if self.primary_keys.contains(&bucket) { MatchKind::Name } else { MatchKind::Alias };
+        Some((&self.channels[i], kind))
     }
 }
 

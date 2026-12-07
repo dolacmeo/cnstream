@@ -12,6 +12,7 @@ pub mod egress;
 pub mod fetch;
 pub mod settings;
 pub mod anchor;
+pub mod candidates;
 pub mod classify;
 pub mod config;
 pub mod probe;

@@ -131,6 +131,83 @@ def t_vod_ok():
         pass
 
 
+# ---- 嵌入消费契约（docs/embedding.md，清单 S-12） ----
+
+def t_embedding_contract():
+    """doplayer 只读依赖的表与列必须在 data/schema.sql 里定义。"""
+    conn = sqlite3.connect(':memory:')
+    conn.executescript((ROOT / 'data/schema.sql').read_text(encoding='utf-8'))
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
+    need_tables = {'source', 'stream', 'stream_source', 'stream_channel', 'vod_site', 'probe', 'probe_history'}
+    assert need_tables <= tables, need_tables - tables
+    columns = {
+        'source': {'enabled', 'license', 'robots', 'origin', 'tier', 'added_at', 'last_ok_at'},
+        'stream': {'stream_key', 'url_norm', 'type', 'protocol', 'codec', 'quality', 'last_ok_at'},
+        'stream_source': {'stream_key', 'source_id', 'first_seen', 'last_seen', 'last_ok_at'},
+        'stream_channel': {'stream_key', 'channel_id', 'media_type', 'evidence', 'score', 'mapped_at'},
+        'vod_site': {'source_id', 'api_base', 'status', 'last_ok_at', 'checked_at'},
+        'probe': {'stream_key', 'ok', 'checked_at', 'protocol', 'codec', 'resolution', 'browser_playable'},
+        'probe_history': {'stream_key', 'checked_at', 'ok'},
+    }
+    for table, need in columns.items():
+        actual = {r[1] for r in conn.execute('PRAGMA table_info(%s)' % table)}
+        assert need <= actual, (table, need - actual)
+    meta = dict(conn.execute('SELECT key, value FROM meta'))
+    assert meta.get('schema_version') == 'cnstream/db/v1', meta
+    assert 'schema_extensions' in meta, '缺少 meta.schema_extensions'
+    conn.close()
+
+
+# ---- catalog 与实测一致（清单 S-4/S-11） ----
+
+def t_live_catalog_consistency():
+    """live-platforms.yaml 的 implemented/status 必须与 cnstream-server verify 的实测记录一致。"""
+    import yaml
+    catalog = yaml.safe_load((ROOT / 'catalog/live-platforms.yaml').read_text(encoding='utf-8'))
+    verify_path = ROOT / 'catalog/live-verify.json'
+    assert verify_path.is_file(), '缺少 catalog/live-verify.json（跑 cnstream-server verify）'
+    verify = json.loads(verify_path.read_text(encoding='utf-8'))
+    by_id = {p['id']: p for p in catalog['platforms']}
+    records = verify.get('platforms', [])
+    assert records, 'live-verify.json 没有记录'
+    for rec in records:
+        entry = by_id.get(rec['platform'])
+        assert entry is not None, ('catalog 缺少平台', rec['platform'])
+        ok = bool(rec.get('list_ok') and rec.get('resolve_ok'))
+        assert entry.get('supported') is True, (rec['platform'], 'supported 应为 true')
+        assert entry.get('implemented') is True, (rec['platform'], 'implemented（代码实现）应为 true')
+        assert bool(entry.get('verified_resolve')) == ok, (
+            rec['platform'], 'verified_resolve 与实测不一致', entry.get('verified_resolve'), ok)
+        expected_status = 'verified' if rec.get('resolve_ok') else 'failed-verify'
+        assert entry.get('status') == expected_status, (
+            rec['platform'], 'status 与实测不一致', entry.get('status'), expected_status)
+    for unsupported in ('kugou', 'showself', 'migu'):
+        entry = by_id.get(unsupported)
+        assert entry is not None, ('catalog 缺少平台', unsupported)
+        assert entry.get('supported') is False and entry.get('implemented') is False, (unsupported, 'supported/implemented 应为 false')
+        assert entry.get('verified_resolve') is False, (unsupported, 'verified_resolve 应为 false')
+
+
+# ---- 提交的 state.db 与 schema/文档一致（S-12/S-18） ----
+
+def t_db_files():
+    """提交的 data/state.db 必须包含文档承诺的扩展列，meta 记下每一批加法。"""
+    db = ROOT / 'data/state.db'
+    if not db.exists():
+        return
+    conn = sqlite3.connect(f'file:{db.as_posix()}?mode=ro', uri=True)
+    try:
+        source_cols = {r[1] for r in conn.execute('PRAGMA table_info(source)')}
+        probe_cols = {r[1] for r in conn.execute('PRAGMA table_info(probe)')}
+        meta = dict(conn.execute('SELECT key, value FROM meta'))
+        assert 'request_profile' in source_cols, 'state.db 缺 source.request_profile（跑 scripts/migrate_v1_extensions.py）'
+        assert {'protocol', 'codec', 'resolution', 'browser_playable'} <= probe_cols, 'state.db 缺 probe 新列'
+        assert 'request_profile' in meta.get('schema_extensions', ''), 'meta.schema_extensions 未记录 request_profile'
+        assert meta.get('schema_version') == 'cnstream/db/v1', meta
+    finally:
+        conn.close()
+
+
 # ---- 项目规则 1/2/3 的契约检查 ----
 
 def t_provenance_columns():
@@ -161,6 +238,28 @@ def t_shortdrama_clean():
         assert bad not in body, ('短剧产物含播放地址字段: %s' % bad)
 
 
+def t_anchor():
+    """锚点与 source.json 必须自洽（规则 2：数据可回溯）。"""
+    import hashlib
+    anchor = ROOT / 'config' / 'anchor' / 'cnrtinfos.json'
+    source = ROOT / 'config' / 'anchor' / 'source.json'
+    assert anchor.is_file(), 'config/anchor/cnrtinfos.json 缺失（跑 scripts/import_cnrtinfos.py）'
+    assert source.is_file(), 'config/anchor/source.json 缺失（跑 scripts/import_cnrtinfos.py）'
+    raw = anchor.read_bytes()
+    doc = json.loads(raw)
+    meta = json.loads(source.read_text(encoding='utf-8'))
+    assert doc['schema'] == 'cnrtinfos/v1', doc.get('schema')
+    channels = doc['channels']
+    assert len(channels) >= 500, len(channels)
+    assert meta['schema'] == 'cnstream/anchor-source/v1', meta.get('schema')
+    assert hashlib.sha256(raw).hexdigest() == meta['anchorSha256'], '锚点 sha256 与 source.json 不一致（手改过锚点？）'
+    assert meta['channels']['total'] == len(channels), (meta['channels']['total'], len(channels))
+    ids = [c['id'] for c in channels]
+    assert len(ids) == len(set(ids)), '锚点 id 有重复'
+    numbers = [c['number'] for c in channels]
+    assert len(numbers) == len(set(numbers)), '锚点台号有重复'
+
+
 def t_rules_docs():
     rules = (ROOT / 'docs/rules.md').read_text(encoding='utf-8')
     refs = (ROOT / 'docs/REFERENCES.md').read_text(encoding='utf-8')
@@ -177,6 +276,10 @@ def t_rules_docs():
 
 for name, fn in [
     ('provenance 字段齐全（规则1/2）', t_provenance_columns),
+    ('嵌入消费契约（S-12）', t_embedding_contract),
+    ('提交库与契约一致（S-18）', t_db_files),
+    ('catalog 与实测一致（S-4/S-11）', t_live_catalog_consistency),
+    ('锚点与 source.json 自洽', t_anchor),
     ('规则与引用文档齐全（规则3）', t_rules_docs),
     ('短剧产物零播放地址', t_shortdrama_clean),
 ]:

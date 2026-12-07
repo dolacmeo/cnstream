@@ -1,6 +1,6 @@
 # CNStream MCP 使用说明
 
-> 适用版本：v0.1.0
+> 适用版本：v0.1.2
 
 服务端内置一个 MCP（Model Context Protocol）服务，传输层为 Streamable HTTP，路径 `/mcp`。工具与 REST 接口共用同一套逻辑，返回 JSON 文本。
 
@@ -27,7 +27,7 @@
 返回示例：
 
 ```json
-{ "version": "0.1.0", "configVersion": "0fba59672717", "configLoadedAt": "2025-01-01T12:28:03+08:00",
+{ "version": "0.1.1", "configVersion": "0fba59672717", "configLoadedAt": "2025-01-01T12:28:03+08:00",
   "sourcesByType": { "iptv": 59, "radio": 4, "vod": 272, "live": 13, "music": 8 }, "scripts": [], "lastError": null }
 ```
 
@@ -39,20 +39,25 @@
 
 ## 工具一览
 
-| 工具 | 对应接口 |
-|---|---|
-| `cnstream_status` | `GET /api/v1/status` |
-| `cnstream_live_platforms` | `GET /api/v1/live/platforms` |
-| `cnstream_live_rooms` | `GET /api/v1/live/rooms?platform=` |
-| `cnstream_live_resolve` | `GET /api/v1/live/rooms/{platform}/{room}` |
-| `cnstream_vod_sites` | `GET /api/v1/vod/sites` |
-| `cnstream_vod_search` | `GET /api/v1/vod/search` |
-| `cnstream_vod_detail` | `GET /api/v1/vod/detail` |
-| `cnstream_vod_resolve` | `POST /api/v1/vod/resolve` |
-| `cnstream_music_platforms` | `GET /api/v1/music/platforms` |
-| `cnstream_music_search` | `GET /api/v1/music/search` |
-| `cnstream_music_playlist` | `GET /api/v1/music/playlist` |
-| `cnstream_music_resolve` | `POST /api/v1/music/resolve` |
+| 工具 | 对应接口 | 说明 |
+|---|---|---|
+| `cnstream_status` | `GET /api/v1/status` | 运行状态与探测进度 |
+| `cnstream_live_platforms` | `GET /api/v1/live/platforms` | 平台能力（`supported`/`auth_required` 等）与注册表状态 |
+| `cnstream_live_rooms` | `GET /api/v1/live/rooms?platform=` | 房间列表（分页/分区） |
+| `cnstream_live_room_info` | `GET /api/v1/live/rooms/{platform}/{room}/info` | 仅元数据：标题/主播/封面；拉流失败也能用 |
+| `cnstream_live_resolve` | `GET /api/v1/live/rooms/{platform}/{room}` | 解析播放地址 |
+| `cnstream_live_categories` | `GET /api/v1/live/categories?platform=` | 分区（哔哩哔哩/斗鱼） |
+| `cnstream_live_featured` | `GET /api/v1/live/featured?limit=` | 跨平台热门 |
+| `cnstream_vod_sites` | `GET /api/v1/vod/sites` | 站点 + 健康状态 |
+| `cnstream_vod_search` | `GET /api/v1/vod/search` | 单站或 `sites=all` 跨站（默认过滤成人分类） |
+| `cnstream_vod_match` | `GET /api/v1/vod/match` | 只回答「有没有源」 |
+| `cnstream_vod_detail` | `GET /api/v1/vod/detail` | 详情（不含播放地址） |
+| `cnstream_vod_resolve` | `POST /api/v1/vod/resolve` | 按需解析单集 |
+| `cnstream_music_platforms` | `GET /api/v1/music/platforms` | provider 能力与鉴权要求 |
+| `cnstream_music_search` | `GET /api/v1/music/search` | 搜索 |
+| `cnstream_music_playlist` | `GET /api/v1/music/playlist` | 歌单 |
+| `cnstream_music_resolve` | `POST /api/v1/music/resolve` | 结构化解析（含 `reason`） |
+| `cnstream_music_lyrics` | `GET /api/v1/music/lyrics` | LRCLIB / 平台原生歌词 |
+| `cnstream_music_cover` | `GET /api/v1/music/cover` | MusicBrainz + Cover Art Archive |
 
 工具返回接口的 JSON 文本；接口返回非 200 时文本以 `HTTP <状态码>: ` 开头。经 MCP 调用时生成的转发地址主机名为本机地址。
-

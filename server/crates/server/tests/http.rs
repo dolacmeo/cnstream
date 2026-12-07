@@ -21,8 +21,8 @@ fn state_with_forward(cfg: &std::path::Path, allow_domains: &str, upstream_port:
     std::fs::write(cfg.join("rules.d/60-forward.yaml"), format!("kind: forward\nallow_domains: [{allow_domains}]\nports: [80, 443, {upstream_port}]\nallow_private_hosts: [\"127.0.0.1\"]\n")).unwrap();
     std::fs::write(cfg.join("sources.d/20-radio.yaml"), SOURCE).unwrap();
     let config = cnstream_server::cli::build_config(cfg).unwrap();
-    let proxy = cnstream_server::build_proxy(&config.get().rules.forward).unwrap();
-    Arc::new(cnstream_server::AppState { config, admin_token: "test-token".into(), secret: b"test-secret-0123456789abcdef".to_vec(), proxy: arc_swap::ArcSwap::from_pointee(proxy), db_path: cfg.join("state.db"), config_dir: cfg.to_path_buf(), anchor: arc_swap::ArcSwap::from_pointee(cnstream_core::anchor::AnchorIndex::empty()), probe: std::sync::Arc::new(tokio::sync::Mutex::new(cnstream_server::probe::Progress::default())), started_at: std::time::Instant::now() })
+    let proxy = cnstream_server::build_proxy(&config.get().rules.forward, &config.get().sources).unwrap();
+    Arc::new(cnstream_server::AppState { config, admin_token: "test-token".into(), secret: b"test-secret-0123456789abcdef".to_vec(), proxy: arc_swap::ArcSwap::from_pointee(proxy), db_path: cfg.join("state.db"), config_dir: cfg.to_path_buf(), anchor: arc_swap::ArcSwap::from_pointee(cnstream_core::anchor::AnchorIndex::empty()), logos_dir: cfg.join("logos"), logos: arc_swap::ArcSwap::from_pointee(std::collections::HashSet::new()), probe: std::sync::Arc::new(tokio::sync::Mutex::new(cnstream_server::probe::Progress::default())), started_at: std::time::Instant::now() })
 }
 
 fn state(cfg: &std::path::Path) -> Arc<cnstream_server::AppState> {
@@ -266,4 +266,113 @@ fn anchor_cctv5_id() -> String {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../config/anchor/cnrtinfos.json");
     let idx = cnstream_core::anchor::AnchorIndex::load(&path).unwrap();
     idx.find(None, "CCTV-5", "tv").unwrap().id.to_string()
+}
+
+#[tokio::test]
+async fn logos_are_served_from_the_data_dir() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = dir.path().join("config");
+    std::fs::create_dir_all(&cfg).unwrap();
+    let st = state(&cfg);
+    let logos = dir.path().join("logos");
+    std::fs::create_dir_all(logos.join("x256")).unwrap();
+    let png = b"\x89PNG\r\n\x1a\n fake body";
+    std::fs::write(logos.join("x256/0000000001.png"), png).unwrap();
+    let mut st2 = Arc::try_unwrap(st).ok().expect("unique");
+    st2.logos_dir = logos.clone();
+    st2.logos = arc_swap::ArcSwap::from_pointee(cnstream_server::logos::scan(&logos));
+    let st = Arc::new(st2);
+    let app = cnstream_server::http::build_router(st.clone());
+    assert!(st.logos.load().contains("0000000001"), "scan finds the file");
+    let res = app.clone().oneshot(Request::builder().uri("/logos/x256/0000000001.png").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(res.headers()[header::CONTENT_TYPE], "image/png");
+    assert_eq!(res.headers()[header::CACHE_CONTROL], "public, max-age=604800");
+    assert_eq!(res.into_body().collect().await.unwrap().to_bytes().as_ref(), png);
+    // unknown file, path traversal and a bare directory all 404 instead of leaking
+    for uri in ["/logos/x256/0000000002.png", "/logos/../config/anchor/cnrtinfos.json", "/logos/x256/"] {
+        let res = app.clone().oneshot(Request::builder().uri(uri).body(Body::empty()).unwrap()).await.unwrap();
+        assert_eq!(res.status(), StatusCode::NOT_FOUND, "{uri}");
+    }
+}
+
+#[tokio::test]
+async fn playlist_writes_tvg_logo_only_for_existing_files() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = dir.path().join("config");
+    std::fs::create_dir_all(&cfg).unwrap();
+    let port = mock_upstream().await;
+    let mut st = state_with_forward(&cfg, "\"*\"", port);
+    let anchor_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../config/anchor/cnrtinfos.json");
+    let anchor = cnstream_core::anchor::AnchorIndex::load(&anchor_path).unwrap_or_else(|e| panic!("{}: {e}", anchor_path.display()));
+    let cctv5 = anchor.find(None, "CCTV-5", "tv").unwrap().number.clone();
+    let logos = dir.path().join("logos");
+    std::fs::create_dir_all(logos.join("x256")).unwrap();
+    std::fs::write(logos.join(format!("x256/{cctv5}.png")), b"\x89PNG\r\n\x1a\n").unwrap();
+    let mut st2 = Arc::try_unwrap(st).ok().expect("unique");
+    st2.anchor = arc_swap::ArcSwap::from_pointee(anchor);
+    st2.logos_dir = logos.clone();
+    st2.logos = arc_swap::ArcSwap::from_pointee(cnstream_server::logos::scan(&logos));
+    st = Arc::new(st2);
+    let conn = rusqlite::Connection::open(&st.db_path).unwrap();
+    conn.execute_batch(include_str!("../../../../data/schema.sql")).unwrap();
+    let now = chrono::Utc::now().to_rfc3339();
+    conn.execute("INSERT INTO run(run_id,started_at,stats) VALUES('r1',?,'{}')", [&now]).unwrap();
+    conn.execute("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,enabled,added_at) VALUES('src-tv','src-tv','https://example.invalid/x','iptv','m3u','community','p3','unknown',1,?)", [&now]).unwrap();
+    // distinct non-loopback URLs: norm_url drops private hosts, and identical URLs collapse to one stream key
+    for (seq, name) in [(0, "CCTV-5"), (1, "CCTV-1")] {
+        let url = format!("http://a.example/ch{seq}.m3u8");
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,created_at) VALUES(?,?,?,?,?,?,NULL,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, now]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![format!("s{seq}"), url, url, "http", "127.0.0.1", "127.0.0.1", format!("/live/ch{seq}.m3u8"), "iptv", now, now, 4]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![format!("s{seq}"), "src-tv", now, now]).unwrap();
+    }
+    drop(conn);
+    let app = cnstream_server::http::build_router(st.clone());
+    let res = app.clone().oneshot(Request::builder().uri("/api/v1/playlist/tv.m3u").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let text = body_text(res).await;
+    // the channel with a file gets the attribute, pointing at this server
+    assert!(text.contains(&format!("tvg-logo=\"http://127.0.0.1:8931/logos/x256/{cctv5}.png\"")), "{text}");
+    // the one without a file gets no attribute at all, so players show their own placeholder
+    let cctv1 = text.lines().find(|l| l.contains("CCTV-1 综合")).expect("CCTV-1 listed");
+    assert!(!cctv1.contains("tvg-logo"), "{cctv1}");
+    // txt playlists never carry attributes
+    let res = app.clone().oneshot(Request::builder().uri("/api/v1/playlist/tv.txt").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    assert!(!body_text(res).await.contains("tvg-logo"));
+    // turning the rule off drops the attribute without touching the files
+    drop(app);
+    std::fs::write(cfg.join("rules.d/50-playlist.yaml"), "kind: playlist\ntvg_logo: false\n").unwrap();
+    let mut st3 = Arc::try_unwrap(st).ok().expect("unique");
+    st3.config.reload().expect("reload with tvg_logo: false");
+    st3.anchor = arc_swap::ArcSwap::from_pointee(cnstream_core::anchor::AnchorIndex::load(&anchor_path).unwrap());
+    st3.logos = arc_swap::ArcSwap::from_pointee(cnstream_server::logos::scan(&logos));
+    let app = cnstream_server::http::build_router(Arc::new(st3));
+    let res = app.oneshot(Request::builder().uri("/api/v1/playlist/tv.m3u").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    assert!(!body_text(res).await.contains("tvg-logo"));
+}
+
+#[tokio::test]
+async fn openapi_covers_every_route_and_live_capabilities_are_explicit() {
+    let dir = tempfile::tempdir().unwrap();
+    let app = cnstream_server::http::build_router(state(dir.path()));
+
+    let res = app.clone().oneshot(Request::builder().uri("/openapi.json").body(Body::empty()).unwrap()).await.unwrap();
+    let doc: serde_json::Value = serde_json::from_str(&body_text(res).await).unwrap();
+    let paths = doc["paths"].as_object().unwrap();
+    for path in ["/api/v1/health", "/api/v1/status", "/api/v1/admin/reload", "/api/v1/admin/probe", "/api/v1/playlist/{kind}", "/api/v1/play/{id}", "/api/v1/live/platforms", "/api/v1/live/rooms", "/api/v1/live/rooms/{platform}/{room}", "/api/v1/live/rooms/{platform}/{room}/info", "/api/v1/live/categories", "/api/v1/live/featured", "/api/v1/vod/sites", "/api/v1/vod/search", "/api/v1/vod/match", "/api/v1/vod/detail", "/api/v1/vod/resolve", "/api/v1/music/platforms", "/api/v1/music/search", "/api/v1/music/playlist", "/api/v1/music/resolve", "/api/v1/music/lyrics", "/api/v1/music/cover", "/logos/{*number}", "/p/{exp}/{sig}/{target}"] {
+        assert!(paths.contains_key(path), "openapi is missing {path}");
+    }
+
+    // Capabilities are explicit fields (fixlist §S-1/S-3), not inferred from the note text.
+    let res = app.clone().oneshot(Request::builder().uri("/api/v1/live/platforms").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let text = body_text(res).await;
+    for field in ["\"supported\":true", "\"paginatable\":true", "\"has_categories\":true", "\"verify_method\"", "\"enabled\"", "\"tier\"", "\"license\""] {
+        assert!(text.contains(field), "platform payload lacks {field}: {text}");
+    }
+
+    // enabled_only=1 hides disabled sources instead of listing them (default behaviour unchanged).
+    let res = app.oneshot(Request::builder().uri("/api/v1/live/platforms?enabled_only=1").body(Body::empty()).unwrap()).await.unwrap();
+    let text = body_text(res).await;
+    assert_eq!(text, "{\"platforms\":[]}", "{text}");
 }

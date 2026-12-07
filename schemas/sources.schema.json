@@ -51,7 +51,8 @@
               "iptv",
               "radio",
               "vod",
-              "live"
+              "live",
+              "music"
             ]
           },
           "kind": {

@@ -19,8 +19,17 @@ pub const CONFIG_VERSION_HEADER: &str = "x-cnstream-config";
 /// OpenAPI document.
 #[derive(OpenApi)]
 #[openapi(
-    info(title = "CNStream Server", version = "0.1.0", description = "Local media server: REST API, MCP at /mcp, media forwarding at /p/."),
-    paths(health, status, admin_reload),
+    info(title = "CNStream Server", version = "0.1.2", description = "Local media server: REST API, MCP at /mcp, media forwarding at /p/."),
+    paths(
+        health, status, admin_reload, admin_probe,
+        crate::playlist::handle, crate::play::handle, crate::forward::handle, crate::logos::handle,
+        crate::extra::live_platforms, crate::extra::live_rooms, crate::extra::live_categories,
+        crate::extra::live_featured, crate::extra::live_resolve, crate::extra::live_room_info,
+        crate::extra::vod_sites_h, crate::extra::vod_search, crate::extra::vod_match,
+        crate::extra::vod_detail, crate::extra::vod_resolve,
+        crate::extra::music_platforms, crate::extra::music_search, crate::extra::music_playlist,
+        crate::extra::music_resolve, crate::extra::music_lyrics, crate::extra::music_cover,
+    ),
     components(schemas(HealthResponse, StatusResponse, FileDto, ReloadResponse, Problem))
 )]
 pub struct ApiDoc;
@@ -107,12 +116,21 @@ pub struct Problem {
     pub detail: String,
     /// Stable error code.
     pub code: String,
+    /// Optional machine-readable sub-reason (e.g. `platform_requires_login` for music).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
 }
 
 impl Problem {
     /// Build a problem.
     pub fn new(status: StatusCode, code: &str, detail: impl Into<String>) -> Self {
-        Self { type_uri: "https://github.com/dolacmeo/cnstream/blob/main/docs/api.md#errors".into(), title: status.canonical_reason().unwrap_or("error").to_string(), status: status.as_u16(), detail: detail.into(), code: code.into() }
+        Self { type_uri: "https://github.com/dolacmeo/cnstream/blob/main/docs/api.md#errors".into(), title: status.canonical_reason().unwrap_or("error").to_string(), status: status.as_u16(), detail: detail.into(), code: code.into(), reason: None }
+    }
+
+    /// Attach a machine-readable reason so callers can tell a compliance refusal from a network error.
+    pub fn with_reason(mut self, reason: impl Into<String>) -> Self {
+        self.reason = Some(reason.into());
+        self
     }
 }
 
@@ -171,12 +189,13 @@ async fn admin_reload(State(state): State<Arc<AppState>>, headers: HeaderMap, bo
         return Problem::new(StatusCode::UNAUTHORIZED, "admin_unauthorized", "missing or invalid admin token").into_response();
     }
     match state.config.reload() {
-        Ok(snap) => { if let Ok(p) = crate::build_proxy(&snap.rules.forward) { state.proxy.store(Arc::new(p)); } state.anchor.store(Arc::new(crate::load_anchor(&state.config_dir))); Json(ReloadResponse { ok: true, config_version: snap.version.clone(), files: snap.files.len() }).into_response() },
+        Ok(snap) => { if let Ok(p) = crate::build_proxy(&snap.rules.forward, &snap.sources) { state.proxy.store(Arc::new(p)); } state.anchor.store(Arc::new(crate::load_anchor(&state.config_dir))); state.logos.store(Arc::new(crate::logos::scan(&state.logos_dir))); Json(ReloadResponse { ok: true, config_version: snap.version.clone(), files: snap.files.len() }).into_response() },
         Err(err) => Problem::new(StatusCode::UNPROCESSABLE_ENTITY, "config_rejected", err.to_string()).into_response(),
     }
 }
 
 /// POST /api/v1/admin/probe?types=tv,radio: start a background reachability probe (admin token).
+#[utoipa::path(post, path = "/api/v1/admin/probe", responses((status = 200, description = "ok")))]
 async fn admin_probe(State(state): State<Arc<AppState>>, Query(q): Query<std::collections::HashMap<String, String>>) -> Response {
     let running = state.probe.lock().await.running;
     if running { return Json(serde_json::json!({ "ok": false, "started": false, "reason": "already running" })).into_response(); }
@@ -224,14 +243,21 @@ pub fn build_router(state: Arc<AppState>) -> Router {
         .route("/api/v1/live/platforms", get(crate::extra::live_platforms))
         .route("/api/v1/live/rooms", get(crate::extra::live_rooms))
         .route("/api/v1/live/rooms/{platform}/{room}", get(crate::extra::live_resolve))
+        .route("/api/v1/live/rooms/{platform}/{room}/info", get(crate::extra::live_room_info))
+        .route("/api/v1/live/categories", get(crate::extra::live_categories))
+        .route("/api/v1/live/featured", get(crate::extra::live_featured))
         .route("/api/v1/vod/sites", get(crate::extra::vod_sites_h))
         .route("/api/v1/vod/search", get(crate::extra::vod_search))
+        .route("/api/v1/vod/match", get(crate::extra::vod_match))
         .route("/api/v1/vod/detail", get(crate::extra::vod_detail))
         .route("/api/v1/vod/resolve", post(crate::extra::vod_resolve))
         .route("/api/v1/music/platforms", get(crate::extra::music_platforms))
         .route("/api/v1/music/search", get(crate::extra::music_search))
         .route("/api/v1/music/playlist", get(crate::extra::music_playlist))
         .route("/api/v1/music/resolve", post(crate::extra::music_resolve))
+        .route("/api/v1/music/lyrics", get(crate::extra::music_lyrics))
+        .route("/api/v1/music/cover", get(crate::extra::music_cover))
+        .route("/logos/{*rest}", get(crate::logos::handle))
         .route("/p/{*rest}", get(crate::forward::handle))
         .route("/openapi.json", get(|| async move { Json(ApiDoc::openapi()) }))
         .with_state(state.clone())

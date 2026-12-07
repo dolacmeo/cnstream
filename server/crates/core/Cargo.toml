@@ -32,3 +32,5 @@ arc-swap.workspace = true
 chrono.workspace = true
 walkdir.workspace = true
 tracing.workspace = true
+[dev-dependencies]
+tempfile = "3"

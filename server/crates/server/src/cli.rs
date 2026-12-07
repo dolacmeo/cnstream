@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use clap::{Parser, Subcommand};
+use utoipa::OpenApi;
 use cnstream_core::config::ConfigDirs;
 
 /// cnstream-server
@@ -33,6 +34,12 @@ pub enum Command {
     },
     /// Validate the configuration and exit.
     ValidateConfig,
+    /// Write the OpenAPI document to a file (the same JSON served at /openapi.json).
+    Openapi {
+        /// Output file.
+        #[arg(long, default_value = "docs/openapi.json")]
+        out: PathBuf,
+    },
     /// Export the JSON Schemas of all configuration types.
     ExportSchema {
         /// Output directory.
@@ -56,6 +63,36 @@ pub enum Command {
         /// Raw cache directory.
         #[arg(long, default_value = "cache")]
         cache: PathBuf,
+    },
+    /// Verify live platforms end to end (list + resolve one room) and write a machine record.
+    Verify {
+        /// Platform id; omit to verify every implemented platform.
+        #[arg(long)]
+        platform: Option<String>,
+        /// Output JSON file.
+        #[arg(long, default_value = "catalog/live-verify.json")]
+        out: PathBuf,
+    },
+    /// Map the newest run's entries to anchor channels (stream_channel + unmatched).
+    Map {
+        /// Run id; defaults to the newest run that produced entries.
+        #[arg(long)]
+        run: Option<String>,
+        /// Media type: tv, radio or all.
+        #[arg(long, default_value = "all")]
+        media: String,
+        /// Clear the unmatched table before mapping (rebuild from the latest run).
+        #[arg(long)]
+        reset_unmatched: bool,
+    },
+    /// Run one bounded reachability probe round and write probe / probe_history.
+    Probe {
+        /// Media types to probe.
+        #[arg(long, value_delimiter = ',', default_value = "tv,radio")]
+        types: Vec<String>,
+        /// Candidates per channel (smaller = faster, less complete).
+        #[arg(long, default_value = "1")]
+        per_channel: usize,
     },
     /// Exit 0 if the server at --base-url is healthy.
     Healthcheck {
@@ -91,6 +128,13 @@ pub async fn dispatch(cli: Cli) -> Result<(), Box<dyn std::error::Error + Send +
             println!("config ok: version {} files {} sources {} scripts {}", snap.version, snap.files.len(), snap.sources.len(), snap.scripts.len());
             Ok(())
         }
+        Command::Openapi { out } => {
+            let doc = crate::http::ApiDoc::openapi();
+            if let Some(parent) = out.parent() { std::fs::create_dir_all(parent)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("openapi written to {} ({} paths)", out.display(), doc.paths.paths.len());
+            Ok(())
+        }
         Command::ExportSchema { out } => {
             let schemas = cnstream_core::config::json_schemas();
             std::fs::create_dir_all(&out)?;
@@ -112,6 +156,9 @@ pub async fn dispatch(cli: Cli) -> Result<(), Box<dyn std::error::Error + Send +
             Ok(())
         }
         Command::Healthcheck { base_url } => healthcheck(&base_url).await,
+        Command::Probe { types, per_channel } => run_probe(&cli, types, per_channel).await,
+        Command::Map { run, media, reset_unmatched } => run_map(&cli, run, media, reset_unmatched),
+        Command::Verify { platform, out } => run_verify(platform, out).await,
         Command::Collect { types, refresh, node, proxy, cache } => run_collect(&cli, types, refresh, node, proxy, cache).await,
         Command::Serve { listen } => serve(&cli.config, &cli.data, listen).await,
     }
@@ -128,14 +175,25 @@ async fn serve(config_dir: &Path, data_dir: &Path, listen: SocketAddr) -> Result
         tracing::warn!(error = %e, "could not write manifest.json");
     }
     let secret = crate::admin::load_or_create_secret(data_dir)?;
-    let proxy = crate::build_proxy(&config.get().rules.forward)?;
-    let state = Arc::new(crate::AppState { config, admin_token, secret, proxy: arc_swap::ArcSwap::from_pointee(proxy), db_path: data_dir.join("state.db"), config_dir: config_dir.to_path_buf(), anchor: arc_swap::ArcSwap::from_pointee(crate::load_anchor(config_dir)), probe: std::sync::Arc::new(tokio::sync::Mutex::new(crate::probe::Progress::default())), started_at: std::time::Instant::now() });
+    let proxy = crate::build_proxy(&config.get().rules.forward, &config.get().sources)?;
+    let state = Arc::new(crate::AppState { config, admin_token, secret, proxy: arc_swap::ArcSwap::from_pointee(proxy), db_path: data_dir.join("state.db"), config_dir: config_dir.to_path_buf(), anchor: arc_swap::ArcSwap::from_pointee(crate::load_anchor(config_dir)), logos_dir: data_dir.join("logos"), logos: arc_swap::ArcSwap::from_pointee(crate::logos::scan(&data_dir.join("logos"))), probe: std::sync::Arc::new(tokio::sync::Mutex::new(crate::probe::Progress::default())), started_at: std::time::Instant::now() });
     let snap = state.config.get();
     tracing::info!(version = %cnstream_core::VERSION, config = %snap.version, sources = snap.sources.len(), scripts = snap.scripts.len(), "cnstream-server starting");
     if listen.ip().is_unspecified() {
         tracing::warn!("listening on all interfaces; this server is meant for 127.0.0.1 or an explicit LAN address");
     }
-    { let st = state.clone(); tokio::spawn(async move { tokio::time::sleep(std::time::Duration::from_secs(3)).await; crate::probe::run(st.clone(), "tv", 12).await; crate::probe::run(st, "radio", 3).await; }); }
+    {
+        // Periodic reachability probe: off unless settings.yaml turns it on; intervals come from rules.d/70-schedule.yaml.
+        let settings = cnstream_core::settings::Settings::load(&config_dir.join("settings.yaml")).unwrap_or_default();
+        if settings.probe.enabled {
+            let st = state.clone();
+            tokio::spawn(async move { tokio::time::sleep(std::time::Duration::from_secs(3)).await; probe_loop(st, "tv", 12, "iptv").await; });
+            let st = state.clone();
+            tokio::spawn(async move { tokio::time::sleep(std::time::Duration::from_secs(3)).await; probe_loop(st, "radio", 3, "radio").await; });
+        } else {
+            tracing::info!("reachability probe disabled (settings.yaml probe.enabled: false); POST /api/v1/admin/probe still works");
+        }
+    }
     let app = crate::http::build_router(state);
     let listener = tokio::net::TcpListener::bind(listen).await?;
     tracing::info!(%listen, "listening");
@@ -156,6 +214,131 @@ async fn healthcheck(base_url: &str) -> Result<(), Box<dyn std::error::Error + S
         Ok(())
     } else {
         Err(format!("unhealthy: {}", buf.lines().next().unwrap_or("no response")).into())
+    }
+}
+
+/// Build the shared server state without starting the HTTP listener (probe command).
+async fn probe_state(cli: &Cli) -> Result<Arc<crate::AppState>, Box<dyn std::error::Error + Send + Sync>> {
+    let config = build_config(&cli.config)?;
+    let (admin_token, _) = crate::admin::load_or_create(&cli.data)?;
+    let secret = crate::admin::load_or_create_secret(&cli.data)?;
+    let proxy = crate::build_proxy(&config.get().rules.forward, &config.get().sources)?;
+    Ok(Arc::new(crate::AppState {
+        config, admin_token, secret,
+        proxy: arc_swap::ArcSwap::from_pointee(proxy),
+        db_path: cli.data.join("state.db"),
+        config_dir: cli.config.clone(),
+        anchor: arc_swap::ArcSwap::from_pointee(crate::load_anchor(&cli.config)),
+        logos_dir: cli.data.join("logos"),
+        logos: arc_swap::ArcSwap::from_pointee(crate::logos::scan(&cli.data.join("logos"))),
+        probe: std::sync::Arc::new(tokio::sync::Mutex::new(crate::probe::Progress::default())),
+        started_at: std::time::Instant::now(),
+    }))
+}
+
+/// Run one bounded probe round for each requested media type.
+async fn run_probe(cli: &Cli, types: Vec<String>, per_channel: usize) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    if per_channel == 0 { return Err("per-channel must be >= 1".into()); }
+    let state = probe_state(cli).await?;
+    for media in &types {
+        let media = match media.trim() { "tv" | "iptv" => "tv", "radio" => "radio", other => return Err(format!("unknown media type {other}").into()) };
+        crate::probe::run(state.clone(), media, per_channel).await;
+        let p = state.probe.lock().await.clone();
+        println!("{media}: done={} ok={} total={}", p.done, p.ok, p.total);
+    }
+    cnstream_core::store::Store::open(&cli.data.join("state.db"))?.checkpoint()?;
+    Ok(())
+}
+
+/// Run one media type repeatedly with the interval from rules.d/70-schedule.yaml (`probe.<key>`).
+async fn probe_loop(state: std::sync::Arc<crate::AppState>, media: &str, per_channel: usize, key: &str) {
+    let mut first = true;
+    loop {
+        if !first {
+            let interval = {
+                let snap = state.config.get();
+                let raw = match key { "iptv" => &snap.rules.schedule.probe.iptv, _ => &snap.rules.schedule.probe.radio };
+                raw.clone()
+            };
+            let secs = cnstream_core::config::rules::parse_interval(&interval).unwrap_or(6 * 3600).max(300);
+            tokio::time::sleep(std::time::Duration::from_secs(secs)).await;
+        }
+        first = false;
+        crate::probe::run(state.clone(), media, per_channel).await;
+    }
+}
+
+/// Verify one or all live platforms: list one page and resolve the first room, recording the outcome.
+///
+/// The JSON record is merged into catalog/live-platforms.yaml by scripts/apply_live_verify.py
+/// (implemented / last_verified_at / verify_method), which is what fixlist §S-4 asks for.
+async fn run_verify(platform: Option<String>, out: std::path::PathBuf) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let client = cnstream_core::resolve::shared::client()?;
+    let ids: Vec<String> = match &platform {
+        Some(id) => {
+            if cnstream_core::resolve::live::platform(id).is_none() { return Err(format!("unknown platform {id}").into()); }
+            vec![id.clone()]
+        }
+        None => cnstream_core::resolve::live::PLATFORMS.iter().filter(|p| p.supported).map(|p| p.id.to_string()).collect(),
+    };
+    let mut records = Vec::new();
+    for id in ids {
+        let started = std::time::Instant::now();
+        let listed = cnstream_core::resolve::live::list_page(&client, &id, &cnstream_core::resolve::live::ListOptions { page: 1, page_size: 5, ..Default::default() }).await;
+        let mut record = serde_json::json!({ "platform": id, "verified_at": chrono::Utc::now().to_rfc3339(), "list_ok": false, "resolve_ok": false, "rooms": 0, "sample_room": null, "error": null, "ms": 0 });
+        match listed {
+            Ok(rooms) => {
+                record["list_ok"] = serde_json::json!(true);
+                record["rooms"] = serde_json::json!(rooms.len());
+                if let Some(first) = rooms.first() {
+                    record["sample_room"] = serde_json::json!(first.id);
+                    match cnstream_core::resolve::live::resolve(&client, &id, &first.id).await {
+                        Ok(stream) => {
+                            record["resolve_ok"] = serde_json::json!(true);
+                            record["protocol"] = serde_json::json!(stream.protocol);
+                            record["title"] = serde_json::json!(stream.title);
+                        }
+                        Err(e) => record["error"] = serde_json::json!(e),
+                    }
+                }
+            }
+            Err(e) => record["error"] = serde_json::json!(e),
+        }
+        record["ms"] = serde_json::json!(started.elapsed().as_millis() as u64);
+        println!("{:<10} list={:<5} resolve={:<5} rooms={:<3} {}ms", id, record["list_ok"], record["resolve_ok"], record["rooms"], record["ms"]);
+        records.push(record);
+    }
+    if let Some(parent) = out.parent() { std::fs::create_dir_all(parent)?; }
+    std::fs::write(&out, serde_json::to_string_pretty(&serde_json::json!({ "schema": "cnstream/live-verify/v1", "generated_at": chrono::Utc::now().to_rfc3339(), "platforms": records }))?)?;
+    println!("verify written to {}", out.display());
+    Ok(())
+}
+
+fn run_map(cli: &Cli, run: Option<String>, media: String, reset_unmatched: bool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let anchor = crate::load_anchor(&cli.config);
+    if anchor.is_empty() {
+        return Err("anchor is empty: run scripts/import_cnrtinfos.py first (config/anchor/cnrtinfos.json)".into());
+    }
+    let store = cnstream_core::store::Store::open(&cli.data.join("state.db"))?;
+    if reset_unmatched { store.clear_unmatched()?; }
+    for media in parse_media(&media)? {
+        let run_id = match &run {
+            Some(id) => id.clone(),
+            None => cnstream_core::candidates::latest_run(&store.connection(), media).map_err(|e| format!("no entries for {media}: {e}"))?,
+        };
+        let stats = store.map_channels(&anchor, &run_id, &chrono::Utc::now().to_rfc3339())?;
+        println!("{media}: run {run_id}  entries {}  mapped {}  unmatched {}", stats.entries, stats.mapped, stats.unmatched);
+    }
+    store.checkpoint()?;
+    Ok(())
+}
+
+fn parse_media(value: &str) -> Result<Vec<&'static str>, Box<dyn std::error::Error + Send + Sync>> {
+    match value {
+        "all" => Ok(vec!["tv", "radio"]),
+        "tv" | "iptv" => Ok(vec!["tv"]),
+        "radio" => Ok(vec!["radio"]),
+        other => Err(format!("unknown media type {other} (tv / radio / all)").into()),
     }
 }
 

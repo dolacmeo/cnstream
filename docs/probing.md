@@ -12,6 +12,9 @@
 | P3 | 内容抽帧（ffprobe 1 帧 / 3 秒音频） | 3–8s | iptv / radio / live |
 | P4 | 稳定性（连续 3 次 × 3 天） | 累计 | iptv / radio |
 
+**实现状态（2026-12-07）**：P0 已实现并落库（`probe` + `probe_history`）。
+调度：`config/settings.yaml` 的 `probe.enabled: true` 时，服务启动后 3 秒开始首轮探测，之后按 `config/rules.d/70-schedule.yaml` 的 `probe.iptv` / `probe.radio` 间隔循环（间隔下限 5 分钟）。设为 `false` 时不自动探测；手动触发走 `POST /api/v1/admin/probe?types=tv,radio`（不受开关影响）。`probe.levels` 目前只支持 `p0`。P2–P4 仍待实现。
+
 **vod 永远停在 P1。** 不进入媒体层是硬约束，不是优化项。
 
 ## 2. P0 可达性
@@ -96,7 +99,20 @@
 | 限流误判 | 并发过高导致大面积 503 | 降并发重试一轮 |
 | VOD 接口限流 | 频繁 403 | 每站每日 ≤2 次，间隔 ≥1 小时 |
 
-## 9. 产物字段
+## 9. 落库字段（v1）
+
+`probe` 表（每个地址最新一条）与 `probe_history`（追加式）：
+
+| 列 | 含义 |
+|---|---|
+| `stream_key` | 地址去重键（join `stream_source` 回溯来源） |
+| `ok` / `http_status` / `ttfb_ms` / `checked_at` / `error_class` | 可达性结果 |
+| `quality` / `resolution` | HLS 主清单的 `RESOLUTION`（高度与 `WIDTHxHEIGHT`） |
+| `protocol` | hls / http-flv / mpegts / dash / mp3 / aac / ogg |
+| `codec` | h264 / h265 / avs3 / aac / mp3 / ac3 / eac3 / opus |
+| `browser_playable` | 浏览器能否直接播放（FLV/TS 与 HEVC/AVS3 记 0） |
+
+## 10. 产物字段
 
 `streams.private.json` 单条：
 

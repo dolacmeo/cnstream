@@ -11,7 +11,7 @@
 | [fanmingming/live](https://github.com/fanmingming/live)（29k★） | GPL-3.0 | 电视清单 `tv/m3u/itv.m3u` | `catalog/sources.yaml` → `community-fanmingming-itv` |
 | [radio-browser](https://www.radio-browser.info/) API | public-domain | 中国电台目录 | `catalog/sources.yaml` → `community-radio-browser-cn` |
 | [YanG-1989/m3u](https://github.com/YanG-1989/m3u)（11.5k★） | 未声明 | 咪咕轮播 42 路的频道清单（经 bowin6699/migu-live 转存） | `catalog/migu-channels.json` 的频道名与 Contentid |
-| [cnrtinfos](https://github.com/dolacmeo/cnrtinfos)（本项目配套） | 本项目 | 频道锚点、归一化规则 | `scripts/coverage.py` 读取 `dist/cnrtinfos.json` |
+| [cnrtinfos](https://github.com/dolacmeo/cnrtinfos)（本项目配套，版本 20261206） | MIT | 频道锚点：台号、id、名称、别名、广播频率、归一化规则 | Release 包 `vendor/cnrtinfos-<版本>.zip` → `scripts/import_cnrtinfos.py` → `config/anchor/cnrtinfos.json`（版本与 sha256 记在 `config/anchor/source.json`）；服务端 `anchor.rs` 与 `scripts/_cnmatch.py` 共用同一份 |
 
 ## 2. 直播平台算法与接口
 
@@ -137,3 +137,43 @@
 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 12349 | 未声明 | 洛雪音源脚本（各平台 search/url 适配） | 仅参考 |
 
 > 本轮接口全部自行实现（`scripts/music_platforms.py`），无逐字拷贝；AGPL 项目只读未搬。
+
+## 5. 音乐、歌词与封面（2026-12-07 新增，清单 S-6）
+
+| 服务 | 许可 | 我们用了什么 | 落在何处 |
+|---|---|---|---|
+| [LRCLIB](https://lrclib.net) | CC0 / public domain | `GET /api/search?track_name=&artist_name=&duration=` 的歌词字段 `plainLyrics` / `syncedLyrics` | `server/crates/core/src/resolve/music.rs :: lyrics()`、`GET /api/v1/music/lyrics` |
+| [MusicBrainz](https://musicbrainz.org) Web Service | 数据 CC0；使用需带 UA 且 ≤1 req/s | `GET /ws/2/release-group/?query=...&fmt=json` 取 release-group id | `music.rs :: cover()` |
+| [Cover Art Archive](https://coverartarchive.org) | 各作品版权归原权利人 | `GET /release-group/<mbid>/front-500` 取封面地址 | `music.rs :: cover()`、`GET /api/v1/music/cover` |
+
+> 三者都是**公开无鉴权**的服务，不涉及 GPL 代码；只调用接口，不拷贝实现。封面版权不在本项目，使用时自行确认。
+> 修订（2026-12-07 调研）：歌词改用 `/api/get`（约 13 KB，`/api/search` 约 193 KB）；LRCLIB 的**数据许可未在文档中明示**，不要对外标 CC0。封面查询用 `releasegroup:`（`release:` 不是 release-group 的索引字段，会让 MusicBrainz 返回 503），并遵守 1 req/s 与可识别 UA。
+
+### 5.1 调研参考（只借鉴结构与能力声明，未拷贝实现）
+
+| 项目 | 许可 | 用途 | 方式 |
+|---|---|---|---|
+| [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) | Apache-2.0 | 「播放器自身不含音源、由用户选择源」的边界划分 | 仅思路 |
+| [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) / [MusicFreePlugins](https://github.com/maotoumao/MusicFreePlugins) | AGPL-3.0 / GPL-3.0 | provider 能力声明与插件抽象 | 仅思路（GPL 系，未拷贝） |
+| [listen1/listen1_chrome_extension](https://github.com/listen1/listen1_chrome_extension) | MIT | 各平台 web 接口形态对照 | 仅核对端点事实 |
+| [metowolf/Meting](https://github.com/metowolf/Meting) | MIT | 统一 search/playlist/url 的接口分层 | 仅思路 |
+| [Binaryify/NeteaseCloudMusicApi](https://github.com/Binaryify/NeteaseCloudMusicApi) | 未声明 | 网易云接口形态 | 仅核对（含登录态接口，已归档） |
+| [jsososo/QQMusicApi](https://github.com/jsososo/QQMusicApi) | GPL-3.0 | QQ 接口与 cookie 依赖说明 | 仅阅读（未拷贝） |
+
+> 酷我 `search.kuwo.cn/r.s` 与 `antiserver.kuwo.cn/anti.s` 的接口形态来自公开调用链观察，代码自行实现；不涉及签名逆向。
+
+### 5.2 免费曲库与试听（2026-12-07 实测，均无需鉴权）
+
+| 服务 | 鉴权 | 用途 | 落点 |
+|---|---|---|---|
+| [Internet Archive](https://archive.org/advancedsearch.php) | 无 | `advancedsearch` + `metadata` 取公版/CC 音频文件 | `music.rs :: archive`、`archive_file()` |
+| [Openverse](https://api.openverse.org/v1/audio/) | 无（匿名有限流） | CC 音频聚合（含 Freesound），许可随响应返回 | `music.rs :: openverse` |
+| [iTunes Search API](https://performance-partners.apple.com/search-api) | 无 key | 仅 30 秒试听（`previewUrl`），条款限定推广用途，不提供下载 | `music.rs :: itunes`（`download_allowed=false`） |
+| [Jamendo](https://developer.jamendo.com/v3.0/tracks) | **需 client_id** | 未接入（约束：只做免费无鉴权接口） | 记录于 `catalog/music-platforms.yaml` |
+
+> 酷我歌词：`https://m.kuwo.cn/newh5/singles/songinfoandlrc?musicId=<rid>`（2026-12-07 实测 200，`data.lrclist[]`；旧 `newlyric.kuwo.cn/newlyric.lrc` 返回 `TP=DENY REQUEST`，不可用）。
+
+## 6. 请求头口径（清单 S-2）
+
+按 [compliance.md](compliance.md) §9 的口径 A：解析层与转发层只发送「浏览器访问平台公开页面时会自然发送」的 Referer / Origin / UA。
+各平台的策略登记在 `config/sources.d/30-live.yaml`、`50-music.yaml` 的 `request_profile`；不包含 Cookie、票据或自算签名（斗鱼 `auth=md5(rid+time)` 的依据见 compliance §9.1）。

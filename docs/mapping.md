@@ -1,7 +1,8 @@
 # 频道映射
 
 > 状态：已定稿
-> 依赖 cnrtinfos 的 `channels.json`、别名表、`scripts/match.py`、频率表
+> 依赖 cnrtinfos 的频道锚点（`config/anchor/cnrtinfos.json`：id、台号、别名、频率）与 `scripts/match.py`。
+> 锚点由 `scripts/import_cnrtinfos.py` 从 cnrtinfos Release 包离线导入，版本与 sha256 记在 `config/anchor/source.json`。
 
 ## 1. 适用范围
 
@@ -41,6 +42,10 @@
 | 5 | 一方包含另一方 | `contain` | ❌ 人工 |
 | 6 | 编辑距离 / 拼音相似 | `fuzzy` | ❌ 人工 |
 
+步 1–3 已实现于 `cnstream-core`：`AnchorIndex::match_with_evidence()` 返回 `MatchKind::{IdEqual, Name, Alias}`，
+`cnstream_core::candidates::map_run()` 把结果写成 `stream_channel(evidence, score, mapped_at)`；未命中的名称聚合进 `unmatched`。
+步 4–6 仍是人工队列：错配一个源比没有源更糟。
+
 ## 5. 广播专项
 
 ```
@@ -50,9 +55,22 @@
 若候选不唯一 → 用频率消歧；仍不唯一 → 人工队列
 ```
 
-频率是广播线独有的强校验（锚点 2,408 条 / 875 频道），也是四类源里唯一能做到「准确定位到市」的手段。
+频率是广播线独有的强校验（锚点 2,508 条 / 943 个频道），也是五类源里唯一能做到「准确定位到市」的手段。
 
-## 6. 输出
+## 6. 输出与落库
+
+运行 `cnstream-server map`（默认最新一次运行，`--run <id>` 可指定）把映射写进数据库：
+
+```bash
+cnstream-server --config config --data data map            # tv + radio
+cnstream-server --config config --data data map --media tv # 只电视
+```
+
+写入：`stream_channel(stream_key, channel_id, media_type, evidence, score, mapped_at)` 与 `unmatched(source_id, name_norm, media_hint, count, first_seen, last_seen)`；`--reset-unmatched` 会先清空 `unmatched` 再重建，避免历史行叠加；写入后删除 `stream_key` 不在 `stream` 表的孤儿映射。
+命中的条目**不会**再写进 `unmatched`（S-22 修复）。
+结束后自动 `wal_checkpoint(TRUNCATE)`（规则 4）。命令可重复运行（同键覆盖 / 计数累加）。
+
+`data/mapping/current.tsv` 是给人工看的导出格式（可选）：
 
 `data/mapping/current.tsv`：
 
@@ -82,3 +100,17 @@ iptv-public-a	iptv	某某影视	2025-01-01	12
 | 自动映射准确率（抽查 200 条） | ≥ 99% |
 | 未映射条目可解释率 | ≥ 80% |
 | 映射表周变更量（稳定后） | < 5% |
+
+## 9. 候选流排序（实现契约）
+
+`cnstream_core::candidates::rank()` 是唯一实现，播放、探测与下游（doplayer）共用同一顺序：
+
+1. `tvg-id` 与锚点 id 一致的优先；
+2. 独立来源数多的优先（同一地址出现在两个以上清单，互相印证）；
+3. 探测可用的优先于未探测的，未探测的优先于已失败的；
+4. 探测记录的画质（HLS 主清单 `RESOLUTION` 高度）高的优先；
+5. 官方域名优先；
+6. 域名地址优先于裸 IP；
+7. 来源优先级（p1 > p2 > p3 > p4）。
+
+`/api/v1/play/{id}` 只尝试探测未失败的候选，最多 8 个；`/api/v1/playlist/*` 的 `ok=1` 只列出至少有一个探测可用来源的频道。

@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-07T06:20:31.396289900+00:00",
+  "platforms": [
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 245,
+      "platform": "bilibili",
+      "protocol": "http-flv",
+      "resolve_ok": true,
+      "rooms": 5,
+      "sample_room": "1924029114",
+      "title": "十二月对我们好一点",
+      "verified_at": "2026-12-07T06:20:27.211789+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 488,
+      "platform": "huya",
+      "protocol": "http-flv",
+      "resolve_ok": true,
+      "rooms": 120,
+      "sample_room": "441195",
+      "title": "",
+      "verified_at": "2026-12-07T06:20:27.498846600+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 243,
+      "platform": "douyu",
+      "protocol": "hls",
+      "resolve_ok": true,
+      "rooms": 120,
+      "sample_room": "63136",
+      "title": "全DY家庭地位最高的男人",
+      "verified_at": "2026-12-07T06:20:27.945683800+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 261,
+      "platform": "kuaishou",
+      "protocol": "http-flv",
+      "resolve_ok": true,
+      "rooms": 3,
+      "sample_room": "U--cKpV2vN0",
+      "title": "独家版本公益  三职业火龙",
+      "verified_at": "2026-12-07T06:20:28.324597200+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 511,
+      "platform": "cc",
+      "protocol": "http-flv",
+      "resolve_ok": true,
+      "rooms": 5,
+      "sample_room": "363420482",
+      "title": "",
+      "verified_at": "2026-12-07T06:20:28.605892900+00:00"
+    },
+    {
+      "error": "YY 的公开拉流接口已下线（interface.yy.com/hls/new 返回 HTTP 404）；列表与封面仍可用",
+      "list_ok": true,
+      "ms": 411,
+      "platform": "yy",
+      "resolve_ok": false,
+      "rooms": 16,
+      "sample_room": "1354931495",
+      "verified_at": "2026-12-07T06:20:29.078608800+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 249,
+      "platform": "laifeng",
+      "protocol": "hls",
+      "resolve_ok": true,
+      "rooms": 5,
+      "sample_room": "8176861",
+      "title": "",
+      "verified_at": "2026-12-07T06:20:29.387740900+00:00"
+    },
+    {
+      "error": null,
+      "list_ok": true,
+      "ms": 592,
+      "platform": "inke",
+      "protocol": "http-flv",
+      "resolve_ok": true,
+      "rooms": 8,
+      "sample_room": "779133049",
+      "title": "吐司酱🎶",
+      "verified_at": "2026-12-07T06:20:29.858982900+00:00"
+    },
+    {
+      "error": "AcFun 访客登录被风控拒绝（result 201646582），无登录态无法取流，按红线不伪造票据",
+      "list_ok": true,
+      "ms": 408,
+      "platform": "acfun",
+      "resolve_ok": false,
+      "rooms": 14,
+      "sample_room": "37693149",
+      "verified_at": "2026-12-07T06:20:30.380031200+00:00"
+    },
+    {
+      "error": "抖音网页接口返回 HTML（需要浏览器 cookie / 风控参数）；按红线不伪造 cookie，解析不可用",
+      "list_ok": true,
+      "ms": 897,
+      "platform": "douyin",
+      "resolve_ok": false,
+      "rooms": 15,
+      "sample_room": "91205185837",
+      "verified_at": "2026-12-07T06:20:31.341629600+00:00"
+    }
+  ],
+  "schema": "cnstream/live-verify/v1"
+}

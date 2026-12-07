@@ -73,6 +73,44 @@
       },
       "type": "object"
     },
+    "RequestProfile": {
+      "additionalProperties": false,
+      "description": "Headers the source's own interface expects (doplayer fixlist §S-2, 口径 A).\n\nOnly headers a browser visiting the platform's public page would send on its own.\nCookies, tickets and逆向签名 must not appear here (docs/compliance.md §2).",
+      "properties": {
+        "extra_headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional plain headers.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "origin": {
+          "description": "Origin a browser would send from the platform page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "referer": {
+          "description": "Referer a browser would send from the platform page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user_agent": {
+          "description": "User-Agent override (desktop or mobile browser UA).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Robots": {
       "description": "Robots policy.",
       "oneOf": [
@@ -158,6 +196,17 @@
           ],
           "description": "Rate limit override."
         },
+        "request_profile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequestProfile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Structured request policy shared by the resolvers and the /p/ forwarder (口径 A)."
+        },
         "robots": {
           "$ref": "#/$defs/Robots",
           "description": "Robots policy."
@@ -172,6 +221,17 @@
         "source_id": {
           "description": "Stable short id; logs and cache directories use it.",
           "type": "string"
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Compliance tier; omitted entries are derived from origin + license by [Source::effective_tier]."
         },
         "type": {
           "$ref": "#/$defs/SourceType",
@@ -261,6 +321,31 @@
         {
           "const": "music",
           "description": "Music platforms.",
+          "type": "string"
+        }
+      ]
+    },
+    "Tier": {
+      "description": "Compliance tier (docs/compliance.md §3): A official / B open licence / C unlicensed aggregation / D login-gated.",
+      "oneOf": [
+        {
+          "const": "A",
+          "description": "Official site or official CDN public address.",
+          "type": "string"
+        },
+        {
+          "const": "B",
+          "description": "Community list under an explicit open licence (CC0, MIT, ...).",
+          "type": "string"
+        },
+        {
+          "const": "C",
+          "description": "Aggregator / share repository without a licence; disabled by default.",
+          "type": "string"
+        },
+        {
+          "const": "D",
+          "description": "Needs a login, a crack or the site is gone; record the entry only.",
           "type": "string"
         }
       ]

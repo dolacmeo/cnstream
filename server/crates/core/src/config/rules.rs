@@ -126,9 +126,13 @@ pub struct PlaylistRule {
     /// Keep only these groups (empty = all).
     #[serde(default)]
     pub include_groups: Vec<String>,
-    /// Emit tvg-logo attributes.
+    /// Emit tvg-logo attributes for channels that have a logo on disk.
     #[serde(default = "default_true")]
     pub tvg_logo: bool,
+    /// Path of the logo endpoint, relative to the request host; `{number}` is replaced by the
+    /// channel number (台号). Empty disables the attribute.
+    #[serde(default = "default_logo_path")]
+    pub logo_path: String,
 }
 
 /// Forwarding limits.
@@ -144,6 +148,42 @@ pub struct ForwardLimits {
     /// Upstream timeout in seconds.
     #[serde(default = "default_upstream_timeout")]
     pub upstream_timeout_secs: u64,
+}
+
+/// Headers a forwarding target declares (doplayer fixlist §S-2, 口径 A).
+///
+/// Only headers a browser visiting the platform's public page would send on its own
+/// (Referer / Origin / User-Agent / plain extra headers). Cookies, tickets and逆向签名 stay forbidden.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct HeaderProfile {
+    /// Hosts this profile applies to (exact host or a parent-domain suffix). Empty = every host.
+    #[serde(default)]
+    pub domains: Vec<String>,
+    /// Referer a browser would send from the platform page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub referer: Option<String>,
+    /// Origin a browser would send from the platform page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
+    /// User-Agent override (desktop or mobile browser UA).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub user_agent: Option<String>,
+    /// Additional plain headers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub headers: Option<std::collections::BTreeMap<String, String>>,
+}
+
+impl HeaderProfile {
+    /// True when the profile applies to a host (exact match or a parent-domain suffix).
+    pub fn applies_to(&self, host: &str) -> bool {
+        if self.domains.is_empty() { return true; }
+        let host = host.trim_matches('[').trim_matches(']').to_ascii_lowercase();
+        self.domains.iter().any(|d| {
+            let d = d.to_ascii_lowercase();
+            host == d || host.ends_with(&format!(".{d}"))
+        })
+    }
 }
 
 /// Media forwarding policy.
@@ -162,9 +202,15 @@ pub struct ForwardRule {
     /// Hosts whose private / loopback addresses are allowed anyway (tests and LAN-only sources). Empty by default.
     #[serde(default)]
     pub allow_private_hosts: Vec<String>,
-    /// Must stay false: injecting Referer is a red line.
+    /// Deprecated: superseded by header_profiles. Kept for config compatibility; must stay false.
     #[serde(default)]
     pub inject_referer: bool,
+    /// Per-domain request headers (empty = inject nothing, the default behaviour).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub header_profiles: Vec<HeaderProfile>,
+    /// Derive the /p/ domain allowlist from the source registry instead of ["*"] (default false: unchanged).
+    #[serde(default)]
+    pub derive_allow_domains_from_sources: bool,
     /// User-Agent sent upstream; <version> is replaced at use time.
     #[serde(default = "default_user_agent")]
     pub user_agent: String,
@@ -283,13 +329,13 @@ impl Default for MergeRule {
 
 impl Default for PlaylistRule {
     fn default() -> Self {
-        Self { top_per_channel: default_top_n(), include_groups: Vec::new(), tvg_logo: true }
+        Self { top_per_channel: default_top_n(), include_groups: Vec::new(), tvg_logo: true, logo_path: default_logo_path() }
     }
 }
 
 impl Default for ForwardRule {
     fn default() -> Self {
-        Self { signature_ttl_secs: default_ttl(), allow_domains: default_allow_domains(), ports: default_ports(), allow_private_hosts: Vec::new(), inject_referer: false, user_agent: default_user_agent(), limits: ForwardLimits::default() }
+        Self { signature_ttl_secs: default_ttl(), allow_domains: default_allow_domains(), ports: default_ports(), allow_private_hosts: Vec::new(), inject_referer: false, header_profiles: Vec::new(), derive_allow_domains_from_sources: false, user_agent: default_user_agent(), limits: ForwardLimits::default() }
     }
 }
 
@@ -384,6 +430,8 @@ pub fn parse_interval(s: &str) -> Option<u64> {
 }
 
 fn default_true() -> bool { true }
+/// Local logo endpoint: served by the server itself from <data>/logos, never a CDN.
+fn default_logo_path() -> String { "/logos/x256/{number}.png".to_string() }
 fn default_top_n() -> usize { 5 }
 fn default_fuzzy() -> f64 { 0.86 }
 fn default_concurrency() -> usize { 64 }

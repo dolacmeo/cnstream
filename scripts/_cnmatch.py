@@ -27,6 +27,7 @@
 """
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -39,7 +40,11 @@ except (AttributeError, ValueError):
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist" / "cnrtinfos.json"
+
+# 锚点位置：优先环境变量，其次与服务端同一份 config/anchor/cnrtinfos.json。
+# 旧版本指向 ROOT/dist/cnrtinfos.json —— 那是 cnrtinfos 仓库自己的产物路径，本仓库没有，
+# 导致 load_index() 永远返回空、匹配全部落空。锚点由 scripts/import_cnrtinfos.py 导入。
+DIST = Path(os.environ.get("CNSTREAM_ANCHOR") or (ROOT / "config" / "anchor" / "cnrtinfos.json"))
 
 # 质量/来源噪声：这些词不参与频道身份判断。
 # 4K/8K 不在这里全局删除：CCTV-4K / CCTV-8K 是独立频道，需保留品牌号。

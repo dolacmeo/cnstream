@@ -18,7 +18,7 @@
 
 | 表 | 主键 | 作用 | 写入时机 |
 |---|---|---|---|
-| `source` | `source_id` | 源目录：类型/形态/来源/优先级/许可/robots | 人工登记 |
+| `source` | `source_id` | 源目录：类型/形态/来源/优先级/许可/tier/robots/请求头策略（`request_profile`） | 人工登记 |
 | `run` | `run_id` | 一次运行：节点、出口地区、版本、统计 | 每次运行 |
 | `fetch` | `(run_id, source_id)` | 抓取结果：状态码、字节数、sha256、快照路径 | 每次抓取 |
 | `entry` | `entry_id` | 原始条目（去重前），保留 extinf 原文 | 每次解析 |
@@ -30,7 +30,9 @@
 | `domain_event` | `id` | 状态流转留痕（可审计、可申诉） | 状态变化时 |
 | `domain_blacklist` | `domain` | 人工黑名单，永不自动恢复 | 人工决定 |
 | `unmatched` | `(source_id, name_norm)` | 未映射条目，回流锚点线索 | 映射失败时 |
-| `vod_site` | `source_id` | 点播接口元信息（**无播放地址字段**） | 校验时 |
+| `vod_site` | `source_id` | 点播接口元信息（**无播放地址字段**）；`classes` 存分类名 JSON 数组 | 健康检查时 |
+| `probe` | `stream_key` | 每个地址的**最新**可达性探测：状态、TTFB、协议、编码、分辨率、浏览器可播 | 每次探测覆盖 |
+| `probe_history` | `id` | 探测历史（追加式）；`stream_key` 经 `stream_source` 回溯来源（规则 2） | 每次探测追加 |
 | `v_stream_domain`（视图） | — | 流 × 域名状态的联查快照 | 查询时 |
 
 ## 3. 域名独立列表与状态机（核心）
@@ -108,7 +110,10 @@ GROUP BY 1 ORDER BY 2 DESC;
 ## 7. 版本与迁移
 
 - 数据库版本写在 `meta.schema_version`（当前 `cnstream/db/v1`）；词表版本在 `catalog/taxonomy.yaml: version`。
-- 加字段：允许，`meta` 记一条；改枚举/删字段：必须升 v2 并写迁移脚本 `data/migrations/v1_to_v2.sql`。
+- **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
+- 加字段：允许，`meta` 记一条；改枚举/删字段/改列名：必须升 v2 并写迁移脚本 `data/migrations/v1_to_v2.sql`。
+- 既有库的补列迁移：`python scripts/migrate_v1_extensions.py`（幂等；只增列、只增表，结束后 `wal_checkpoint(TRUNCATE)`）；`cnstream-server collect` / `probe` / `map` 在打开库时也会补齐 `COLUMN_ADDITIONS` 里的列。
+- 分级重算：`python scripts/recompute_tiers.py --apply`；已启用且无许可的 maccms 站 `license = unlicensed`。
 - 首次发布前（尚未有外部消费者）允许在 v1 内补枚举；发布后一律升版。
 - 产物 schema 与库版本同号；`generatedAt` 只用于排序，不参与 diff（diff 忽略时间戳）。
 
@@ -119,9 +124,10 @@ GROUP BY 1 ORDER BY 2 DESC;
 | 收录门槛 | 无（能找到的公开源都入库） |
 | 入库前清洗 | 不洗；原始层全量、清洗视图另出 |
 | 域名失效判定 | 7 天存疑 / 14 天失效 / 人工黑名单永久 |
-| 流级可用性探测 | **阶段二**，本版只在 `stream` 上留 `note`，不建探测表 |
+| 流级可用性探测 | 表已建（`probe` 最新一条 + `probe_history` 追加式）；`protocol`/`codec`/`resolution`/`browser_playable` 已落库。调度默认关闭（`config/settings.yaml: probe.enabled=false`），开启方式见 [probing.md](probing.md) |
 | 广播频率字段 | 暂不建表；映射时从锚点 `frequencies` 现取（避免两处漂移） |
 | 港澳台归属 | `scope: hmt`，与`overseas`（境外源）区分 |
+| 源分级落库 | `source.tier`（A/B/C/D）。字段为空时按 `origin + license` 推导；**maccms 点播聚合站无许可时强制 C**；已有值不覆盖；只标注，不改 `enabled` |
 ## 9. 时间与来源字段
 
 | 字段 | 所在表 | 语义 |
@@ -132,6 +138,8 @@ GROUP BY 1 ORDER BY 2 DESC;
 | `first_seen` / `last_seen` | stream、stream_source、domain | 首次/最近一次采集到 |
 | `last_ok_at` | stream、stream_source、vod_site、domain | 最近一次确认可用（当前口径=采集成功，探测上线后覆盖） |
 
-来源回溯链：`entry.source_id → source`；`stream_source(stream_key, source_id)`；`fetch(run_id, source_id)` + `cache/<source_id>/raw.txt` 存快照与 sha256。
+来源回溯链：`entry.source_id → source`；`stream_source(stream_key, source_id)`；`fetch(run_id, source_id)` + `cache/<source_id>/raw.txt` 存快照与 sha256；`probe`/`probe_history(stream_key)` 经 `stream_source` 回溯。
+
+只读消费 `state.db` 的约定（表列清单、WAL、缺表处理、提交节奏）见 [embedding.md](embedding.md)。
 
 规则与引用登记见 [rules.md](rules.md)、[REFERENCES.md](REFERENCES.md)。

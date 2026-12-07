@@ -8,6 +8,7 @@ pub mod admin;
 pub mod cli;
 pub mod http;
 pub mod mcp;
+pub mod logos;
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -24,6 +25,10 @@ pub struct AppState {
     pub config_dir: std::path::PathBuf,
     /// Channel anchor index (cnrtinfos), rebuilt on reload.
     pub anchor: arc_swap::ArcSwap<cnstream_core::anchor::AnchorIndex>,
+    /// Directory holding the cnrtinfos logo images (`<data>/logos`), served at /logos/.
+    pub logos_dir: std::path::PathBuf,
+    /// Channel numbers with a logo on disk, rebuilt on reload.
+    pub logos: arc_swap::ArcSwap<std::collections::HashSet<String>>,
     /// Progress of the background reachability probe.
     pub probe: Arc<tokio::sync::Mutex<crate::probe::Progress>>,
     /// Reloadable configuration.
@@ -33,8 +38,27 @@ pub struct AppState {
     /// When the process started.
     pub started_at: Instant,
 }
-/// Build the media proxy from a forward rule.
-pub fn build_proxy(rule: &cnstream_core::config::rules::ForwardRule) -> Result<cnstream_core::forward::proxy::Proxy, String> {
+/// Build the media proxy from a forward rule plus the live source registry.
+///
+/// Two additive features come from the registry (fixlist §S-2), both off by default:
+/// - every source's `request_profile` becomes a header profile for that source's own host;
+/// - `derive_allow_domains_from_sources: true` narrows the /p/ allowlist to the registered hosts.
+pub fn build_proxy(rule: &cnstream_core::config::rules::ForwardRule, sources: &[cnstream_core::config::Source]) -> Result<cnstream_core::forward::proxy::Proxy, String> {
+    let mut rule = rule.clone();
+    for s in sources {
+        let Some(profile) = &s.request_profile else { continue };
+        let Some(host) = url::Url::parse(&s.url).ok().and_then(|u| u.host_str().map(str::to_string)) else { continue };
+        rule.header_profiles.push(cnstream_core::config::rules::HeaderProfile { domains: vec![host], referer: profile.referer.clone(), origin: profile.origin.clone(), user_agent: profile.user_agent.clone(), headers: profile.extra_headers.clone() });
+    }
+    if rule.derive_allow_domains_from_sources {
+        let mut domains: Vec<String> = rule.allow_domains.iter().filter(|d| d.as_str() != "*").cloned().collect();
+        for s in sources {
+            if let Some(host) = url::Url::parse(&s.url).ok().and_then(|u| u.host_str().map(str::to_string)) {
+                if !domains.contains(&host) { domains.push(host); }
+            }
+        }
+        rule.allow_domains = domains;
+    }
     cnstream_core::forward::proxy::Proxy::new(rule.clone(), rule.user_agent.replace("<version>", cnstream_core::VERSION))
 }
 

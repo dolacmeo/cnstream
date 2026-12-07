@@ -1,5 +1,5 @@
 schema: cnstream/sources/v1
-updated: '2026-12-05'
+updated: '2026-12-07'
 sources:
 - source_id: community-inliang-site-candidates
   name: Inliang/tvbox 站点候选池
@@ -9,10 +9,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: api-catalog
-  note: 2,145 个站点候选，含 385 处 maccms 接口；成人向条目会被过滤
+  note: 2,145 个站点候选，含 385 处 maccms 接口；成人向条目会被过滤；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-locemix-vod-list
   name: looomix TVBox VOD 接口表
@@ -21,11 +22,12 @@ sources:
   kind: json
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: json
-  note: 77 个 maccms 接口；成人向条目会被过滤
+  note: 77 个 maccms 接口；成人向条目会被过滤；许可复核 2026-12-07：MIT（looomix/TVbox-Configs）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-locemix-vod-sources
   name: looomix TVBox VOD 源清单
@@ -34,11 +36,12 @@ sources:
   kind: json
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: json
-  note: 104 个 maccms 接口；同上
+  note: 104 个 maccms 接口；同上；许可复核 2026-12-07：MIT（looomix/TVbox-Configs）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-017f5d3a
   name: converted-api
@@ -48,6 +51,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -60,6 +64,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -72,6 +77,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -84,6 +90,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -96,6 +103,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -107,10 +115,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-04e02de6
   name: 卧龙资源
@@ -120,6 +129,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -131,10 +141,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-063e9852
   name: converted-api
@@ -144,6 +155,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -156,6 +168,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -168,6 +181,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -180,6 +194,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -192,6 +207,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -204,6 +220,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -216,6 +233,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -227,10 +245,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-0a402101
   name: 无尽资源(切)
@@ -239,10 +258,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-0b893dcf
   name: converted-api
@@ -252,6 +272,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -264,6 +285,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -276,6 +298,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -288,6 +311,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -300,6 +324,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -311,10 +336,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-0fd5e559
   name: 雅集
@@ -324,6 +350,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -336,6 +363,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -347,10 +375,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-10ecc325
   name: 茅台 (caiji.maotaizy.cc 2)
@@ -359,10 +388,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-11dd9edb
   name: '360'
@@ -371,10 +401,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-124bdf8c
   name: 索尼
@@ -383,10 +414,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-13208aca
   name: converted-api
@@ -396,9 +428,10 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）；健康复核 2026-12-07：unreachable:HTTPError → 停用
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-13e7e468
   name: 鸭鸭
@@ -407,10 +440,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-16af9444
   name: 非凡2
@@ -419,10 +453,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-16b96100
   name: 🥗┃非凡┃资源·ok线路1
@@ -431,10 +466,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-1733dc3b
   name: 幸
@@ -444,6 +480,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -455,10 +492,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-19bcb1ea
   name: wujinapi无尽
@@ -467,10 +505,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-1aee8915
   name: converted-api
@@ -480,6 +519,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -491,10 +531,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-1b320bbf
   name: converted-api
@@ -504,6 +545,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -515,10 +557,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-1be33e00
   name: 💝分享猫眼
@@ -527,10 +570,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-1bfd38dc
   name: converted-api
@@ -540,6 +584,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -552,6 +597,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -564,6 +610,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -576,6 +623,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -588,6 +636,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -600,6 +649,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -612,6 +662,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -624,6 +675,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -636,6 +688,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -648,6 +701,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -660,6 +714,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -672,6 +727,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -683,10 +739,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-2b8b1e05
   name: 非凡┃采集
@@ -696,6 +753,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -708,6 +766,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -720,6 +779,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -732,6 +792,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -744,6 +805,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -756,6 +818,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -767,10 +830,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-2fd713fb
   name: converted-api
@@ -780,6 +844,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -791,10 +856,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-336246f4
   name: converted-api
@@ -804,6 +870,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -815,10 +882,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-38e1805f
   name: 百度云
@@ -827,10 +895,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-390c4550
   name: converted-api
@@ -840,6 +909,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -852,6 +922,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -864,6 +935,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -875,10 +947,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-3cf81a61
   name: 速播 (suboziyuan.net 2)
@@ -887,10 +960,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-3d6a0414
   name: 快车
@@ -900,6 +974,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -912,6 +987,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -924,6 +1000,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -936,6 +1013,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -948,6 +1026,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -960,6 +1039,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -971,10 +1051,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-47c63549
   name: 💕jkun(直连)
@@ -983,10 +1064,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-4920e9cb
   name: 如意
@@ -996,6 +1078,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1007,10 +1090,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-49607c86
   name: converted-api
@@ -1020,6 +1104,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1032,6 +1117,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1044,6 +1130,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1055,10 +1142,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-4d39c794
   name: 影视 • 金蝉
@@ -1068,6 +1156,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1080,6 +1169,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1091,10 +1181,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-50265685
   name: 非凡资源
@@ -1103,10 +1194,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-51569bb1
   name: converted-api
@@ -1116,6 +1208,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1128,6 +1221,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1139,10 +1233,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-59ba3d57
   name: 最大 (api.zuidapi.com 2)
@@ -1151,10 +1246,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-59ca4a4d
   name: 量子备用
@@ -1163,10 +1259,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-5bac9448
   name: 🍀┃非凡┃资源·1号VIP源
@@ -1175,10 +1272,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-5c4795df
   name: converted-api
@@ -1188,6 +1286,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1200,6 +1299,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1212,6 +1312,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1224,6 +1325,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1236,6 +1338,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1248,6 +1351,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1260,6 +1364,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1272,6 +1377,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1284,6 +1390,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1295,10 +1402,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-62743236
   name: 卧龙
@@ -1308,6 +1416,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1320,6 +1429,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1331,10 +1441,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-64b41882
   name: 飘零影院
@@ -1344,6 +1455,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1355,10 +1467,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-66496b22
   name: u酷
@@ -1368,6 +1481,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1379,10 +1493,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-68fe10db
   name: ★精品下(直连)
@@ -1391,10 +1506,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-69aaeed8
   name: converted-api
@@ -1404,6 +1520,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1415,10 +1532,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-6b1e29e9
   name: 豪华
@@ -1427,10 +1545,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-6bd781f6
   name: 红牛资源
@@ -1439,10 +1558,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-6d41a4c0
   name: 快车资源
@@ -1452,6 +1572,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1463,10 +1584,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-6e2f736d
   name: 红牛
@@ -1475,10 +1597,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-6f113f02
   name: 🐯┃奇虎┃采集·ok线路1
@@ -1488,6 +1611,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1500,6 +1624,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1511,10 +1636,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-7396e48a
   name: 🎞VIP专享-1080P
@@ -1524,6 +1650,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1535,10 +1662,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-76d8355c
   name: 💝分享魔都
@@ -1548,6 +1676,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1560,6 +1689,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1571,10 +1701,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-78b1a07a
   name: 魔都动漫
@@ -1583,10 +1714,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-78c23fb3
   name: converted-api
@@ -1596,6 +1728,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1608,6 +1741,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1619,10 +1753,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-7b8e0118
   name: 湿乐园
@@ -1632,6 +1767,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1643,10 +1779,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-7d2ec880
   name: 💖分享异果
@@ -1656,6 +1793,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1667,10 +1805,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-7f1030de
   name: 最大
@@ -1679,10 +1818,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-8049914a
   name: converted-api
@@ -1692,6 +1832,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1704,6 +1845,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1716,6 +1858,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1728,6 +1871,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1740,6 +1884,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1752,6 +1897,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1763,10 +1909,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-85a8dadd
   name: converted-api
@@ -1776,6 +1923,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1788,6 +1936,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1800,6 +1949,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1812,6 +1962,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1824,6 +1975,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1835,10 +1987,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-8af69716
   name: converted-api
@@ -1848,6 +2001,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1860,6 +2014,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1872,6 +2027,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1883,10 +2039,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-8f3a5da5
   name: 乐视
@@ -1896,6 +2053,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1907,10 +2065,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-9041afe2
   name: converted-api
@@ -1920,6 +2079,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1932,6 +2092,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1944,6 +2105,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1955,10 +2117,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-94a9824f
   name: ️✈️极速采集
@@ -1967,10 +2130,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-950aa5e7
   name: converted-api
@@ -1980,6 +2144,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -1991,10 +2156,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-9b2e4b99
   name: converted-api
@@ -2004,6 +2170,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2015,10 +2182,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-a08cccf8
   name: 速播
@@ -2027,10 +2195,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-a15d2b4e
   name: 闪电
@@ -2040,6 +2209,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2052,6 +2222,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2064,6 +2235,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2076,6 +2248,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2087,10 +2260,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-a5ca9763
   name: converted-api
@@ -2100,6 +2274,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2112,6 +2287,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2124,6 +2300,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2136,6 +2313,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2147,10 +2325,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-a9ddce1b
   name: converted-api
@@ -2160,6 +2339,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2172,6 +2352,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2183,10 +2364,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-ab2462c6
   name: 金鹰点播
@@ -2195,10 +2377,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-acfdae31
   name: 天涯资源
@@ -2207,10 +2390,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-ad7989ff
   name: 🛰️飞速┃采集·ok线路1
@@ -2220,6 +2404,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2232,6 +2417,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2243,10 +2429,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-b00f710e
   name: converted-api
@@ -2256,6 +2443,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2268,6 +2456,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2280,6 +2469,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2291,10 +2481,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-b574033f
   name: ⛱┃可可┃采集·ok线路1
@@ -2304,6 +2495,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2316,6 +2508,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2328,6 +2521,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2340,6 +2534,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2352,6 +2547,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2364,6 +2560,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2376,6 +2573,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2387,10 +2585,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-b7481c2f
   name: 闪电 (xsd.sdzyapi.com 2)
@@ -2399,10 +2598,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-b762a8a9
   name: converted-api
@@ -2412,6 +2612,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2424,6 +2625,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2436,6 +2638,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2448,6 +2651,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2460,6 +2664,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2471,10 +2676,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-be9ffda5
   name: 🦚360┃采集·荐片
@@ -2483,10 +2689,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-beafb890
   name: converted-api
@@ -2496,6 +2703,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2508,6 +2716,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2519,10 +2728,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-c3427684
   name: converted-api
@@ -2532,6 +2742,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2544,6 +2755,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2556,6 +2768,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2568,6 +2781,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2580,6 +2794,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2592,6 +2807,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2604,6 +2820,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2616,6 +2833,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2628,6 +2846,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2639,10 +2858,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-d151a94a
   name: 豆瓣资源3
@@ -2652,6 +2872,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2663,10 +2884,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-d5c95126
   name: converted-api
@@ -2676,6 +2898,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2687,10 +2910,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-d83ec4ec
   name: ck
@@ -2700,6 +2924,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2711,10 +2936,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-dc3fba1b
   name: 閃電资源
@@ -2723,10 +2949,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-dd49eee9
   name: 香蕉
@@ -2736,6 +2963,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2748,6 +2976,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2760,6 +2989,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2772,6 +3002,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2783,10 +3014,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-df9611cb
   name: 豪华 (hhzyapi.com 2)
@@ -2795,10 +3027,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-e0288c44
   name: 影视 • 索尼[直连]
@@ -2808,6 +3041,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2820,6 +3054,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2832,6 +3067,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2844,6 +3080,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2856,6 +3093,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2868,6 +3106,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2879,10 +3118,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-e31446c0
   name: 极速
@@ -2891,10 +3131,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-e41b70bf
   name: CK资源
@@ -2903,10 +3144,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-e4252987
   name: 💕越南(直连)
@@ -2915,10 +3157,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-e7d4313a
   name: converted-api
@@ -2928,6 +3171,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2940,6 +3184,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2952,6 +3197,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2963,10 +3209,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-eabbc310
   name: 豆瓣 (caiji.dbzy5.com 2)
@@ -2976,6 +3223,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -2987,10 +3235,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-eb3bda04
   name: converted-api
@@ -3000,6 +3249,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3012,6 +3262,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3024,6 +3275,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3036,6 +3288,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3048,6 +3301,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3060,6 +3314,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3072,6 +3327,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3084,6 +3340,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3096,6 +3353,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3108,6 +3366,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3120,6 +3379,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3132,6 +3392,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3143,10 +3404,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-f775f8e4
   name: converted-api
@@ -3156,6 +3418,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3167,10 +3430,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-f8f1c5ee
   name: converted-api
@@ -3180,6 +3444,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3192,6 +3457,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3203,10 +3469,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-faa28b42
   name: 细胞网
@@ -3216,6 +3483,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3228,6 +3496,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息
@@ -3239,10 +3508,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-ff188d9f
   name: X色仓库
@@ -3251,10 +3521,11 @@ sources:
   kind: maccms
   origin: commercial
   priority: p3
-  license: unknown
+  license: unlicensed
+  tier: C
   robots: respect
-  enabled: false
-  note: 经社区清单发现的 maccms 接口；只收元信息
+  enabled: true
+  note: 经社区清单发现的 maccms 接口；只收元信息；启用决定 2026-12-07：maccms 聚合站无许可（合规 C 类，维护者显式启用，风险自担）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: vod-ffd9a9cd
   name: converted-api
@@ -3264,6 +3535,7 @@ sources:
   origin: commercial
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: 经社区清单发现的 maccms 接口；只收元信息

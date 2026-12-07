@@ -51,7 +51,7 @@ impl CnstreamMcp {
 
     #[tool(name = "cnstream_live_platforms", description = "Network live platforms and whether they are supported")]
     async fn live_platforms(&self) -> Result<CallToolResult, rmcp::ErrorData> {
-        tool_result(crate::extra::live_platforms().await.into_response()).await
+        tool_result(crate::extra::live_platforms(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::new())).await).await
     }
 
     #[tool(name = "cnstream_live_rooms", description = "List live rooms of a platform: bilibili, huya, douyu, kuaishou, cc, yy, laifeng, inke, acfun, douyin")]
@@ -61,12 +61,12 @@ impl CnstreamMcp {
 
     #[tool(name = "cnstream_live_resolve", description = "Resolve a live room to its stream URL and a proxied play URL")]
     async fn live_resolve(&self, Parameters(p): Parameters<LiveResolve>) -> Result<CallToolResult, rmcp::ErrorData> {
-        tool_result(crate::extra::live_resolve(AxumState(self.state.clone()), AxumPath((p.platform, p.room)), axum::http::HeaderMap::new()).await).await
+        tool_result(crate::extra::live_resolve(AxumState(self.state.clone()), AxumPath((p.platform, p.room)), AxumQuery(std::collections::HashMap::new()), axum::http::HeaderMap::new()).await).await
     }
 
     #[tool(name = "cnstream_vod_sites", description = "Collected VOD sites (maccms API)")]
     async fn vod_sites(&self) -> Result<CallToolResult, rmcp::ErrorData> {
-        tool_result(crate::extra::vod_sites_h(AxumState(self.state.clone())).await).await
+        tool_result(crate::extra::vod_sites_h(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::new())).await).await
     }
 
     #[tool(name = "cnstream_vod_search", description = "Search a VOD site by keyword; returns metadata only")]
@@ -91,12 +91,44 @@ impl CnstreamMcp {
 
     #[tool(name = "cnstream_music_search", description = "Search songs on netease / qq / kugou")]
     async fn music_search(&self, Parameters(p): Parameters<MusicQuery>) -> Result<CallToolResult, rmcp::ErrorData> {
-        tool_result(crate::extra::music_search(AxumQuery(std::collections::HashMap::from([("platform".to_string(), p.platform), ("q".to_string(), p.q)]))).await).await
+        tool_result(crate::extra::music_search(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::from([("platform".to_string(), p.platform), ("q".to_string(), p.q)]))).await).await
     }
 
     #[tool(name = "cnstream_music_playlist", description = "Tracks of a netease or QQ Music playlist. Input: platform, id")]
     async fn music_playlist(&self, Parameters(p): Parameters<PlatformSong>) -> Result<CallToolResult, rmcp::ErrorData> {
-        tool_result(crate::extra::music_playlist(AxumQuery(std::collections::HashMap::from([("platform".to_string(), p.platform), ("id".to_string(), p.id)]))).await).await
+        tool_result(crate::extra::music_playlist(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::from([("platform".to_string(), p.platform), ("id".to_string(), p.id)]))).await).await
+    }
+
+    #[tool(name = "cnstream_live_room_info", description = "Live room metadata without resolving the stream: title, anchor, cover, viewers. Works even for platforms whose stream cannot be resolved (YY/AcFun/Douyin)")]
+    async fn live_room_info(&self, Parameters(p): Parameters<LiveResolve>) -> Result<CallToolResult, rmcp::ErrorData> {
+        tool_result(crate::extra::live_room_info(AxumPath((p.platform, p.room))).await).await
+    }
+
+    #[tool(name = "cnstream_live_categories", description = "Category list of a live platform (bilibili, douyu)")]
+    async fn live_categories(&self, Parameters(p): Parameters<PlatformParam>) -> Result<CallToolResult, rmcp::ErrorData> {
+        tool_result(crate::extra::live_categories(AxumQuery(std::collections::HashMap::from([("platform".to_string(), p.platform)]))).await).await
+    }
+
+    #[tool(name = "cnstream_live_featured", description = "Cross-platform hot live rooms, best first; optional limit")]
+    async fn live_featured(&self, Parameters(p): Parameters<LimitParam>) -> Result<CallToolResult, rmcp::ErrorData> {
+        tool_result(crate::extra::live_featured(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::from([("limit".to_string(), p.limit.to_string())]))).await).await
+    }
+
+    #[tool(name = "cnstream_vod_match", description = "Does any enabled VOD site carry this title? Input: title, year?")]
+    async fn vod_match(&self, Parameters(p): Parameters<MatchQuery>) -> Result<CallToolResult, rmcp::ErrorData> {
+        let mut q = std::collections::HashMap::from([("title".to_string(), p.title)]);
+        if let Some(y) = p.year { q.insert("year".to_string(), y); }
+        tool_result(crate::extra::vod_match(AxumState(self.state.clone()), AxumQuery(q)).await).await
+    }
+
+    #[tool(name = "cnstream_music_lyrics", description = "Lyrics from LRCLIB (public): track name + artists")]
+    async fn music_lyrics(&self, Parameters(p): Parameters<LyricsQuery>) -> Result<CallToolResult, rmcp::ErrorData> {
+        tool_result(crate::extra::music_lyrics(AxumState(self.state.clone()), AxumQuery(std::collections::HashMap::from([("name".to_string(), p.name), ("artists".to_string(), p.artists.unwrap_or_default())]))).await).await
+    }
+
+    #[tool(name = "cnstream_music_cover", description = "Cover art via MusicBrainz + Cover Art Archive: artist + album")]
+    async fn music_cover(&self, Parameters(p): Parameters<CoverQuery>) -> Result<CallToolResult, rmcp::ErrorData> {
+        tool_result(crate::extra::music_cover(AxumQuery(std::collections::HashMap::from([("album".to_string(), p.album), ("artist".to_string(), p.artist.unwrap_or_default())]))).await).await
     }
 
     #[tool(name = "cnstream_music_resolve", description = "Resolve a song: stream URL, proxied play URL and direct download link (netease only). Input: platform, id, name?")]
@@ -107,8 +139,17 @@ impl CnstreamMcp {
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct PlatformSong { pub platform: String, pub id: String }
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct LimitParam { #[serde(default = "default_limit")] pub limit: usize }
+fn default_limit() -> usize { 12 }
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct MatchQuery { pub title: String, #[serde(default)] pub year: Option<String> }
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct LyricsQuery { pub name: String, #[serde(default)] pub artists: Option<String> }
+#[derive(serde::Deserialize, schemars::JsonSchema)]
+pub struct CoverQuery { pub album: String, #[serde(default)] pub artist: Option<String> }
 
-#[tool_handler(name = "cnstream", version = "0.1.0", instructions = "CNStream local media server. Tools mirror the REST API and return JSON plus proxy URLs; media itself is served over HTTP.")]
+#[tool_handler(name = "cnstream", version = "0.1.2", instructions = "CNStream local media server. Tools mirror the REST API and return JSON plus proxy URLs; media itself is served over HTTP.")]
 impl ServerHandler for CnstreamMcp {}
 
 /// Build the Streamable HTTP service mounted at /mcp.

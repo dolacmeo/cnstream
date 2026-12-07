@@ -26,6 +26,52 @@
         }
       },
       "type": "object"
+    },
+    "HeaderProfile": {
+      "additionalProperties": false,
+      "description": "Headers a forwarding target declares (doplayer fixlist §S-2, 口径 A).\n\nOnly headers a browser visiting the platform's public page would send on its own\n(Referer / Origin / User-Agent / plain extra headers). Cookies, tickets and逆向签名 stay forbidden.",
+      "properties": {
+        "domains": {
+          "default": [],
+          "description": "Hosts this profile applies to (exact host or a parent-domain suffix). Empty = every host.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Additional plain headers.",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "origin": {
+          "description": "Origin a browser would send from the platform page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "referer": {
+          "description": "Referer a browser would send from the platform page.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user_agent": {
+          "description": "User-Agent override (desktop or mobile browser UA).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -42,9 +88,29 @@
       },
       "type": "array"
     },
+    "allow_private_hosts": {
+      "default": [],
+      "description": "Hosts whose private / loopback addresses are allowed anyway (tests and LAN-only sources). Empty by default.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "derive_allow_domains_from_sources": {
+      "default": false,
+      "description": "Derive the /p/ domain allowlist from the source registry instead of [\"*\"] (default false: unchanged).",
+      "type": "boolean"
+    },
+    "header_profiles": {
+      "description": "Per-domain request headers (empty = inject nothing, the default behaviour).",
+      "items": {
+        "$ref": "#/$defs/HeaderProfile"
+      },
+      "type": "array"
+    },
     "inject_referer": {
       "default": false,
-      "description": "Must stay false: injecting Referer is a red line.",
+      "description": "Deprecated: superseded by header_profiles. Kept for config compatibility; must stay false.",
       "type": "boolean"
     },
     "limits": {

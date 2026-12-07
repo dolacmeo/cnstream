@@ -1,5 +1,5 @@
 schema: cnstream/sources/v1
-updated: '2026-12-05'
+updated: '2026-12-07'
 sources:
 - source_id: cand-12f84bd9
   name: 24live
@@ -9,6 +9,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -21,6 +22,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -33,6 +35,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -45,6 +48,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -57,6 +61,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -69,6 +74,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -81,6 +87,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -93,6 +100,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -105,6 +113,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -117,6 +126,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -129,6 +139,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -141,6 +152,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -153,6 +165,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -165,6 +178,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -177,6 +191,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -189,6 +204,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -201,6 +217,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -213,6 +230,7 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
   enabled: false
   note: TVBox 配置发现的候选清单
@@ -224,11 +242,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：MIT（4yt1k/m3u-autoupdate）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-akiralereal-iptv
   name: akiralereal IPTV 聚合
@@ -237,11 +256,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：GPL-3.0（akiralereal/iptv）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-bestfan-cn-all
   name: best-fan/iptv-sources 全国汇总
@@ -251,10 +271,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 86KB，Jenkins 自动构建，含状态标记
+  note: 86KB，Jenkins 自动构建，含状态标记；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-dangjin-awesome
   name: DangJin awesome-iptv
@@ -263,11 +284,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：MIT（DangJin/awesome-iptv）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-fanmingming-itv
   name: fanmingming/live 电视清单
@@ -276,11 +298,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: 29k 星项目；44KB m3u，带 tvg-id
+  note: 29k 星项目；44KB m3u，带 tvg-id；许可复核 2026-12-07：GPL-3.0（fanmingming/live）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-guovin-result-ipv4
   name: Guovin/iptv-api 输出 IPv4
@@ -290,10 +313,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（GitHub 返回 NOASSERTION（自定义/无法识别许可））
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-houou-appletv
   name: hououinkami AppleTV
@@ -303,10 +327,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-hujingguang-cntv1
   name: hujingguang/ChinaIPTV 国内电视
@@ -316,10 +341,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 76KB，group-title 为省级分组
+  note: 76KB，group-title 为省级分组；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-hujingguang-cntv2
   name: hujingguang/ChinaIPTV 国内备用
@@ -329,10 +355,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 16KB，国内线路备用
+  note: 16KB，国内线路备用；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-imdazui-baishi
   name: imDazui 百视TV
@@ -342,10 +369,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-imdazui-cctv-sh
   name: imDazui CCTV+卫视-上海联通
@@ -355,10 +383,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-imdazui-cn-tv
   name: imDazui 国内电视台
@@ -368,10 +397,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-imdazui-cqgd
   name: imDazui 重庆广电
@@ -381,10 +411,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-inliang-live-all
   name: Inliang/tvbox 直播全集
@@ -394,10 +425,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 236KB，TVBox 生态
+  note: 236KB，TVBox 生态；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-iptv-org-cn
   name: iptv-org 中国电视清单
@@ -407,6 +439,7 @@ sources:
   origin: community
   priority: p3
   license: Unlicense
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
@@ -420,10 +453,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-junchao-juntv
   name: junchao321 JunTV
@@ -432,11 +466,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：MIT（junchao321/JunTV）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-jundie-top98
   name: 俊哥 TVBox 配置
@@ -446,10 +481,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: tvbox
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（非仓库直链（个人站点），无许可声明）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-liangziq-live
   name: liangziq007 ALBB-YSTV
@@ -459,10 +495,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-lightconer-4k
   name: Lightconer 4K 配置
@@ -472,10 +509,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: tvbox
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（非仓库直链（个人站点），无许可声明）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-locemix-tvbox-config
   name: looomix TVBox 配置
@@ -484,11 +522,12 @@ sources:
   kind: tvbox
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: tvbox
-  note: TVBox 完整配置：含 maccms 站点与 lives 清单，用于发现
+  note: TVBox 完整配置：含 maccms 站点与 lives 清单，用于发现；许可复核 2026-12-07：MIT（looomix/TVbox-Configs）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-ssili126-iptv
   name: ssili126/tv 公开清单
@@ -498,10 +537,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 157KB，,name,url 格式
+  note: 157KB，,name,url 格式；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-ssili126-zbchannel
   name: ssili126/tv 直播频道表
@@ -511,10 +551,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 806KB，含大量组播（会按红线剔除）
+  note: 806KB，含大量组播（会按红线剔除）；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-terryllt-live
   name: terryllt live_for_telecom
@@ -524,10 +565,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-tvboxorg-official
   name: TVboxorg 官方配置
@@ -537,10 +579,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: tvbox
-  note: TVBox 配置：23 个 lives 清单 + 160 个站点，用于发现候选源
+  note: TVBox 配置：23 个 lives 清单 + 160 个站点，用于发现候选源；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-vbskycn-iptv4
   name: vbskycn/iptv IPv4 直播源
@@ -549,11 +592,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: 65KB m3u，另有 txt 同源
+  note: 65KB m3u，另有 txt 同源；许可复核 2026-12-07：GPL-3.0（vbskycn/iptv）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-vbskycn-iptv4-txt
   name: vbskycn/iptv IPv4 TXT 版
@@ -562,11 +606,12 @@ sources:
   kind: txt
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: txt
-  note: 33KB，#genre# 分组格式
+  note: 33KB，#genre# 分组格式；许可复核 2026-12-07：GPL-3.0（vbskycn/iptv）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-vipxb-zhibo
   name: vipxb/zhibo 输出
@@ -575,11 +620,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：MIT（vipxb/zhibo）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-wwb521-live
   name: wwb521 live
@@ -589,10 +635,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: GitHub code search 发现
+  note: GitHub code search 发现；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-wyj20-playlist
   name: wyj20/iptv-playlist 山东电信源
@@ -602,10 +649,11 @@ sources:
   origin: community
   priority: p4
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 6KB，56 频道，带时效 token
+  note: 6KB，56 频道，带时效 token；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-yang1989-live
   name: YanG-1989 Live
@@ -615,10 +663,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（非仓库直链（个人站点），无许可声明）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-yuechan-live
   name: YueChan/Live
@@ -628,10 +677,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: m3u
-  note: 本轮 GitHub 搜索新增
+  note: 本轮 GitHub 搜索新增；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-zilong-best-sorted
   name: zilong7728/Collect-IPTV 精选
@@ -640,11 +690,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: Apache-2.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: 90KB，529 频道，带生成时间
+  note: 90KB，529 频道，带生成时间；许可复核 2026-12-07：Apache-2.0（zilong7728/Collect-IPTV）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: conv-0ba73e0d
   name: my-tv直播
@@ -654,10 +705,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 格式转换器从订阅索引/配置解析
+  note: 格式转换器从订阅索引/配置解析；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: conv-0f301f7d
   name: zzz直播源
@@ -667,10 +719,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 格式转换器从订阅索引/配置解析
+  note: 格式转换器从订阅索引/配置解析；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: conv-1687b005
   name: 精选源
@@ -680,10 +733,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 格式转换器从订阅索引/配置解析
+  note: 格式转换器从订阅索引/配置解析；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: conv-93d76b24
   name: live.txt
@@ -693,10 +747,11 @@ sources:
   origin: community
   priority: p3
   license: unknown
+  tier: C
   robots: respect
-  enabled: true
+  enabled: false
   expect_format: txt
-  note: 格式转换器解析（订阅索引/TVBox 配置/proxy base64）
+  note: 格式转换器解析（订阅索引/TVBox 配置/proxy base64）；许可复核 2026-12-07：停用（上游仓库未声明许可）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: official-cq-cbg
   name: 重庆广播电视集团
@@ -706,6 +761,7 @@ sources:
   origin: official
   priority: p1
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   note: 官方入口侦察发现；official site page scan
@@ -718,6 +774,7 @@ sources:
   origin: official
   priority: p1
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   note: 官方入口侦察发现；browser-capture:https://www.mgtv.com/live/
@@ -730,6 +787,7 @@ sources:
   origin: official
   priority: p1
   license: MIT
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
@@ -743,6 +801,7 @@ sources:
   origin: official
   priority: p1
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   note: 官方入口侦察发现；browser-capture:https://v.iqilu.com/live/sdtv/

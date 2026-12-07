@@ -20,6 +20,23 @@ pub async fn get_json(c: &reqwest::Client, url: &str, referer: &str, mobile: boo
     parse_lenient(&text)
 }
 
+/// GET raw text with browser-like headers (used for endpoints that answer plain text, e.g. Kuwo).
+pub async fn get_text(c: &reqwest::Client, url: &str, referer: &str, mobile: bool) -> Result<(u16, String), String> {
+    let r = c.get(url).header("Referer", referer).header("User-Agent", if mobile { MUA } else { UA }).send().await.map_err(|e| e.to_string())?;
+    let status = r.status().as_u16();
+    let text = r.text().await.map_err(|e| e.to_string())?;
+    Ok((status, text))
+}
+
+/// POST JSON with browser-like headers and parse the answer (QQ musicu endpoints).
+pub async fn post_json(c: &reqwest::Client, url: &str, referer: &str, body: serde_json::Value) -> Result<Value, String> {
+    let r = c.post(url).header("Referer", referer).header("User-Agent", UA).header("Content-Type", "application/json").body(body.to_string()).send().await.map_err(|e| e.to_string())?;
+    let status = r.status();
+    let text = r.text().await.map_err(|e| e.to_string())?;
+    if !status.is_success() { return Err(format!("http_{}", status.as_u16())); }
+    parse_lenient(&text)
+}
+
 /// Parse JSON; falls back to a lenient parser for maccms documents (unquoted keys, single quotes).
 pub fn parse_lenient(text: &str) -> Result<Value, String> {
     let t = text.trim();

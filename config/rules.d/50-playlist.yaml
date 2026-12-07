@@ -3,3 +3,6 @@ kind: playlist
 top_per_channel: 3
 include_groups: []
 tvg_logo: true
+# 台标走本服务自己托管的本地文件（<data>/logos/x256/<台号>.png），不依赖任何 CDN。
+# 文件由 scripts/import_cnrtinfos.py 从 cnrtinfos Release 包导入；没有对应文件的频道不写这个属性。
+logo_path: "/logos/x256/{number}.png"

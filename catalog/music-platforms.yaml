@@ -1,27 +1,31 @@
 schema: cnstream/music-platforms/v1
-updated: "2026-12-04"
-note: 音乐点播平台适配清单。只登记搜索/歌单/下载接口与状态，不存曲目快照；下载地址现取现用（带时效）。
+updated: "2026-12-07"
+note: >-
+  音乐点播平台适配清单。只登记搜索/歌单/下载接口与状态，不存曲目快照；下载地址现取现用（带时效）。
+  接口层已 provider 化（server/crates/core/src/resolve/music.rs 的 PLATFORMS 声明 capabilities 与 auth），本文件是人工登记与实测记录。
 
 scope:
   goal: "多平台音乐点播：搜索 + 歌单 + 下载"
   adapter: "scripts/music_platforms.py"
   measured_by: "catalog/music-verify.json"
+  providers: "server/crates/core/src/resolve/music.rs 的 PLATFORMS 有 7 个（netease/qq/kugou/kuwo/archive/openverse/itunes）；本文件多出的 music-bilibili 只是源登记，没有 provider 实现"
 
 platforms:
   - id: netease
     name: 网易云音乐
-    status: verified
+    status: verified-search-playlist
     search: "GET music.163.com/api/search/get/web?s=<kw>&type=1&offset=0&limit=N（Referer: music.163.com）"
     playlist: "GET music.163.com/api/v6/playlist/detail?id=<id>"
-    download: "GET music.163.com/song/media/outer/url?id=<songId> → 302 真实 mp3（仅非 VIP 曲目，1KB Range 校验 content-type）"
+    download: "已失效（2026-12-07 实测：outer/url 返回 200 text/html 404 页面，无 Location）；需要登录态，按红线 4 不实现"
     fields: "id / name / artists / album / duration"
     measured: "搜索 5 条、歌单「热歌榜」57 KB、下载 probe=5257138 audio/mpeg 1024 B"
   - id: qq
     name: QQ 音乐
     status: verified-search-playlist
     search: "GET c.y.qq.com/soso/fcgi-bin/client_search_cp?w=<kw>&format=json&n=N&p=1（Referer: y.qq.com）"
-    playlist: "GET c.y.qq.com/splcloud/fcgi-bin/fcg_get_diss_by_tag.fcg?categoryId=10000000&sortId=5&sin=0&ein=N"
-    download: "需 vkey 签名（未实现）"
+    playlist: "POST u.y.qq.com/cgi-bin/musicu.fcg（module=music.srfDissInfo.aiDissInfo / method=uniform_get_Dissinfo，body.disstid）"
+    playlist_removed: "旧 c.y.qq.com/qzone/.../fcg_ucc_getcdinf_byid_cp.fcg 已返回 404（2026-12-07 实测），代码已迁移到 musicu"
+    download: "需登录后的 vkey 签名（2026-12-07 实测：uin=0 请求返回 result=104003、purl 为空），按红线 4 不实现"
     fields: "songmid / songname / singer / albumname / interval"
     measured: "搜索 5 条、歌单 11,613 个"
   - id: kugou
@@ -29,15 +33,46 @@ platforms:
     status: verified-search
     search: "GET http://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword=<kw>&page=1&pagesize=N"
     playlist: "mobilecdn /api/v3/playlist/* 返回 Access Deny"
-    download: "需签名（未实现）"
+    download: "播放接口返回 30020（需要登录），按红线 4 不实现"
     fields: "hash / songname / singername / album_name / duration"
     measured: "搜索 total=480，前 5 条正常"
     caveat: "https 证书链有问题，走 http 可用"
   - id: kuwo
     name: 酷我音乐
-    status: blocked-token
-    search: "GET www.kuwo.cn/api/www/search/searchMusicBykeyWord（需 kw_token cookie + csrf）"
-    measured: "success:false / The request is illegal!；首页不再下发 kw_token"
+    status: verified-search-resolve
+    search: "GET http://search.kuwo.cn/r.s?all=<kw>&ft=music&itemset=web_2013&client=kt&pn=0&rn=N&rformat=json&encoding=utf8（伪 JSON：单引号 + 未加引号 key）"
+    resolve: "GET http://antiserver.kuwo.cn/anti.s?type=convert_url&rid=<rid>&format=mp3&response=url → 纯文本直链；必须回源校验 audio/* 与 Content-Length，且不缓存文件"
+    download: "同 resolve；直链短期有效（带时间戳分段），只透传不落盘"
+    fields: "MUSICRID / SONGNAME / ARTIST / ALBUM / DURATION"
+    measured: "2026-12-07 实测：搜索命中（晴天），antiserver 直链 HTTP 200 且回源校验 audio/* 通过；不存在的 rid 也会返回 URL（所以必须回源校验）；format=flac 返回 refuse request!"
+    caveat: "旧 www.kuwo.cn/api/www/search（kw_token + csrf）仍不可用；本方案换用公开 r.s + antiserver 端点"
+  - id: archive
+    name: Internet Archive
+    status: verified-search-resolve
+    search: "GET https://archive.org/advancedsearch.php?q=<kw> AND mediatype:audio&fl[]=identifier&fl[]=title&fl[]=creator&rows=N&output=json"
+    resolve: "GET https://archive.org/metadata/<identifier> → files[] 取 MP3/OGG/FLAC → https://archive.org/download/<identifier>/<name>"
+    measured: "2026-12-07 实测：搜索命中、metadata 取到 mp3 直链、HTTP 206 可播"
+    license: "条目自带许可（公版 / CC），随条目页说明；不缓存音频"
+  - id: openverse
+    name: Openverse（CC 音频聚合）
+    status: verified-search-resolve
+    search: "GET https://api.openverse.org/v1/audio/?q=<kw>&page_size=N（免费无鉴权）"
+    resolve: "GET https://api.openverse.org/v1/audio/<id>/ → url / filetype / license / bit_rate"
+    measured: "2026-12-07 实测：搜索返回 CC by / CC by-nc-nd 条目，resolve 得到 freesound mp3"
+    license: "CC（随条目返回 license 与 license_url）；使用前确认署名要求"
+  - id: itunes
+    name: Apple iTunes 曲库
+    status: verified-search-preview
+    search: "GET https://itunes.apple.com/search?term=<kw>&entity=song&limit=N&country=us（免费无 key）"
+    resolve: "GET https://itunes.apple.com/lookup?id=<trackId>&entity=song&country=us → previewUrl"
+    download: "不提供（download_allowed=false）"
+    measured: "2026-12-07 实测：搜索 2 条、lookup 得到 30 秒 AAC previewUrl；country=cn 对部分曲目为空"
+    license: "Apple 条款：预览仅供推广/试听，不可下载、不可再分发"
+  - id: jamendo
+    name: Jamendo
+    status: not-integrated
+    note: "需要免费注册的 client_id；按「只做免费无鉴权接口」的约束不接入。CC 曲库可由 Openverse 覆盖一部分"
+
   - id: migu
     name: 咪咕音乐
     status: blocked-migrated
@@ -63,3 +98,7 @@ open_source_refs:
   - {repo: "CharlesPikachu/musicsquare", stars: 945, license: "Apache-2.0", use: "Python 搜索下载参考"}
   - {repo: "guanguans/music-dl", stars: 769, license: "MIT", use: "PHP 搜索下载参考"}
   - {repo: "Superheroff/musicapi", stars: 211, license: "MIT", use: "歌单 API 形状"}
+
+lyrics_cover:
+  lyrics: "LRCLIB https://lrclib.net/api/search?track_name=&artist_name=&duration=（CC0，无需鉴权）"
+  cover: "MusicBrainz ws/2 release-group 查询 + coverartarchive.org/release-group/<mbid>/front-500（公开，需带 UA）"

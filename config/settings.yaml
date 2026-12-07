@@ -24,9 +24,12 @@ domain:
   recover_on_any_ok: true
   blocked_never_auto_recover: true
 
-probe:            # 阶段二才启用
-  enabled: false
+probe:            # 可达性探测（P0）；调度间隔见 rules.d/70-schedule.yaml
+  enabled: true
   levels: [p0]
+
+vod:              # 点播搜索过滤（docs/compliance.md §5）；加 ?include_adult=1 可临时绕过
+  exclude_categories: ["中文字幕", "流出", "极品", "伦理", "情色", "成人", "自拍", "偷拍", "福利", "午夜", "里番", "三级", "色情", "荤", "av", "有码", "无码", "人妻", "熟女", "女优", "女星", "网曝", "门事件", "激情", "口交", "巨乳", "多人", "群p", "群交", "调教", "迷奸", "偷情", "炮友", "约炮", "裸", "裸聊", "麻豆", "天美", "果冻", "精东", "蜜桃", "传媒", "素人", "自慰", "口爆", "中出", "乱伦", "sm", "爆乳", "美乳", "巨臀", "少妇", "御姐", "尤物", "换脸", "艳照", "性爱"]
 
 emit:
   private_keep_days: 7

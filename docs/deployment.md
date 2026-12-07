@@ -35,13 +35,62 @@
 | `out/streams.private.json` | 本机 + 自建 R2 | 最近 7 份 |
 | `out/vod-sites.json` | 本机 + 自建 R2 | 最近 30 份 |
 | `out/streams.public.json` | 本机 + 可公开桶 | 覆盖式 |
+
+产物由 `python scripts/export_products.py` 从 `data/state.db` **离线**生成（不联网），生成后按 `schemas/*.json` 校验：
+
+```bash
+python scripts/export_products.py          # out/streams.public.json + out/vod-sites.json
+python scripts/scan_redlines.py            # 发布前红线扫描（公开产物零域名、vod 无播放地址）
+```
 | `cache/` 原始响应 | 本机 | 7 天 |
 | `data/probe-history/*.jsonl` | 本机 + 自建存储 | 90 天 |
 | `report.html` | 本机 | 30 天 |
 
 不要把历史探测结果塞进 git：每天几千行 JSONL，三个月仓库就废了。
 
-## 4. 凭据
+## 4. 频道锚点（cnrtinfos，离线）
+
+锚点决定节目单的顺序、分组、`tvg-id` 与广播频率后缀。**运行时与构建时都不联网**，
+数据来自 [cnrtinfos](https://github.com/dolacmeo/cnrtinfos) 的 Release 附件，手工投放进本项目。
+
+| 文件 | 来源 | 入库 |
+|---|---|---|
+| `vendor/cnrtinfos-<版本>.zip` | Release 附件（`dist/` + `images/`，约 125 MB） | ❌ |
+| `vendor/SHA256SUMS.txt` | 同一 Release 页面 | ✅ |
+| `config/anchor/cnrtinfos.json` | 从 zip 的 `dist/cnrtinfos.json` 导入 | ✅ |
+| `config/anchor/source.json` | 导入时生成：版本、包与锚点 sha256、频道数、导入时间 | ✅ |
+
+```bash
+# 1) 下载 cnrtinfos-<版本>.zip 与 SHA256SUMS.txt 放进 vendor/（见 vendor/README.md）
+# 2) 导入并校验 sha256（写 config/anchor/ 两个文件）
+python scripts/import_cnrtinfos.py --zip vendor/cnrtinfos-20261206.zip
+# 3) 热加载，不必重启容器
+curl -X POST -H "X-CNStream-Admin: $(cat data/admin.token)" http://127.0.0.1:8931/api/v1/admin/reload
+# 4) 校验（提交前 / CI）
+python scripts/import_cnrtinfos.py --check
+```
+
+`config/` 是只读挂载，导入在宿主机完成；服务端只在 `/api/v1/admin/reload` 时重读锚点。
+开发机没有 Release 包时，可直接指向 cnrtinfos 仓库：`python scripts/import_cnrtinfos.py --from-dist ../CNRTINFOS/dist`。
+
+### 台标（tvg-logo）
+
+导入脚本同时把包里的 `images/channels/x256/*.png`（1,601 张，约 56 MB）落到 `data/logos/x256/`，
+服务端以 `GET /logos/x256/<台号>.png` 直接托管，**不依赖任何 CDN**。节目单里只有**文件确实存在**的
+频道才写 `tvg-logo`，缺图的频道不写这个属性（播放器自己显示占位），避免出现坏图。
+
+`config/rules.d/50-playlist.yaml`：
+
+```yaml
+tvg_logo: true
+logo_path: "/logos/x256/{number}.png"   # {number} 换成锚点台号；置空或 tvg_logo: false 即关闭
+```
+
+- 主机名取自请求的 `Host` 头，与节目单里 `/api/v1/play/` 的地址同源，局域网访问时自动跟着变；
+- `data/logos/` 不入库、不进镜像，由 `vendor/` 里的 Release 包重建；
+- 换版本后重新导入并 `POST /api/v1/admin/reload` 即可，旧版本多出来的 PNG 会被清掉。
+
+## 5. 凭据
 
 - 按本机规则存 `agentmem`（`agentmem secret add <名字>`），不进 `.env`、不进仓库。
 - 通常只需要 R2 / S3 的访问密钥。

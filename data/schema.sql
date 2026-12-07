@@ -15,7 +15,11 @@ CREATE TABLE IF NOT EXISTS source (
   origin        TEXT NOT NULL CHECK (origin IN ('official','commercial','community','personal')),
   priority      TEXT NOT NULL CHECK (priority IN ('p1','p2','p3','p4')),
   license       TEXT NOT NULL DEFAULT 'unknown',
+  -- 合规分级 A/B/C/D（docs/compliance.md §3）；NULL = 未评估，按 origin + license 推导
+  tier          TEXT CHECK (tier IN ('A','B','C','D')),
   robots        TEXT NOT NULL DEFAULT 'respect' CHECK (robots IN ('respect','ignore')),
+  -- 请求头策略 JSON（referer/origin/user_agent/extra_headers；口径 A），见 docs/compliance.md §2
+  request_profile TEXT,
   enabled       INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0,1)),
   scope_hint    TEXT,
   expect_format TEXT,
@@ -197,6 +201,39 @@ CREATE TABLE IF NOT EXISTS vod_site (
   note        TEXT
 );
 
+-- 流级可达性探测：每个地址只保留最新一条（探测历史见 probe_history）
+CREATE TABLE IF NOT EXISTS probe (
+  stream_key       TEXT PRIMARY KEY,
+  ok               INTEGER NOT NULL CHECK (ok IN (0,1)),
+  http_status      INTEGER,
+  ttfb_ms          INTEGER,
+  checked_at       TEXT NOT NULL,
+  error_class      TEXT,
+  quality          INTEGER NOT NULL DEFAULT 0,   -- 分辨率高度（0 = 未知）
+  protocol         TEXT,                          -- hls / http-flv / mpegts / dash / mp3 / aac / ogg
+  codec            TEXT,                          -- h264 / h265 / avs3 / aac / mp3 / ac3 / eac3 / opus
+  resolution       TEXT,                          -- WIDTHxHEIGHT
+  browser_playable INTEGER CHECK (browser_playable IN (0,1) OR browser_playable IS NULL)
+);
+
+-- 探测历史：逐次留痕（规则 2：stream_key 经 stream_source 可回溯到 source）
+CREATE TABLE IF NOT EXISTS probe_history (
+  id               INTEGER PRIMARY KEY AUTOINCREMENT,
+  stream_key       TEXT NOT NULL,
+  source_id        TEXT,                          -- 可空；正规路径靠 stream_key join stream_source
+  checked_at       TEXT NOT NULL,
+  ok               INTEGER NOT NULL CHECK (ok IN (0,1)),
+  http_status      INTEGER,
+  ttfb_ms          INTEGER,
+  error_class      TEXT,
+  protocol         TEXT,
+  codec            TEXT,
+  resolution       TEXT,
+  browser_playable INTEGER CHECK (browser_playable IN (0,1) OR browser_playable IS NULL)
+);
+CREATE INDEX IF NOT EXISTS idx_probe_history_stream  ON probe_history(stream_key, checked_at);
+CREATE INDEX IF NOT EXISTS idx_probe_history_checked ON probe_history(checked_at);
+
 -- 派生视图：带域名健康状态的有效性快照
 CREATE VIEW IF NOT EXISTS v_stream_domain AS
 SELECT s.stream_key, s.type, s.protocol, s.domain, s.url_norm,
@@ -204,3 +241,5 @@ SELECT s.stream_key, s.type, s.protocol, s.domain, s.url_norm,
 FROM stream s LEFT JOIN domain d ON d.domain = s.domain;
 
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', 'cnstream/db/v1');
+-- v1 内只增列 / 只增表；每批扩展记一条（docs/data-model.md §7）
+INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_extensions', 'probe, probe_history, source.tier (2026-12-07)');

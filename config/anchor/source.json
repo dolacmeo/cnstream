@@ -1,0 +1,25 @@
+{
+  "schema": "cnstream/anchor-source/v1",
+  "importer": "scripts/import_cnrtinfos.py",
+  "origin": "release-zip",
+  "package": "cnrtinfos-20261206.zip",
+  "packageSha256": "36e3a12defa46fb49573b592e2fcde05644c06cedeb5f0962855719e03629235",
+  "anchor": "cnrtinfos.json",
+  "anchorSha256": "cf020ed9100611a304abd4f9863923053b379ba10926f3b4de0da3d7ccf5d335",
+  "anchorBytes": 2212385,
+  "upstreamSchema": "cnrtinfos/v1",
+  "version": "20261206",
+  "generatedAt": "2026-12-06",
+  "channels": {
+    "total": 2124,
+    "tv": 1114,
+    "radio": 1010
+  },
+  "frequencies": 2508,
+  "aliases": 1736,
+  "importedAt": "2026-12-06T23:57:29+08:00",
+  "logos": {
+    "dir": "data/logos/x256",
+    "files": 1601
+  }
+}

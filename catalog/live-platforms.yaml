@@ -6,6 +6,11 @@ platforms:
   - id: bilibili
     name: 哔哩哔哩
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:27.211789+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "api:room/v1/area/getRoomList"
     resolve: "api:xlive/playUrl/playUrl"
     signing: "none（服务端 expires）"
@@ -15,6 +20,11 @@ platforms:
   - id: huya
     name: 虎牙直播
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:27.498846600+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "www.huya.com/g/N → roomid"
     resolve: "mp.huya.com/cache.php profileRoom → sFlvUrl/sStreamName/sFlvAntiCode"
     signing: "anti-code 由服务端直给，不重算"
@@ -24,6 +34,11 @@ platforms:
   - id: douyu
     name: 斗鱼直播
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:27.945683800+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "www.douyu.com/gapi/rkc/directory/2_1/N"
     resolve: "playweb.douyucdn.cn hlsH5Preview → hw-tct.douyucdn.cn/live/<rtmp_live>"
     signing: "auth=md5(rid+毫秒)；txSecret 由服务端给"
@@ -32,7 +47,13 @@ platforms:
     sample_url: "https://hw-tct.douyucdn.cn/live/5526219rDQb8D5sk.m3u8?txSecret=REDACTED&txTime=6b1262ab&token=REDACTED&did=10000000000000000000000000001501&ver=2018061203&st=0&preview=1&pt=3&origin=dy&sid=439197677&mcid2=0"
   - id: acfun
     name: AcFun 直播
-    status: verified
+    status: failed-verify
+    supported: true
+    implemented: true
+    verified_resolve: false
+    last_verified_at: "2026-12-07T06:20:30.380031200+00:00"
+    verify_method: cli:cnstream-server verify
+    last_error: "AcFun 访客登录被风控拒绝（result 201646582），无登录态无法取流，按红线不伪造票据"
     enumerate: "live.acfun.cn/api/channel/list"
     resolve: "id.app.acfun.cn visitor login -> api.kuaishouzt.com startPlay"
     signing: "visitor_st 票据（公开访客接口）"
@@ -42,6 +63,11 @@ platforms:
   - id: kuaishou
     name: 快手直播
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:28.324597200+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "live.kuaishou.com/live_api/liveroom/recommend"
     resolve: "同接口 playUrls[].adaptationSet.representation[].url"
     signing: "none（服务端直给）"
@@ -51,6 +77,11 @@ platforms:
   - id: cc
     name: 网易 CC
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:28.605892900+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "cc.163.com/api/category/live/?format=json&start=0&size=30"
     resolve: "vapi.cc.163.com/video_play_url/<ccid>"
     signing: "none（公开接口）"
@@ -59,7 +90,13 @@ platforms:
     sample_url: "http://hsrelayhdl.cc.netease.com/pushstation/0b51ff895049a6ec7d6c285581113.flv?volcSecret=REDACTED&src=web&relaySecret=REDACTED&auth_key=1796367261-d2adb773d5a24ae09d9e01f97f2a4f4e-0-2f7552f3e0672ce35df6e2e0dffe053c&_t=e7ff835b325b3175&volcTime=1798958961"
   - id: yy
     name: YY 直播
-    status: verified
+    status: failed-verify
+    supported: true
+    implemented: true
+    verified_resolve: false
+    last_verified_at: "2026-12-07T06:20:29.078608800+00:00"
+    verify_method: cli:cnstream-server verify
+    last_error: "YY 的公开拉流接口已下线（interface.yy.com/hls/new 返回 HTTP 404）；列表与封面仍可用"
     enumerate: "www.yy.com/apiSearch/doSearch.json?t=120（docs[].ssid + liveOn）"
     resolve: "interface.yy.com/hls/new/get/<ssid>/<ssid>/1200（jsonp3）"
     signing: "jsonp 回调，无客户端签名"
@@ -69,6 +106,11 @@ platforms:
   - id: laifeng
     name: 来疯直播
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:29.387740900+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "yapi.laifeng.com mtop.youku.laifeng.rec.pc.attention.get"
     resolve: "liveplaycontrol → micInfo.mcs[].ms.playInfo.{hls,httpFlv}[].Url"
     signing: "auth_key（播放信息内直给）"
@@ -78,6 +120,11 @@ platforms:
   - id: inke
     name: 映客直播
     status: verified
+    supported: true
+    implemented: true
+    verified_resolve: true
+    last_verified_at: "2026-12-07T06:20:29.858982900+00:00"
+    verify_method: cli:cnstream-server verify
     enumerate: "webapi.busi.inke.cn/web/Live_hot_pc"
     resolve: "列表项 stream_addr 直给（无需 live_share_pc）"
     signing: "none（公开接口）"
@@ -86,7 +133,13 @@ platforms:
     sample_url: "https://live-pull-ws.ikstatic.cn/live/1796352249038366_t.flv?stream_id=1796352249038366_t&wsSecret=REDACTED&wsABStime=6b127e93"
   - id: douyin
     name: 抖音直播
-    status: verified
+    status: failed-verify
+    supported: true
+    implemented: true
+    verified_resolve: false
+    last_verified_at: "2026-12-07T06:20:31.341629600+00:00"
+    verify_method: cli:cnstream-server verify
+    last_error: "抖音网页接口返回 HTML（需要浏览器 cookie / 风控参数）；按红线不伪造 cookie，解析不可用"
     enumerate: "live.douyin.com/category/1 → web_rid"
     resolve: "live.douyin.com/webcast/room/web/enter（优先 flv_pull_url）"
     signing: "expire/sign 由服务端给，分钟级时效"
@@ -95,7 +148,13 @@ platforms:
     sample_url: "http://pull-cold-f5.douyincdn.com/thirdgame/stream-697012894767776617_uhd.flv?expire=1796971765&sign=REDACTED&volcSecret=REDACTED&volcTime=1796971765&arch_hrchy=c1&exp_hrchy=c1&major_anchor_level=common&unique_id=stream-697012894767776617_873_flv_uhd&t_id=037-20261204144924B5B26FAA026F175A717C-EhrAHl"
   - id: kugou
     name: 酷狗直播
-    status: verified
+    status: verified-sample
+    supported: false
+    implemented: false
+    verified_resolve: false
+    verify_method: none
+    implemented: false
+    verify_method: none
     enumerate: "fx1.service.kugou.com/mfanxing-home/h5/cdn/room/index/list"
     resolve: "fx1.service.kugou.com/video/mo/live/pull/h5/v3/streamaddr"
     signing: "txSecret 服务端给"
@@ -104,7 +163,13 @@ platforms:
     sample_url: "http://tx100.liveplay.live.kugou.com/live/fx_hifi_1433108850.m3u8?cn=fx&ua=fx-mobile-h5&fx-ps=5-0-1796366966491&txSecret=REDACTED&txTime=6B130B36&token=REDACTED"
   - id: showself
     name: 秀色直播
-    status: verified
+    status: verified-sample
+    supported: false
+    implemented: false
+    verified_resolve: false
+    verify_method: none
+    implemented: false
+    verify_method: none
     enumerate: "www.showself.com/json/CommonRooms.json"
     resolve: "visitor token → POST /v2/rooms/<rid>/members（_ajaxData1=md5(排序参数+sh0wselfh5)）"
     signing: "访客票据 + md5 签名，无需登录"
@@ -113,7 +178,13 @@ platforms:
     sample_url: "http://zgpull.showself.com/showroom/s579518049.flv?wsABStime=6B127087&wsSecret=REDACTED"
   - id: migu
     name: 咪咕体育
-    status: verified
+    status: verified-sample
+    supported: false
+    implemented: false
+    verified_resolve: false
+    verify_method: none
+    implemented: false
+    verify_method: none
     enumerate: "v0-sc.miguvideo.com vms-match/v6 .../normal-match-list（按 matchStatus=1 过滤进行中）"
     resolve: "basic-data/<mgdbId>→pId；play.miguvideo.com/playurl/v1 + sign=md5(md5(ts+pid+ver)+suffix) + salt；再拼 ddCalcu（上游 ddCalcuURL.js 交错算法）+ sv=10004&ct=android"
     signing: "salt=1230024 + 固定后缀；ddCalcu 指定位交织（无需登录、无需 WASM）"

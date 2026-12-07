@@ -9,6 +9,10 @@ artifacts
 **/target
 data/*.db
 data/*.db-*
+# 上游 Release 压缩包（125 MB）：导入后的锚点在 config/anchor/，镜像不需要这个包
+vendor
+# 台标由 data 卷挂载（compose: ../data:/app/data），不打进镜像
+data/logos
 data/admin.token
 data/secret.key
 data/manifest.json

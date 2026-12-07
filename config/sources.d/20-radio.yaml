@@ -1,5 +1,5 @@
 schema: cnstream/sources/v1
-updated: '2026-12-05'
+updated: '2026-12-07'
 sources:
 - source_id: community-fanmingming-radio-fm
   name: fanmingming/live 调频广播
@@ -8,11 +8,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: 115KB，FM 列表，广播主力
+  note: 115KB，FM 列表，广播主力；许可复核 2026-12-07：GPL-3.0（fanmingming/live）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-fanmingming-radio-index
   name: fanmingming/live 广播总表
@@ -21,11 +22,12 @@ sources:
   kind: m3u
   origin: community
   priority: p3
-  license: unknown
+  license: GPL-3.0
+  tier: B
   robots: respect
   enabled: true
   expect_format: m3u
-  note: 62KB，多国广播（含中国）
+  note: 62KB，多国广播（含中国）；许可复核 2026-12-07：GPL-3.0（fanmingming/live）
   added_at: '2026-12-04T15:49:51+08:00'
 - source_id: community-radio-browser-cn
   name: radio-browser 中国电台目录
@@ -35,6 +37,7 @@ sources:
   origin: community
   priority: p3
   license: public-domain
+  tier: B
   robots: respect
   enabled: true
   expect_format: json
@@ -48,6 +51,7 @@ sources:
   origin: official
   priority: p1
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   note: 官方入口侦察发现；official site page scan

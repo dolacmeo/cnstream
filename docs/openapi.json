@@ -1,0 +1,666 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CNStream Server",
+    "description": "Local media server: REST API, MCP at /mcp, media forwarding at /p/.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "version": "0.1.2"
+  },
+  "paths": {
+    "/api/v1/admin/probe": {
+      "post": {
+        "tags": [],
+        "summary": "POST /api/v1/admin/probe?types=tv,radio: start a background reachability probe (admin token).",
+        "operationId": "admin_probe",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reload": {
+      "post": {
+        "tags": [],
+        "summary": "POST /api/v1/admin/reload",
+        "operationId": "admin_reload",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReloadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReloadResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [],
+        "summary": "GET /api/v1/health",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/live/categories": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/live/categories?platform=",
+        "operationId": "live_categories",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/live/featured": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/live/featured?limit=&enabled_only=1 : cross-platform hot rooms, best first.",
+        "operationId": "live_featured",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/live/platforms": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/live/platforms[?enabled_only=1]",
+        "operationId": "live_platforms",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/live/rooms": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/live/rooms?platform=&category=&page=&pageSize=&sort=&enabled_only=1",
+        "operationId": "live_rooms",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/live/rooms/{platform}/{room}": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/live/rooms/{platform}/{room}[?enabled_only=1]",
+        "operationId": "live_resolve",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/live/rooms/{platform}/{room}/info": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/vod/sites[?enabled_only=1]\nGET /api/v1/live/rooms/{platform}/{room}/info : metadata only (works when the stream cannot be resolved).",
+        "operationId": "live_room_info",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/cover": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/music/cover?artist=&album= : cover art via MusicBrainz + Cover Art Archive (public, no auth).",
+        "operationId": "music_cover",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/lyrics": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/music/lyrics?platform=&id=&name=&artists= : open lyrics lookup (LRCLIB, no auth).",
+        "operationId": "music_lyrics",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/platforms": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/music/platforms : provider capabilities and auth requirements (fixlist §S-6).",
+        "operationId": "music_platforms",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/playlist": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/music/playlist?platform=&id=",
+        "operationId": "music_playlist",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/resolve": {
+      "post": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "POST /api/v1/music/resolve { platform, id, name? } -> structured resolution (url, protocol, headers, expiry, quality).",
+        "operationId": "music_resolve",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/music/search": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/music/search?platform=&q=",
+        "operationId": "music_search",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/play/{id}": {
+      "get": {
+        "tags": [
+          "crate::play"
+        ],
+        "summary": "GET /api/v1/play/{id}",
+        "operationId": "handle",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/playlist/{kind}": {
+      "get": {
+        "tags": [
+          "crate::playlist"
+        ],
+        "summary": "GET /api/v1/playlist/{kind}.{ext}",
+        "operationId": "handle",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/status": {
+      "get": {
+        "tags": [],
+        "summary": "GET /api/v1/status",
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vod/detail": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/vod/detail?site=&id=  (metadata and episode names; play URLs are not included)",
+        "operationId": "vod_detail",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/vod/match": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/vod/match?title=&year= : answers \"is there any source\" within the 3 s budget.",
+        "operationId": "vod_match",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/vod/resolve": {
+      "post": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "POST /api/v1/vod/resolve  { site, id, play_from?, episode? }  -> the play URL of one episode (resolved on demand, never cached)",
+        "operationId": "vod_resolve",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/vod/search": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "summary": "GET /api/v1/vod/search?site=&q=&page=  (single site)  or  ?q=&sites=all  (in-memory cross-site, docs/compliance.md §5)",
+        "operationId": "vod_search",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/api/v1/vod/sites": {
+      "get": {
+        "tags": [
+          "crate::extra"
+        ],
+        "operationId": "vod_sites_h",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/logos/{*number}": {
+      "get": {
+        "tags": [
+          "crate::logos"
+        ],
+        "summary": "GET /logos/{*rest}",
+        "operationId": "handle",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/p/{exp}/{sig}/{target}": {
+      "get": {
+        "tags": [
+          "crate::forward"
+        ],
+        "summary": "GET /p/{exp}/{sig}/{target}",
+        "operationId": "handle",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FileDto": {
+        "type": "object",
+        "description": "One configuration file.",
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Size in bytes.",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "description": "Path relative to the config root."
+          },
+          "sha256": {
+            "type": "string",
+            "description": "SHA-256."
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "description": "Health payload.",
+        "required": [
+          "ok",
+          "version",
+          "config_version"
+        ],
+        "properties": {
+          "config_version": {
+            "type": "string",
+            "description": "Configuration version (short hash of all config files)."
+          },
+          "ok": {
+            "type": "boolean",
+            "description": "Always true on success."
+          },
+          "version": {
+            "type": "string",
+            "description": "Server version."
+          }
+        }
+      },
+      "LoadFailureDto": {
+        "type": "object",
+        "description": "Most recent failed reload.\n",
+        "required": [
+          "at",
+          "error"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "When the attempt happened."
+          },
+          "error": {
+            "type": "string",
+            "description": "Human-readable error."
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "RFC 9457 problem details.",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable error code."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Explanation."
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional machine-readable sub-reason (e.g. `platform_requires_login` for music)."
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "HTTP status.",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "description": "Short title."
+          },
+          "type": {
+            "type": "string",
+            "description": "Error type URI."
+          }
+        }
+      },
+      "Progress": {
+        "type": "object",
+        "required": [
+          "running",
+          "done",
+          "ok",
+          "total"
+        ],
+        "properties": {
+          "done": {
+            "type": "integer",
+            "description": "Streams checked so far in the current run.",
+            "minimum": 0
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the last run finished (RFC 3339)."
+          },
+          "ok": {
+            "type": "integer",
+            "description": "Streams that answered with data in the current run.",
+            "minimum": 0
+          },
+          "running": {
+            "type": "boolean",
+            "description": "True while a probe is running."
+          },
+          "total": {
+            "type": "integer",
+            "description": "Streams planned for the current run.",
+            "minimum": 0
+          }
+        }
+      },
+      "ReloadRequest": {
+        "type": "object",
+        "description": "Body of POST /api/v1/admin/reload.",
+        "properties": {
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Admin token; may also be sent as the X-CNStream-Admin header."
+          }
+        }
+      },
+      "ReloadResponse": {
+        "type": "object",
+        "description": "Reload result.",
+        "required": [
+          "ok",
+          "config_version",
+          "files"
+        ],
+        "properties": {
+          "config_version": {
+            "type": "string",
+            "description": "Configuration version now live."
+          },
+          "files": {
+            "type": "integer",
+            "description": "Number of files in the new snapshot.",
+            "minimum": 0
+          },
+          "ok": {
+            "type": "boolean",
+            "description": "True when the new configuration is live."
+          }
+        }
+      },
+      "StatusResponse": {
+        "type": "object",
+        "description": "Status payload.",
+        "required": [
+          "ok",
+          "version",
+          "config_version",
+          "config_loaded_at",
+          "uptime_seconds",
+          "sources_by_type",
+          "scripts",
+          "files",
+          "probe"
+        ],
+        "properties": {
+          "config_loaded_at": {
+            "type": "string",
+            "description": "When the live configuration was loaded."
+          },
+          "config_version": {
+            "type": "string",
+            "description": "Configuration version."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileDto"
+            },
+            "description": "Files in the live snapshot."
+          },
+          "last_error": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LoadFailureDto",
+                "description": "Most recent failed reload, if any."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ok": {
+            "type": "boolean",
+            "description": "Always true on success."
+          },
+          "probe": {
+            "$ref": "#/components/schemas/Progress",
+            "description": "Reachability probe progress."
+          },
+          "scripts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Script ids."
+          },
+          "sources_by_type": {
+            "type": "object",
+            "description": "Sources per type.",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "uptime_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Seconds since start.",
+            "minimum": 0
+          },
+          "version": {
+            "type": "string",
+            "description": "Server version."
+          }
+        }
+      }
+    }
+  }
+}

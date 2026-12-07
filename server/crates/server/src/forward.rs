@@ -14,6 +14,7 @@ use crate::AppState;
 const PASS_HEADERS: [&str; 10] = ["content-type", "content-length", "content-range", "accept-ranges", "icy-name", "icy-metaint", "icy-genre", "icy-url", "icy-br", "cache-control"];
 
 /// GET /p/{exp}/{sig}/{target}
+#[utoipa::path(get, path = "/p/{exp}/{sig}/{target}", responses((status = 200, description = "ok")))]
 pub async fn handle(State(state): State<Arc<AppState>>, req: axum::extract::Request) -> Response {
     let path = req.uri().path().to_string();
     let Some((exp, sig, target)) = cnstream_core::forward::parse_proxy_path(path.trim_start_matches("/p/")) else {
@@ -38,6 +39,9 @@ pub async fn handle(State(state): State<Arc<AppState>>, req: axum::extract::Requ
             let rewritten = cnstream_core::forward::hls::rewrite_playlist(&url, &text, &signer);
             ([(header::CONTENT_TYPE, "application/vnd.apple.mpegurl"), (header::CACHE_CONTROL, "no-store")], rewritten).into_response()
         }
+        Ok(cnstream_core::forward::proxy::Upstream::Stream { status, headers, body }) if matches!(status, 401 | 403) => {
+            Problem::new(StatusCode::FORBIDDEN, "forward_upstream_blocked", format!("upstream answered HTTP {status}; the source likely requires a Referer/Cookie the forwarder does not inject (docs/compliance.md §9)")).into_response()
+        }
         Ok(cnstream_core::forward::proxy::Upstream::Stream { status, headers, body }) => {
             // ?download=1 turns the forwarded stream into an attachment (music download links).
             let download = req.uri().query().is_some_and(|q| q.split('&').any(|kv| kv == "download=1"));
@@ -53,7 +57,14 @@ pub async fn handle(State(state): State<Arc<AppState>>, req: axum::extract::Requ
     }
 }
 
-/// http://{Host} as seen by the client, so playlist links work from LAN addresses too.
+/// Public base URL as seen by the client, so playlist links work from LAN addresses and reverse proxies.
+///
+/// Honours `X-Forwarded-Proto` / `X-Forwarded-Host` (first value) when present, else `Host` over http.
 pub fn public_base(headers: &HeaderMap) -> String {
-    headers.get(header::HOST).and_then(|v| v.to_str().ok()).map(|h| format!("http://{h}")).unwrap_or_else(|| "http://127.0.0.1:8931".into())
+    let first = |name: &str| headers.get(name).and_then(|v| v.to_str().ok()).map(|s| s.split(',').next().unwrap_or(s).trim().to_string()).filter(|s| !s.is_empty());
+    let proto = first("x-forwarded-proto").filter(|p| p.eq_ignore_ascii_case("http") || p.eq_ignore_ascii_case("https")).unwrap_or_else(|| "http".into());
+    match first("x-forwarded-host").or_else(|| headers.get(header::HOST).and_then(|v| v.to_str().ok()).map(str::to_string)) {
+        Some(host) => format!("{proto}://{host}"),
+        None => "http://127.0.0.1:8931".into(),
+    }
 }

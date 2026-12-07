@@ -20,8 +20,8 @@ CATALOG = ROOT / "catalog" / "sources.yaml"
 OUT = ROOT / "config" / "sources.d"
 ORDER = ["iptv", "radio", "live", "vod", "music"]
 PREFIX = {"iptv": "10", "radio": "20", "live": "30", "vod": "40", "music": "50"}
-FIELDS = ["source_id", "name", "url", "type", "kind", "origin", "priority", "license", "robots",
-          "enabled", "rate_limit", "headers", "expect_format", "scope_hint", "note", "added_at"]
+FIELDS = ["source_id", "name", "url", "type", "kind", "origin", "priority", "license", "tier", "robots",
+          "request_profile", "enabled", "rate_limit", "headers", "expect_format", "scope_hint", "note", "added_at"]
 
 
 class _Dumper(yaml.SafeDumper):
@@ -43,6 +43,9 @@ def from_db() -> list[dict]:
     out = []
     for r in rows:
         item = {k: r[k] for k in FIELDS if k in r.keys() and r[k] not in (None, "")}
+        if isinstance(item.get("request_profile"), str):
+            import json
+            item["request_profile"] = json.loads(item["request_profile"])
         item["enabled"] = bool(r["enabled"])
         out.append(item)
     return out

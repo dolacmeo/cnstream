@@ -1,5 +1,5 @@
 schema: cnstream/sources/v1
-updated: '2026-12-05'
+updated: '2026-12-07'
 sources:
 - source_id: music-bilibili
   name: 哔哩哔哩音乐区
@@ -9,6 +9,7 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
@@ -23,11 +24,15 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
   scope_hint: cn
   note: 音乐点播平台 status=verified-search 搜索=GET http://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword=<kw>&page=1&pagesize=N 歌单=mobilecdn /api/v3/playlist/* 返回 Access Deny 下载=需签名（未实现）
+  request_profile:
+    referer: http://m.kugou.com/
+    user_agent: Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36
   added_at: '2026-12-04T15:51:30+08:00'
 - source_id: music-kuwo
   name: 酷我音乐
@@ -37,11 +42,15 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
   scope_hint: cn
-  note: 音乐点播平台 status=blocked-token 搜索=GET www.kuwo.cn/api/www/search/searchMusicBykeyWord（需 kw_token cookie + csrf） 歌单=- 下载=-
+  note: 音乐点播平台 status=verified-search-resolve 搜索=GET http://search.kuwo.cn/r.s 直链=GET http://antiserver.kuwo.cn/anti.s?type=convert_url（回源校验 audio/*，不缓存）
+  request_profile:
+    referer: http://www.kuwo.cn/
+    user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36
   added_at: '2026-12-04T15:51:30+08:00'
 - source_id: music-migu
   name: 咪咕音乐
@@ -51,6 +60,7 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
@@ -65,11 +75,15 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
   scope_hint: cn
-  note: '音乐点播平台 status=verified 搜索=GET music.163.com/api/search/get/web?s=<kw>&type=1&offset=0&limit=N（Referer: music.163.com） 歌单=GET music.163.com/api/v6/playlist/detail?id=<id> 下载=GET music.163.com/song/media/outer/url?id=<songId> → 302 真实 mp3（仅非 VIP 曲目，1KB Range 校验 con'
+  note: 音乐点播平台 status=verified-search-playlist 搜索=GET music.163.com/api/search/get/web 歌单=GET music.163.com/api/v6/playlist/detail 歌词=GET music.163.com/api/song/lyric 下载=outer/url 已返回 404 页面（不实现）
+  request_profile:
+    referer: https://music.163.com/
+    user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36
   added_at: '2026-12-04T15:51:30+08:00'
 - source_id: music-qianqian
   name: 千千音乐
@@ -79,6 +93,7 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
@@ -93,6 +108,7 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
@@ -107,9 +123,13 @@ sources:
   origin: commercial
   priority: p2
   license: unknown
+  tier: A
   robots: respect
   enabled: false
   expect_format: api
   scope_hint: cn
-  note: '音乐点播平台 status=verified-search-playlist 搜索=GET c.y.qq.com/soso/fcgi-bin/client_search_cp?w=<kw>&format=json&n=N&p=1（Referer: y.qq.com） 歌单=GET c.y.qq.com/splcloud/fcgi-bin/fcg_get_diss_by_tag.fcg?categoryId=10 下载=需 vkey 签名（未实现）'
+  note: 音乐点播平台 status=verified-search-playlist 搜索=GET c.y.qq.com/soso/fcgi-bin/client_search_cp 歌单=POST u.y.qq.com/cgi-bin/musicu.fcg（旧 qzone 端点已 404） 下载=需登录 vkey（不实现）
+  request_profile:
+    referer: https://y.qq.com/
+    user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36
   added_at: '2026-12-04T15:51:30+08:00'

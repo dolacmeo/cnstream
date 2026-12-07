@@ -38,6 +38,12 @@ config/local.toml
 .DS_Store
 Thumbs.db
 
+# 外部 Release 压缩包（125 MB，不入库；锚点由 scripts/import_cnrtinfos.py 导入）
+vendor/*.zip
+
+# 从 Release 包解出的台标（27 MB，可由 vendor/ 里的包重建，不入库）
+data/logos/
+
 # 生成型目录文件（可重建，不入库）
 catalog/live-status.json
 catalog/music-verify.json

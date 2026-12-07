@@ -1,0 +1,52 @@
+# 源许可复核记录（2026-12-07）
+#
+# 用途：清单 S-17 / compliance §3。每条已启用源都要能说明分级与许可依据。
+# 复核方法：直接查上游仓库的许可（GitHub API license.spdx_id），逐条记录；
+# 有明确开源许可 → license 记录 SPDX，tier 升 B（可启用）；
+# 无许可 / 非仓库直链 / 许可无法确认 → 保持 C，并按「C 类默认关闭」停用。
+#
+# 恢复某条：把 action 改成 keep，或直接在 config/sources.d 里把 enabled 改回 true。
+schema: cnstream/source-licenses/v1
+reviewed_at: '2026-12-07'
+reviews:
+  - {source_id: community-4yt1k-result, repo: 4yt1k/m3u-autoupdate, license: MIT, action: keep}
+  - {source_id: community-akiralereal-iptv, repo: akiralereal/iptv, license: GPL-3.0, action: keep}
+  - {source_id: community-dangjin-awesome, repo: DangJin/awesome-iptv, license: MIT, action: keep}
+  - {source_id: community-fanmingming-itv, repo: fanmingming/live, license: GPL-3.0, action: keep}
+  - {source_id: community-fanmingming-radio-fm, repo: fanmingming/live, license: GPL-3.0, action: keep}
+  - {source_id: community-fanmingming-radio-index, repo: fanmingming/live, license: GPL-3.0, action: keep}
+  - {source_id: community-junchao-juntv, repo: junchao321/JunTV, license: MIT, action: keep}
+  - {source_id: community-locemix-tvbox-config, repo: looomix/TVbox-Configs, license: MIT, action: keep}
+  - {source_id: community-locemix-vod-list, repo: looomix/TVbox-Configs, license: MIT, action: keep}
+  - {source_id: community-locemix-vod-sources, repo: looomix/TVbox-Configs, license: MIT, action: keep}
+  - {source_id: community-vbskycn-iptv4, repo: vbskycn/iptv, license: GPL-3.0, action: keep}
+  - {source_id: community-vbskycn-iptv4-txt, repo: vbskycn/iptv, license: GPL-3.0, action: keep}
+  - {source_id: community-vipxb-zhibo, repo: vipxb/zhibo, license: MIT, action: keep}
+  - {source_id: community-zilong-best-sorted, repo: zilong7728/Collect-IPTV, license: Apache-2.0, action: keep}
+  - {source_id: community-bestfan-cn-all, repo: best-fan/iptv-sources, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-guovin-result-ipv4, repo: Guovin/iptv-api, license: null, action: disable, reason: 'GitHub 返回 NOASSERTION（自定义/无法识别许可）'}
+  - {source_id: community-houou-appletv, repo: hououinkami/AppleTV, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-hujingguang-cntv1, repo: hujingguang/ChinaIPTV, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-hujingguang-cntv2, repo: hujingguang/ChinaIPTV, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-imdazui-baishi, repo: imDazui/Tvlist-awesome-m3u-m3u8, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-imdazui-cctv-sh, repo: imDazui/Tvlist-awesome-m3u-m3u8, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-imdazui-cn-tv, repo: imDazui/Tvlist-awesome-m3u-m3u8, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-imdazui-cqgd, repo: imDazui/Tvlist-awesome-m3u-m3u8, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-inliang-live-all, repo: Inliang/tvbox, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-inliang-site-candidates, repo: Inliang/tvbox, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-joevess-iptv, repo: joevess/IPTV, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-liangziq-live, repo: liangziq007/ALBB-YSTV, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-ssili126-iptv, repo: ssili126/tv, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-ssili126-zbchannel, repo: ssili126/tv, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-terryllt-live, repo: terryllt/live_for_telecom, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-tvboxorg-official, repo: TVboxorg/TVbox, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-wwb521-live, repo: wwb521/live, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-wyj20-playlist, repo: wyj20/iptv-playlist, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-yuechan-live, repo: YueChan/Live, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: conv-0ba73e0d, repo: lwd461235458/Tvbox-Sin, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: conv-0f301f7d, repo: lwd461235458/Tvbox-Sin, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: conv-1687b005, repo: lwd461235458/Tvbox-Sin, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: conv-93d76b24, repo: YuanHsing/freed, license: null, action: disable, reason: 上游仓库未声明许可}
+  - {source_id: community-jundie-top98, repo: null, license: null, action: disable, reason: 非仓库直链（个人站点），无许可声明}
+  - {source_id: community-lightconer-4k, repo: null, license: null, action: disable, reason: 非仓库直链（个人站点），无许可声明}
+  - {source_id: community-yang1989-live, repo: null, license: null, action: disable, reason: 非仓库直链（个人站点），无许可声明}
