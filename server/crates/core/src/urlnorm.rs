@@ -55,7 +55,20 @@ fn multicast_path() -> &'static Regex {
     &RE
 }
 
-const TOKEN_KEYS: [&str; 9] = ["token", "sign", "expires", "auth", "key", "wssecret", "wstime", "t", "ts"];
+/// Query parameters that are volatile or carry credentials; they are stripped before
+/// hashing so the same stream fetched from different lists dedupes to one key.
+///
+/// Besides the classic signature family this covers what Chinese IPTV lists actually
+/// ship: empty placeholders (zhend, zzhed), operator tokens (auth_key, migutoken,
+/// _upt, tsum) and device identifiers (stbId). Content identifiers such as id,
+/// Contentid, channel-id, pid, rid must NOT be listed here - they select the stream
+/// rather than authenticate it.
+const TOKEN_KEYS: [&str; 21] = [
+    "token", "sign", "expires", "auth", "key", "wssecret", "wstime", "t", "ts",
+    "auth_key", "migutoken", "_upt", "tsum", "k",
+    "zsicd", "zzhed", "zjiangsd", "zhend", "zxinjd",
+    "authid", "playlive",
+];
 
 /// Normalise a raw URL; Err explains why the entry must be dropped.
 pub fn norm_url(raw: &str) -> Result<NormUrl, DropKind> {
@@ -95,7 +108,10 @@ pub fn norm_url(raw: &str) -> Result<NormUrl, DropKind> {
         None => shown,
     };
     let mut pairs: Vec<(String, String)> = url::form_urlencoded::parse(query_raw.as_bytes())
-        .filter(|(k, _)| !TOKEN_KEYS.contains(&k.to_ascii_lowercase().as_str()))
+        .filter(|(k, _)| {
+            let k = k.to_ascii_lowercase();
+            !TOKEN_KEYS.contains(&k.as_str()) && k != "stbid"
+        })
         .map(|(k, v)| (k.into_owned(), v.into_owned()))
         .collect();
     pairs.sort();
@@ -116,6 +132,17 @@ mod tests {
         assert_eq!(n.query, "a=1&b=2");
         assert_eq!(n.url_norm, "http://example.com/live/a.m3u8?a=1&b=2");
         assert_eq!(n.key.len(), 16);
+    }
+
+    #[test]
+    fn strips_chinese_iptv_placeholder_and_operator_tokens() {
+        let a = norm_url("http://pili-live-hls.hebitv.com/hebi/hebi.m3u8?zhend=").unwrap();
+        let b = norm_url("http://pili-live-hls.hebitv.com/hebi/hebi.m3u8").unwrap();
+        assert_eq!(a.key, b.key);
+        let c = norm_url("http://x.example/a.m3u8?auth_key=abc&id=7").unwrap();
+        assert_eq!(c.query, "id=7");
+        let d = norm_url("http://x.example/a.m3u8?stbId=3&Contentid=42").unwrap();
+        assert_eq!(d.query, "Contentid=42");
     }
 
     #[test]

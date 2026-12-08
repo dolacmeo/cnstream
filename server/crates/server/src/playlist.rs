@@ -30,6 +30,9 @@ pub struct PlaylistQuery {
     pub all: Option<String>,
     /// Only channels with at least one source known to work.
     pub ok: Option<String>,
+    /// `1` also lists radio entries that match no anchor channel (off by default: the playlist is an
+    /// anchor-indexed list, and those entries are overseas / internet-only stations we do not carry).
+    pub unmatched: Option<String>,
 }
 
 /// Read-only connection to the live database, or None when it does not exist yet.
@@ -79,13 +82,24 @@ pub async fn handle(State(state): State<Arc<AppState>>, Path(kind_ext): Path<Str
     let logo_rule = state.config.get().rules.playlist.clone();
     let with_logo = state.logos.load_full();
     let exp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0) + state.config.get().rules.forward.signature_ttl_secs;
+    // The set of channels that actually have a playable candidate. `/api/v1/play/{id}` answers from
+    // exactly this grouping, so a channel absent here would be listed and then 404 — the playlist and
+    // the player must not use different matchers.
+    let fetchable: std::collections::HashSet<String> = match db(&state) {
+        Some(conn) => candidates::grouped_candidates(&conn, &anchor, media).keys().cloned().collect(),
+        None => Default::default(),
+    };
+    // The playlist is anchor-indexed: its job is the cnrtinfos channel list, not a dump of every
+    // URL we collected. Entries that match no anchor channel are overseas or internet-only stations,
+    // which this project does not carry; `?unmatched=1` brings them back for debugging.
+    let include_unmatched = q.unmatched.as_deref().is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
     let mut unmatched: std::collections::BTreeMap<String, Vec<Item>> = std::collections::BTreeMap::new();
     let mut listed_channels: std::collections::HashSet<String> = std::collections::HashSet::new();
     for it in items {
         if let Some(g) = &group_filter { let hay = format!("{} {}", it.name, it.group.clone().unwrap_or_default()).to_lowercase(); if !hay.contains(g) { continue; } }
-        match anchor.find(it.tvg_id.as_deref(), &it.name, media) {
-            Some(ch) => { listed_channels.insert(ch.number.clone()); }
-            None => { if media == "radio" { unmatched.entry(name_key(&it.name)).or_default().push(it); } }
+        match anchor.match_entry(it.tvg_id.as_deref(), it.tvg_name.as_deref(), &it.name, media) {
+            Some((ch, _)) => { if fetchable.contains(&ch.number) { listed_channels.insert(ch.number.clone()); } }
+            None => { if media == "radio" && include_unmatched { unmatched.entry(name_key(&it.name)).or_default().push(it); } }
         }
     }
     // name / group / anchor id / url / channel number (None for anchor-less radio entries)

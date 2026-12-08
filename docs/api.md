@@ -113,12 +113,14 @@ OpenAPI 3.1 文档与 Redoc 渲染页。文档由路由类型派生，CI 断言�
 
 - 排序与命名以频道锚点 `config/anchor/cnrtinfos.json` 为准：按锚点的频道编号排序；分组为「中央」或所属省份；`tvg-id` 写锚点 id。锚点版本与来源见 `config/anchor/source.json`（由 `scripts/import_cnrtinfos.py` 从 cnrtinfos Release 包离线导入）。广播频道的名称后面附上锚点里登记的频率（最多 3 个，FM 在前），例如 `中国之声 · AM639 / AM756 / AM945 …`。
 - 默认列出**所有采集到来源的频道**，按锚点编号排序；加 `ok=1` 只列出至少有一个探测可用来源的频道。
-- 电视节目单只包含锚点频道（cnrtinfos 里的电视频道）；网络直播间等非电视内容不在其中。
-- 广播节目单末尾附带未能对应到锚点的电台（按名称去重，每个名称一个条目，直接给出最优来源的转发地址）。
+- **两种节目单都只列锚点频道**。电视节目单不含网络直播间等非电视内容；广播节目单也不再附带匹配不到锚点的电台
+  （境外台、纯网络电台不属于本项目收录范围）。需要排查那些条目时加 `unmatched=1`，它们会按名称去重追加在末尾，
+  直接给出最优来源的转发地址。
+- 列出的频道一定能在 `/api/v1/play/{id}` 上拿到候选来源：节目单先算一遍与播放相同的候选集合，没有候选的频道直接不列。
 - 名称与分组里的双引号会替换成单引号，避免破坏 M3U 解析。
 - `tvg-logo` 指向本服务托管的本地台标 `/logos/x256/<台号>.png`（来源见 [deployment.md](deployment.md) §4）；只有台标文件确实存在的频道才写这个属性，`.txt` 格式不带任何属性。
 
-参数：`group`（只保留分组名或频道名包含该文字的条目）、`format`（`m3u` 或 `txt`，默认按扩展名）、`ok`（见上）。`kind` 取 `tv` / `radio`，`iptv` 是 `tv` 的别名。
+参数：`group`（只保留分组名或频道名包含该文字的条目）、`format`（`m3u` 或 `txt`，默认按扩展名）、`ok`（见上）、`unmatched`（`1` 时附带未对应到锚点的广播条目）。`kind` 取 `tv` / `radio`，`iptv` 是 `tv` 的别名。
 
 ```bash
 curl -s "http://127.0.0.1:8931/api/v1/playlist/radio.m3u" > radio.m3u   # 可直接用 VLC / PotPlayer 打开
@@ -141,7 +143,7 @@ curl -s "http://127.0.0.1:8931/api/v1/playlist/radio.m3u?ok=1" > radio.m3u   # �
 curl -s "http://127.0.0.1:8931/api/v1/playlist/tv.txt?group=央视" > tv.txt   # TVBox 的 #genre# 格式
 ```
 
-映射现状：步 1–3（id-equal / name / alias）自动落库；步 4–6（name-norm / contain / fuzzy）仍为人工队列，未命中进 `unmatched`。
+映射现状：步 1–4（id-equal / name / alias / name-norm）自动落库，规则与三道闸见 [mapping.md](mapping.md) §4；步 5–6（contain / fuzzy）仍为人工队列，未命中进 `unmatched`。
 
 ## 5. 命令行
 

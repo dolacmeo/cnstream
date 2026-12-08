@@ -332,7 +332,7 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "cnstream-core"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "arc-swap",
  "base64 0.23.1",
@@ -364,7 +364,7 @@ dependencies = [
 
 [[package]]
 name = "cnstream-scripts"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64 0.23.1",
  "cnstream-core",
@@ -385,7 +385,7 @@ dependencies = [
 
 [[package]]
 name = "cnstream-server"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "arc-swap",
  "axum",

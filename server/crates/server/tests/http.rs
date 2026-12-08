@@ -221,7 +221,8 @@ async fn playlist_is_ordered_by_anchor_and_shows_frequencies() {
     let rows = [("src-radio", 0, "中国之声 FM", "http://a.example/r1.mp3", None), ("src-radio", 1, "某地\"小台", "http://a.example/r2.mp3", Some("地方")), ("src-tv", 0, "CCTV-5", "http://a.example/t1.m3u8", None), ("src-tv", 1, "CCTV-5", &format!("http://127.0.0.1:{port}/live/index.m3u8"), None), ("src-tv", 2, "\"like Gecko) Chrome/144", "http://a.example/t2.m3u8", Some("junk"))];
     for (sid, seq, name, url, group) in rows {
         let eid = format!("e{seq}{sid}");
-        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,created_at) VALUES(?,?,?,?,?,?,?,?)", rusqlite::params![eid, "r1", sid, seq, name, url, group, now]).unwrap();
+        // stream_key links the entry to its stream row (playlist / candidate queries join on it)
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,?,?,?)", rusqlite::params![eid, "r1", sid, seq, name, url, group, format!("s{seq}{sid}"), now]).unwrap();
         let parsed = url::Url::parse(url).unwrap();
         let host = parsed.host_str().unwrap_or_default().trim_matches('[').trim_matches(']').to_string();
         // norm_url rejects loopback addresses by design, so the stream row is built by hand here
@@ -237,8 +238,13 @@ async fn playlist_is_ordered_by_anchor_and_shows_frequencies() {
     assert!(text[zhongguo..].contains("AM639") || text[zhongguo..].contains("FM"), "{text}");
     assert!(text.contains("tvg-id=\"zgzs.cn\""), "{text}");
     assert!(text.contains("group-title=\"中央\"") || text.contains("中央"), "{text}");
-    assert!(text.contains("某地'小台"), "quotes escaped: {text}");
-    assert!(zhongguo < text.find("某地").unwrap(), "anchor channels come first: {text}");
+    // Anchor-only by default: an unmatched radio entry is overseas / internet-only and not carried.
+    assert!(!text.contains("某地"), "unmatched radio entries are excluded by default: {text}");
+    // ...but ?unmatched=1 brings them back for debugging, after the anchor channels.
+    let res = app.clone().oneshot(Request::builder().uri("/api/v1/playlist/radio.m3u?unmatched=1").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    let with_unmatched = body_text(res).await;
+    assert!(with_unmatched.contains("某地'小台"), "quotes escaped: {with_unmatched}");
+    assert!(zhongguo < with_unmatched.find("某地").unwrap(), "anchor channels come first: {with_unmatched}");
     let res = app.clone().oneshot(Request::builder().uri("/api/v1/playlist/tv.m3u").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
     let tv = body_text(res).await;
     assert!(tv.contains("CCTV-5") && !tv.contains("Chrome"), "tv defaults to anchor channels only: {tv}");
@@ -266,6 +272,50 @@ fn anchor_cctv5_id() -> String {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../config/anchor/cnrtinfos.json");
     let idx = cnstream_core::anchor::AnchorIndex::load(&path).unwrap();
     idx.find(None, "CCTV-5", "tv").unwrap().id.to_string()
+}
+
+/// F7 regression: a channel is listed only when `/api/v1/play/{id}` can actually answer for it.
+///
+/// The playlist used to match entries against the anchor but ignore whether the entry's stream row
+/// existed, so a channel could be listed and then 404 — 3 channels did exactly that in production.
+#[tokio::test]
+async fn playlist_lists_only_channels_that_play_can_serve() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = dir.path().join("config");
+    std::fs::create_dir_all(&cfg).unwrap();
+    let mut st = state(&cfg);
+    let anchor_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../config/anchor/cnrtinfos.json");
+    let anchor = cnstream_core::anchor::AnchorIndex::load(&anchor_path).unwrap_or_else(|e| panic!("{}: {e}", anchor_path.display()));
+    // CCTV-1 gets a real stream row; CCTV-8 is matched by name but has no stream row at all.
+    let cctv1_number = anchor.find(None, "CCTV-1", "tv").unwrap().number.clone();
+    let mut st2 = Arc::try_unwrap(st).ok().expect("unique");
+    st2.anchor = arc_swap::ArcSwap::from_pointee(anchor);
+    st = Arc::new(st2);
+    let conn = rusqlite::Connection::open(&st.db_path).unwrap();
+    conn.execute_batch(include_str!("../../../../data/schema.sql")).unwrap();
+    let now = chrono::Utc::now().to_rfc3339();
+    conn.execute("INSERT INTO run(run_id,started_at,stats) VALUES('r1',?,'{}')", [&now]).unwrap();
+    conn.execute("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,enabled,added_at) VALUES('src-tv','src-tv','https://example.invalid/x','iptv','m3u','community','p3','unknown',1,?)", [&now]).unwrap();
+    for (seq, name, key, with_stream) in [(0u32, "CCTV-1", "k1", true), (1, "CCTV-8", "k2", false)] {
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, format!("http://a.example/{key}.m3u8"), key, now]).unwrap();
+        if with_stream {
+            let url = format!("http://a.example/{key}.m3u8");
+            conn.execute("INSERT INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![key, url, url, "http", "a.example", "a.example", format!("/{key}.m3u8"), "iptv", now, now, 4]).unwrap();
+            conn.execute("INSERT INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![key, "src-tv", now, now]).unwrap();
+        }
+    }
+    drop(conn);
+    let app = cnstream_server::http::build_router(st.clone());
+    let res = app.clone().oneshot(Request::builder().uri("/api/v1/playlist/tv.m3u").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    assert_eq!(res.status(), StatusCode::OK);
+    let text = body_text(res).await;
+    assert!(text.contains("tvg-id=\"cctv1.cn\""), "channel with a stream is listed: {text}");
+    assert!(!text.contains("tvg-id=\"cctv8.cn\""), "channel without a stream is not listed: {text}");
+    assert_eq!(text.matches("/api/v1/play/").count(), 1, "exactly one listed channel: {text}");
+    let _ = cctv1_number;
+    // and the listed one really answers
+    let res = app.oneshot(Request::builder().uri("/api/v1/play/cctv1.cn").header(header::HOST, "127.0.0.1:8931").body(Body::empty()).unwrap()).await.unwrap();
+    assert_ne!(res.status(), StatusCode::NOT_FOUND, "listed channel must not 404");
 }
 
 #[tokio::test]
@@ -322,7 +372,7 @@ async fn playlist_writes_tvg_logo_only_for_existing_files() {
     // distinct non-loopback URLs: norm_url drops private hosts, and identical URLs collapse to one stream key
     for (seq, name) in [(0, "CCTV-5"), (1, "CCTV-1")] {
         let url = format!("http://a.example/ch{seq}.m3u8");
-        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,created_at) VALUES(?,?,?,?,?,?,NULL,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, now]).unwrap();
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, format!("s{seq}"), now]).unwrap();
         conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![format!("s{seq}"), url, url, "http", "127.0.0.1", "127.0.0.1", format!("/live/ch{seq}.m3u8"), "iptv", now, now, 4]).unwrap();
         conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![format!("s{seq}"), "src-tv", now, now]).unwrap();
     }

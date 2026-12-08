@@ -70,10 +70,14 @@ CREATE TABLE IF NOT EXISTS entry (
   tvg_id         TEXT,
   extinf         TEXT,
   tags           TEXT,                  -- JSON 数组
+  -- 归一化地址键；与 stream.stream_key 同一算法。为 NULL 表示该条目没能成为 stream
+  -- （境外 / 组播 / 私网 / 非法地址）。节目单与候选流都用它 join，不再用 url_raw 原文。
+  stream_key     TEXT,
   created_at     TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_entry_source ON entry(source_id, run_id);
 CREATE INDEX IF NOT EXISTS idx_entry_name   ON entry(name_norm);
+CREATE INDEX IF NOT EXISTS idx_entry_stream ON entry(stream_key);
 
 -- 域名表：独立列表，健康状态决定其下所有源的可信度
 CREATE TABLE IF NOT EXISTS domain (
@@ -243,3 +247,5 @@ FROM stream s LEFT JOIN domain d ON d.domain = s.domain;
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', 'cnstream/db/v1');
 -- v1 内只增列 / 只增表；每批扩展记一条（docs/data-model.md §7）
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_extensions', 'probe, probe_history, source.tier (2026-12-07)');
+INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_extension_entry_stream_key', 'entry.stream_key (2026-12-08)：节目单与候选流改用 stream_key 关联，不再用 url_raw 原文');
+UPDATE meta SET value = 'probe, probe_history, source.tier, source.request_profile, entry.stream_key (2026-12-08)' WHERE key = 'schema_extensions';

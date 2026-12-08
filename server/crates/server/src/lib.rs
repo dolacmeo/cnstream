@@ -9,6 +9,7 @@ pub mod cli;
 pub mod http;
 pub mod mcp;
 pub mod logos;
+pub mod renorm;
 
 use std::sync::Arc;
 use std::time::Instant;

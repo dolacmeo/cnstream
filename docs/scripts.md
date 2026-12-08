@@ -75,6 +75,8 @@ python scripts/vod_healthcheck.py [--limit 60] [--workers 5] [--timeout 8] [--in
 | `tier_report.py` | 列出已启用但分级为 C/D 的源，供复核 | `--db`；`0` | 只读 |
 | `recompute_tiers.py` | 按 compliance §3 重算 `source.tier`，并把已启用点播站的 `license` 写为 `unlicensed`（S-20） | 默认 dry-run；`--apply` 写库；`0` | 是 |
 | `enable_vod_sites.py` | 把实测 `status=ok` 的点播站点改为启用 | 默认预览；`--apply` 写库并重导出 `sources.d`；`0` | 是（只把 0 改 1） |
+| `repair_entry_names.py` | 用 `entry.extinf` 里保存的原始 EXTINF 行重算被旧解析器截断的频道名（`--apply` 写库）；出口网络到不了来源站、无法重新 `collect` 时用它 | 默认 dry-run；`--apply` 写库；`0`/`1` | 是（按 extinf 重算，结果确定） |
+| `cnstream-server renorm` | 用**当前** URL 归一化规则重算全库 `stream.stream_key`，并把塌缩到同一个 key 的流合并（entry / stream_source / stream_channel / probe / probe_history 一并改指向）。出口网络到不了上游、无法重新 `collect` 时用它 | `--dry-run` 只报告；`0`/非 `0` | 是（跑到收敛为止） |
 | `export_products.py` | **离线产物导出**：`out/streams.public.json`（零 URL/零域名）与 `out/vod-sites.json`（无播放地址），生成后按 schema 校验并断言无 `://` | `--db` / `--out` / `--anchor`；`0`/`1` | 是（覆盖重写） |
 
 ## 4. 匹配

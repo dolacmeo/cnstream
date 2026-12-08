@@ -105,8 +105,11 @@ pub async fn collect(snapshot: &ConfigSnapshot, classifier: &Classifier, setting
                     let mut rows_to_write = Vec::with_capacity(entries.len());
                     for (seq, e) in entries.iter().enumerate() {
                         let classified = classifier.classify(&e.name, &e.url, e.group.as_deref());
-                        let entry = EntryRow { seq, name: e.name.clone(), url_raw: e.url.clone(), group_declared: e.group.clone(), tvg_id: e.tvg_id.clone(), extinf: e.extinf.clone(), tags_json: serde_json::to_string(&classified.tags).unwrap_or_else(|_| "[]".into()) };
                         let stream = build_stream(source, e, &classified, classifier, &mut row.dropped);
+                        // The entry records the same key the stream table uses, so playlist / candidate
+                        // queries can join on it instead of on the raw URL text (which varies per source).
+                        let stream_key = stream.as_ref().map(|s| s.stream_key.clone());
+                        let entry = EntryRow { seq, name: e.name.clone(), url_raw: e.url.clone(), group_declared: e.group.clone(), tvg_id: e.tvg_id.clone(), extinf: e.extinf.clone(), tags_json: serde_json::to_string(&classified.tags).unwrap_or_else(|_| "[]".into()), stream_key };
                         rows_to_write.push((entry, stream));
                     }
                     let (entries_n, kept) = store.write_entries(&run_id, &source.source_id, &now.to_rfc3339(), &rows_to_write)?;

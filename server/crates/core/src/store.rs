@@ -28,6 +28,8 @@ pub struct EntryRow {
     pub extinf: Option<String>,
     /// Tags JSON (entry-level classification).
     pub tags_json: String,
+    /// Normalised stream key, or `None` when the URL never became a stream row.
+    pub stream_key: Option<String>,
 }
 
 /// Stream fields derived from an entry.
@@ -81,12 +83,48 @@ impl Store {
     /// Databases created before those tables moved into schema.sql keep working: every table is created
     /// with IF NOT EXISTS and every later column is added with a best-effort ALTER TABLE.
     pub fn ensure_schema(&self, schema_sql: &str) -> Result<(), String> {
+        // Columns first: schema.sql also (re)creates indexes, and an index over a column that an
+        // older database is only just gaining would fail with "no such column".
+        self.ensure_columns();
         self.conn.execute_batch(schema_sql).map_err(|e| format!("schema.sql: {e}"))?;
         self.conn.execute_batch(RAW_CACHE_DDL).map_err(|e| e.to_string())?;
         self.conn.execute_batch(PROBE_DDL).map_err(|e| e.to_string())?;
         self.conn.execute_batch(PROBE_HISTORY_DDL).map_err(|e| e.to_string())?;
-        self.ensure_columns();
+        self.backfill_entry_stream_key();
         Ok(())
+    }
+
+    /// Fill `entry.stream_key` for databases written before the column existed.
+    ///
+    /// The column was added so playlist / candidate queries can join on the normalised key instead
+    /// of the raw URL text. Old rows have NULL there, which would hide every pre-existing entry from
+    /// those queries; recomputing the key from `url_raw` restores them without a re-collect.
+    /// Only rows the previous code would have kept are filled — `norm_url` still rejects private,
+    /// multicast and otherwise invalid addresses, so a NULL stays NULL for those.
+    fn backfill_entry_stream_key(&self) {
+        let pending: i64 = match self.conn.query_row("SELECT COUNT(*) FROM entry WHERE stream_key IS NULL", [], |r| r.get(0)) { Ok(n) => n, Err(_) => return };
+        if pending == 0 { return; }
+        let Ok(mut select) = self.conn.prepare("SELECT entry_id, url_raw FROM entry WHERE stream_key IS NULL") else { return };
+        let rows: Vec<(String, String)> = match select.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))) {
+            Ok(it) => it.flatten().collect(),
+            Err(_) => return,
+        };
+        drop(select);
+        let Ok(tx) = self.conn.unchecked_transaction() else { return };
+        {
+            let Ok(mut exists) = tx.prepare("SELECT 1 FROM stream WHERE stream_key=?") else { return };
+            let Ok(mut update) = tx.prepare("UPDATE entry SET stream_key=? WHERE entry_id=?") else { return };
+            for (entry_id, url_raw) in rows {
+                // Only rows whose stream survived collection: overseas / multicast / invalid URLs never
+                // became a stream row, and pointing them at a key that does not exist would be a lie.
+                if let Ok(n) = crate::urlnorm::norm_url(&url_raw) {
+                    if exists.exists([n.key.as_str()]).unwrap_or(false) {
+                        let _ = update.execute(params![n.key, entry_id]);
+                    }
+                }
+            }
+        }
+        let _ = tx.commit();
     }
 
     /// Add columns introduced after a database file was first created (SQLite has no ADD COLUMN IF NOT EXISTS).
@@ -136,14 +174,14 @@ impl Store {
         let tx = self.conn.unchecked_transaction().map_err(|e| e.to_string())?;
         let mut kept = 0usize;
         {
-            let mut entry_stmt = tx.prepare("INSERT OR IGNORE INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,tvg_id,extinf,tags,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)").map_err(|e| e.to_string())?;
+            let mut entry_stmt = tx.prepare("INSERT OR IGNORE INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,tvg_id,extinf,tags,stream_key,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)").map_err(|e| e.to_string())?;
             let mut stream_ins = tx.prepare("INSERT INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,query_norm,type,scope,protocol,quality,tags,origin_rank,official_corroborated,first_seen,last_seen,last_ok_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").map_err(|e| e.to_string())?;
             let mut stream_upd = tx.prepare("UPDATE stream SET last_seen=?, last_ok_at=?, official_corroborated=MAX(official_corroborated,?), origin_rank=MIN(origin_rank,?), tags=? WHERE stream_key=?").map_err(|e| e.to_string())?;
             let mut existing_tags = tx.prepare("SELECT tags FROM stream WHERE stream_key=?").map_err(|e| e.to_string())?;
             let mut link = tx.prepare("INSERT INTO stream_source(stream_key,source_id,first_seen,last_seen,last_ok_at,entry_count) VALUES(?,?,?,?,?,1) ON CONFLICT(stream_key,source_id) DO UPDATE SET last_seen=excluded.last_seen, last_ok_at=excluded.last_ok_at, entry_count=entry_count+1").map_err(|e| e.to_string())?;
             for (e, s) in rows {
                 let entry_id = hex::encode(sha1::Sha1::digest(format!("{source_id}|{run_id}|{}", e.seq).as_bytes()))[..16].to_string();
-                entry_stmt.execute(params![entry_id, run_id, source_id, e.seq as i64, e.name, e.url_raw, e.group_declared, e.tvg_id, e.extinf, e.tags_json, now]).map_err(|er| er.to_string())?;
+                entry_stmt.execute(params![entry_id, run_id, source_id, e.seq as i64, e.name, e.url_raw, e.group_declared, e.tvg_id, e.extinf, e.tags_json, e.stream_key, now]).map_err(|er| er.to_string())?;
                 if let Some(s) = s {
                     let prior: Option<String> = existing_tags.query_row([&s.stream_key], |r| r.get(0)).optional().map_err(|er| er.to_string())?;
                     match prior {
@@ -307,6 +345,7 @@ const COLUMN_ADDITIONS: &[(&str, &str, &str)] = &[
     ("probe", "browser_playable", "INTEGER"),
     ("source", "tier", "TEXT"),
     ("source", "request_profile", "TEXT"),
+    ("entry", "stream_key", "TEXT"),
 ];
 
 #[cfg(test)]

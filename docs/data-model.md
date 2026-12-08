@@ -21,7 +21,7 @@
 | `source` | `source_id` | 源目录：类型/形态/来源/优先级/许可/tier/robots/请求头策略（`request_profile`） | 人工登记 |
 | `run` | `run_id` | 一次运行：节点、出口地区、版本、统计 | 每次运行 |
 | `fetch` | `(run_id, source_id)` | 抓取结果：状态码、字节数、sha256、快照路径 | 每次抓取 |
-| `entry` | `entry_id` | 原始条目（去重前），保留 extinf 原文 | 每次解析 |
+| `entry` | `entry_id` | 原始条目（去重前），保留 extinf 原文；`stream_key` 指向该地址归一化后的 stream 行（境外/组播/私网为 NULL） | 每次解析 |
 | `stream` | `stream_key` | 去重后的统一地址记录 | 首次见到该地址 |
 | `stream_source` | `(stream_key, source_id)` | 地址 × 来源，provenance 链 | 每源每地址 |
 | `stream_channel` | `(stream_key, channel_id)` | 地址 → 锚点频道 + 证据 + 分数 | 映射时 |
@@ -110,7 +110,8 @@ GROUP BY 1 ORDER BY 2 DESC;
 ## 7. 版本与迁移
 
 - 数据库版本写在 `meta.schema_version`（当前 `cnstream/db/v1`）；词表版本在 `catalog/taxonomy.yaml: version`。
-- **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
+- **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier, entry.stream_key`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
+- `entry.stream_key`（2026-12-08）：存该条目的归一化地址键，与 `stream.stream_key` 同算法。此前节目单与候选流用 `stream.url_example = entry.url_raw` 关联，同一路流在不同清单里带不同 token 时除了一条其余全被漏掉。旧库由 `ensure_schema` 回填（只回填 stream 表里确实存在的键），无需重新采集。
 - 加字段：允许，`meta` 记一条；改枚举/删字段/改列名：必须升 v2 并写迁移脚本 `data/migrations/v1_to_v2.sql`。
 - 既有库的补列迁移：`python scripts/migrate_v1_extensions.py`（幂等；只增列、只增表，结束后 `wal_checkpoint(TRUNCATE)`）；`cnstream-server collect` / `probe` / `map` 在打开库时也会补齐 `COLUMN_ADDITIONS` 里的列。
 - 分级重算：`python scripts/recompute_tiers.py --apply`；已启用且无许可的 maccms 站 `license = unlicensed`。

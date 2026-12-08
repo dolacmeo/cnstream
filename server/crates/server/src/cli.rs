@@ -85,6 +85,12 @@ pub enum Command {
         #[arg(long)]
         reset_unmatched: bool,
     },
+    /// Recompute stream_key across the stored streams with the current URL rules.
+    Renorm {
+        /// Report what would change without writing.
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Run one bounded reachability probe round and write probe / probe_history.
     Probe {
         /// Media types to probe.
@@ -159,6 +165,13 @@ pub async fn dispatch(cli: Cli) -> Result<(), Box<dyn std::error::Error + Send +
         Command::Probe { types, per_channel } => run_probe(&cli, types, per_channel).await,
         Command::Map { run, media, reset_unmatched } => run_map(&cli, run, media, reset_unmatched),
         Command::Verify { platform, out } => run_verify(platform, out).await,
+        Command::Renorm { dry_run } => {
+            let store = cnstream_core::store::Store::open(&cli.data.join("state.db"))?;
+            if let Ok(sql) = std::fs::read_to_string(cli.data.join("schema.sql")) { store.ensure_schema(&sql)?; }
+            let r = crate::renorm::run(store.connection(), dry_run);
+            let _ = store.checkpoint();
+            r
+        }
         Command::Collect { types, refresh, node, proxy, cache } => run_collect(&cli, types, refresh, node, proxy, cache).await,
         Command::Serve { listen } => serve(&cli.config, &cli.data, listen).await,
     }
@@ -320,6 +333,9 @@ fn run_map(cli: &Cli, run: Option<String>, media: String, reset_unmatched: bool)
         return Err("anchor is empty: run scripts/import_cnrtinfos.py first (config/anchor/cnrtinfos.json)".into());
     }
     let store = cnstream_core::store::Store::open(&cli.data.join("state.db"))?;
+    // Bring an older database up to date first: `entry.stream_key` is new, and without the
+    // backfill every pre-existing entry would look unmapped to the playlist and candidate queries.
+    if let Ok(sql) = std::fs::read_to_string(cli.data.join("schema.sql")) { store.ensure_schema(&sql)?; }
     if reset_unmatched { store.clear_unmatched()?; }
     for media in parse_media(&media)? {
         let run_id = match &run {

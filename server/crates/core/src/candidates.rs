@@ -46,6 +46,8 @@ pub struct Item {
     pub name: String,
     pub group: Option<String>,
     pub tvg_id: Option<String>,
+    /// `tvg-name` from the EXTINF line: the list author's own spelling of the channel name.
+    pub tvg_name: Option<String>,
     pub priority: String,
     pub url: String,
 }
@@ -82,12 +84,26 @@ pub struct UnmatchedRow {
 
 /// Stable label and confidence of a match kind (docs/mapping.md §4 step 1-3 are automatic).
 pub fn evidence_label(kind: MatchKind) -> &'static str {
-    match kind { MatchKind::IdEqual => "id-equal", MatchKind::Name => "name", MatchKind::Alias => "alias" }
+    match kind {
+        MatchKind::IdEqual => "id-equal",
+        MatchKind::Name => "name",
+        MatchKind::Alias => "alias",
+        MatchKind::NameNorm => "name-norm",
+        MatchKind::PlaceGenre => "place-genre",
+    }
 }
 
 /// Confidence stored in stream_channel.score for a match kind.
 pub fn evidence_score(kind: MatchKind) -> f64 {
-    match kind { MatchKind::IdEqual => 1.0, MatchKind::Name => 1.0, MatchKind::Alias => 0.98 }
+    match kind {
+        MatchKind::IdEqual => 1.0,
+        MatchKind::Name => 1.0,
+        MatchKind::Alias => 0.98,
+        // Guarded prefix strip: deterministic, but one qualifier was dropped, so below an exact hit.
+        MatchKind::NameNorm => 0.95,
+        // Place + one shared genre word is weaker evidence than the channel's own name.
+        MatchKind::PlaceGenre => 0.85,
+    }
 }
 
 /// Source type column value for a media type (tv -> iptv, radio -> radio).
@@ -108,17 +124,21 @@ pub fn latest_run(conn: &rusqlite::Connection, media: &str) -> Result<String, St
 /// Entries of the latest run for one source type, deduplicated by stream_key.
 pub fn load_items(conn: &rusqlite::Connection, source_type: &str) -> Result<Vec<Item>, String> {
     let run_id: String = conn.query_row("SELECT run_id FROM entry WHERE source_id IN (SELECT source_id FROM source WHERE type=?) ORDER BY rowid DESC LIMIT 1", [source_type], |r| r.get(0)).map_err(|e| e.to_string())?;
-    let with_probe = "SELECT e.name, e.url_raw, e.group_declared, e.tvg_id, COALESCE(s.priority,'p4'), COALESCE(d.official,0), p.ok FROM entry e JOIN source s ON s.source_id=e.source_id LEFT JOIN stream st ON st.url_example=e.url_raw LEFT JOIN domain d ON d.domain=st.domain LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE e.run_id=? AND s.type=?";
+    // Join on the normalised stream_key, not on url_example: several entries can share one
+    // stream_key while carrying different raw text (a rotating txSecret, a trailing '?'), and a
+    // raw-text join silently drops every variant except the one stored as the example.
+    let with_probe = "SELECT e.name, e.url_raw, e.group_declared, e.tvg_id, COALESCE(s.priority,'p4'), COALESCE(d.official,0), p.ok, e.extinf FROM entry e JOIN source s ON s.source_id=e.source_id LEFT JOIN stream st ON st.stream_key=e.stream_key LEFT JOIN domain d ON d.domain=st.domain LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE e.run_id=? AND s.type=?";
     let without_probe = with_probe.replace(", p.ok FROM", ", NULL FROM").replace(" LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE", " WHERE");
     let mut stmt = match conn.prepare(with_probe) { Ok(s) => s, Err(_) => conn.prepare(&without_probe).map_err(|e| e.to_string())? };
-    let rows = stmt.query_map(params![run_id, source_type], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?, r.get::<_, Option<String>>(3)?, r.get::<_, String>(4)?, r.get::<_, i64>(5)?, r.get::<_, Option<i64>>(6)?))).map_err(|e| e.to_string())?;
+    let rows = stmt.query_map(params![run_id, source_type], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?, r.get::<_, Option<String>>(3)?, r.get::<_, String>(4)?, r.get::<_, i64>(5)?, r.get::<_, Option<i64>>(6)?, r.get::<_, Option<String>>(7)?))).map_err(|e| e.to_string())?;
     let mut items = Vec::new();
     let mut seen = HashSet::new();
     for r in rows {
-        let (name, url_raw, group, tvg_id, priority, _official, probe_ok) = r.map_err(|e| e.to_string())?;
+        let (name, url_raw, group, tvg_id, priority, _official, probe_ok, extinf) = r.map_err(|e| e.to_string())?;
         let Ok(n) = crate::urlnorm::norm_url(&url_raw) else { continue };
         if !seen.insert(n.key.clone()) { continue; }
-        items.push(Item { probe_ok: probe_ok.map(|v| v == 1), ip_host: n.domain.parse::<std::net::IpAddr>().is_ok(), name: name.trim().to_string(), group, tvg_id, priority, url: n.url_raw.clone() });
+        let tvg_name = extinf.as_deref().and_then(crate::parse::m3u::tvg_name);
+        items.push(Item { probe_ok: probe_ok.map(|v| v == 1), ip_host: n.domain.parse::<std::net::IpAddr>().is_ok(), name: name.trim().to_string(), group, tvg_id, tvg_name, priority, url: n.url_raw.clone() });
     }
     Ok(items)
 }
@@ -126,10 +146,14 @@ pub fn load_items(conn: &rusqlite::Connection, source_type: &str) -> Result<Vec<
 /// Channel number -> candidates (with probe status) for every distinct stream in the latest run.
 pub fn grouped_candidates(conn: &rusqlite::Connection, anchor: &AnchorIndex, media: &str) -> BTreeMap<String, Vec<Cand>> {
     let source_type = media_source_type(media);
-    let sql = "SELECT e.name, e.tvg_id, st.stream_key, st.url_norm, COALESCE(s.priority,'p4'), COALESCE(d.official,0), p.ok, COALESCE(p.quality,0), e.source_id FROM entry e JOIN source s ON s.source_id=e.source_id JOIN stream st ON st.url_example=e.url_raw LEFT JOIN domain d ON d.domain=st.domain LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE e.run_id=(SELECT run_id FROM entry WHERE source_id IN (SELECT source_id FROM source WHERE type=?) ORDER BY rowid DESC LIMIT 1) AND s.type=?";
+    // Join on entry.stream_key (the normalised key) rather than the raw URL text: several entries
+    // can carry the same normalised stream with different raw text, and a raw-text join drops all
+    // of them except the one stored as stream.url_example.
+    let sql = "SELECT e.name, e.tvg_id, st.stream_key, st.url_norm, COALESCE(s.priority,'p4'), COALESCE(d.official,0), p.ok, COALESCE(p.quality,0), e.source_id, e.extinf FROM entry e JOIN source s ON s.source_id=e.source_id JOIN stream st ON st.stream_key=e.stream_key LEFT JOIN domain d ON d.domain=st.domain LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE e.run_id=(SELECT run_id FROM entry WHERE source_id IN (SELECT source_id FROM source WHERE type=?) ORDER BY rowid DESC LIMIT 1) AND s.type=?";
     let without_probe = sql.replace(", p.ok, COALESCE(p.quality,0),", ", NULL, 0,").replace(" LEFT JOIN probe p ON p.stream_key=st.stream_key WHERE", " WHERE");
+    // extinf is optional: a database written before the column existed still has the row shape.
     let mut stmt = match conn.prepare(sql) { Ok(s) => s, Err(_) => match conn.prepare(&without_probe) { Ok(s) => s, Err(_) => return BTreeMap::new() } };
-    let rows = match stmt.query_map(params![source_type, source_type], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?, r.get::<_, String>(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?, r.get::<_, i64>(5)?, r.get::<_, Option<i64>>(6)?, r.get::<_, i64>(7)?, r.get::<_, String>(8)?))) { Ok(r) => r, Err(_) => return BTreeMap::new() };
+    let rows = match stmt.query_map(params![source_type, source_type], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?, r.get::<_, String>(2)?, r.get::<_, String>(3)?, r.get::<_, String>(4)?, r.get::<_, i64>(5)?, r.get::<_, Option<i64>>(6)?, r.get::<_, i64>(7)?, r.get::<_, String>(8)?, r.get::<_, Option<String>>(9)?))) { Ok(r) => r, Err(_) => return BTreeMap::new() };
     let mut groups: BTreeMap<String, Vec<Cand>> = BTreeMap::new();
     let mut seen: HashSet<String> = HashSet::new();
     let mut sources_of: HashMap<String, HashSet<String>> = HashMap::new();
@@ -137,8 +161,9 @@ pub fn grouped_candidates(conn: &rusqlite::Connection, anchor: &AnchorIndex, med
     let mut first_group: HashMap<String, String> = HashMap::new();
     let mut meta: HashMap<String, Cand> = HashMap::new();
     for r in rows.flatten() {
-        let (name, tvg_id, key, url_norm, priority, official, ok, quality, source_id) = r;
-        let channel = anchor.find(tvg_id.as_deref(), &name, media);
+        let (name, tvg_id, key, url_norm, priority, official, ok, quality, source_id, extinf) = r;
+        let tvg_name = extinf.as_deref().and_then(crate::parse::m3u::tvg_name);
+        let channel = anchor.match_entry(tvg_id.as_deref(), tvg_name.as_deref(), &name, media).map(|(ch, _)| ch);
         let group = channel.map(|c| c.number.clone()).unwrap_or_else(|| format!("z{}", name_key(&name)));
         sources_of.entry(key.clone()).or_default().insert(source_id);
         if channel.is_some_and(|c| Some(c.id.as_str()) == tvg_id.as_deref()) { tvg_match_of.insert(key.clone()); }
@@ -215,17 +240,18 @@ pub fn name_key(name: &str) -> String {
 /// Only steps 1-3 of docs/mapping.md §4 are automatic (tvg-id equality, name, alias);
 /// everything else is aggregated into `UnmatchedRow` for manual review — a wrong mapping is worse than none.
 pub fn map_run(conn: &rusqlite::Connection, anchor: &AnchorIndex, run_id: &str) -> Result<(Vec<MappingRow>, HashMap<(String, String), UnmatchedRow>, MapStats), String> {
-    let mut stmt = conn.prepare("SELECT e.source_id, e.name, e.tvg_id, e.group_declared, e.url_raw, s.type FROM entry e JOIN source s ON s.source_id=e.source_id WHERE e.run_id=? AND s.type IN ('iptv','radio')").map_err(|e| e.to_string())?;
-    let rows = stmt.query_map([run_id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?, r.get::<_, Option<String>>(3)?, r.get::<_, String>(4)?, r.get::<_, String>(5)?))).map_err(|e| e.to_string())?;
+    let mut stmt = conn.prepare("SELECT e.source_id, e.name, e.tvg_id, e.group_declared, e.url_raw, s.type, e.extinf FROM entry e JOIN source s ON s.source_id=e.source_id WHERE e.run_id=? AND s.type IN ('iptv','radio')").map_err(|e| e.to_string())?;
+    let rows = stmt.query_map([run_id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?, r.get::<_, Option<String>>(3)?, r.get::<_, String>(4)?, r.get::<_, String>(5)?, r.get::<_, Option<String>>(6)?))).map_err(|e| e.to_string())?;
     let mut stats = MapStats::default();
     let mut mappings: Vec<MappingRow> = Vec::new();
     let mut unmatched: HashMap<(String, String), UnmatchedRow> = HashMap::new();
     for row in rows.flatten() {
-        let (source_id, name, tvg_id, group, url_raw, source_type) = row;
+        let (source_id, name, tvg_id, group, url_raw, source_type, extinf) = row;
         stats.entries += 1;
         let Ok(norm) = crate::urlnorm::norm_url(&url_raw) else { continue };
         let media = media_of_source_type(&source_type);
-        match anchor.match_with_evidence(tvg_id.as_deref(), &name, media) {
+        let tvg_name = extinf.as_deref().and_then(crate::parse::m3u::tvg_name);
+        match anchor.match_entry(tvg_id.as_deref(), tvg_name.as_deref(), &name, media) {
             Some((channel, kind)) => {
                 mappings.push(MappingRow { stream_key: norm.key.clone(), channel_id: channel.id.clone(), media_type: media.to_string(), evidence: evidence_label(kind).to_string(), score: evidence_score(kind) });
             }
