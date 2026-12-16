@@ -25,7 +25,12 @@ pub async fn run(state: Arc<crate::AppState>, media: &str, per_channel: usize) {
     }
     let candidates = match crate::playlist::probe_candidates(&state, media, per_channel) { Ok(c) => c, Err(e) => { tracing::warn!(error = %e, "probe candidates failed"); state.probe.lock().await.running = false; return; } };
     state.probe.lock().await.total = candidates.len();
-    let proxy: Arc<cnstream_core::forward::proxy::Proxy> = state.proxy.load_full();
+    // The probe may reach `forward.probe_ports` (operator IPTV ports /p/ keeps closed); playback
+    // still goes through the /p/ proxy. Falls back to the playback proxy when the rule cannot build one.
+    let proxy: Arc<cnstream_core::forward::proxy::Proxy> = match crate::build_probe_proxy(&state.config.get().rules.forward, &state.config.get().sources) {
+        Ok(p) => Arc::new(p),
+        Err(e) => { tracing::warn!(error = %e, "probe proxy build failed; falling back to the /p/ proxy"); state.proxy.load_full() }
+    };
     let semaphore = Arc::new(tokio::sync::Semaphore::new(48));
     let (tx, mut rx) = tokio::sync::mpsc::channel::<cnstream_core::probe::ProbeResult>(64);
     let store = match cnstream_core::store::Store::open(&state.db_path) { Ok(s) => s, Err(e) => { tracing::warn!(error = %e, "probe store open failed"); state.probe.lock().await.running = false; return; } };

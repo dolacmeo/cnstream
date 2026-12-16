@@ -30,11 +30,19 @@ impl Refusal {
 #[derive(Clone)]
 pub struct Policy<'a> {
     rule: &'a ForwardRule,
+    /// Ports this policy lets through: `ports` for /p/, `probe_ports` (or `ports`) for the probe.
+    ports: Vec<u16>,
 }
 
 impl<'a> Policy<'a> {
     /// Wrap a rule.
-    pub fn new(rule: &'a ForwardRule) -> Self { Self { rule } }
+    pub fn new(rule: &'a ForwardRule) -> Self { Self { rule, ports: rule.ports.clone() } }
+
+    /// Policy for the reachability probe: same host allowlist and SSRF guard, wider port list.
+    pub fn for_probe(rule: &'a ForwardRule) -> Self {
+        let ports = if rule.probe_ports.is_empty() { rule.ports.clone() } else { rule.probe_ports.clone() };
+        Self { rule, ports }
+    }
 
     /// Static checks: scheme, host allowlist, port.
     pub fn check_static(&self, url: &url::Url) -> Result<(), Refusal> {
@@ -44,7 +52,7 @@ impl<'a> Policy<'a> {
         let allowed = self.rule.allow_domains.iter().any(|d| d == "*" || host == d.to_ascii_lowercase() || host.ends_with(&format!(".{}", d.to_ascii_lowercase())));
         if !allowed { return Err(Refusal::HostNotAllowed); }
         let port = url.port_or_known_default().unwrap_or(443);
-        if !self.rule.ports.contains(&port) { return Err(Refusal::PortNotAllowed); }
+        if !self.ports.contains(&port) { return Err(Refusal::PortNotAllowed); }
         Ok(())
     }
 
@@ -62,7 +70,7 @@ pub fn is_private_ip(ip: IpAddr) -> bool {
 }
 
 /// Resolve host and refuse when any address is private (unless the host is explicitly allowed).
-pub async fn resolve_checked(policy: &Policy<'_>, url: &url::Url) -> Result<Vec<std::net::SocketAddr>, Refusal> {
+    pub async fn resolve_checked(policy: &Policy<'_>, url: &url::Url) -> Result<Vec<std::net::SocketAddr>, Refusal> {
     let host = url.host_str().unwrap_or_default().trim_matches('[').trim_matches(']').to_string();
     let port = url.port_or_known_default().unwrap_or(443);
     if let Ok(ip) = host.parse::<IpAddr>() {

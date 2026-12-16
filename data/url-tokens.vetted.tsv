@@ -1,0 +1,162 @@
+token	channel_id	channel_name	media	review	note
+cctv4k	cctv4k.cn	CCTV-4K 超高清	tv	free-model KEEP: CCTV-4K专属台标标识，和CCTV-4可区分	hit same 7 / different 2
+cctv8k	cctv8k.cn	CCTV-8K 超高清	tv	free-model KEEP: CCTV8K专属台标标识，和CCTV-8可区分	hit same 3 / different 1
+cctv6	cctv6.cn	CCTV-6 电影	tv	free-model KEEP: CCTV6是电影频道唯一编号台标	hit same 17 / different 0
+cctv13	cctv13.cn	CCTV-13 新闻	tv	free-model KEEP: CCTV13是新闻频道唯一编号台标	hit same 16 / different 0
+cctv8	cctv8.cn	CCTV-8 电视剧	tv	free-model KEEP: CCTV8是电视剧频道唯一编号台标	hit same 12 / different 0
+cctv17	cctv17.cn	CCTV-17 农业农村	tv	free-model KEEP: CCTV17是农业农村频道唯一编号台标	hit same 10 / different 0
+cetv3	cetv3.cn	CETV-3 北京地面	tv	free-model KEEP: CETV3为教育电视台编号台标	hit same 9 / different 0
+cctv9	cctv9.cn	CCTV-9 纪录	tv	free-model KEEP: CCTV9是纪录频道唯一编号台标	hit same 8 / different 0
+cctv2	cctv2.cn	CCTV-2 财经	tv	free-model KEEP: CCTV2是财经频道唯一编号台标	hit same 7 / different 0
+cctv1	cctv1.cn	CCTV-1 综合	tv	free-model KEEP: CCTV1是综合频道唯一编号台标	hit same 6 / different 0
+cctv10	cctv10.cn	CCTV-10 科教	tv	free-model KEEP: CCTV10是科教频道唯一编号台标	hit same 6 / different 0
+cctv12	cctv12.cn	CCTV-12 社会与法	tv	free-model KEEP: CCTV12是社会与法频道唯一编号台标	hit same 6 / different 0
+cctv5	cctv5.cn	CCTV-5 体育	tv	free-model KEEP: CCTV5是体育频道唯一编号台标	hit same 6 / different 0
+cctv15	cctv15.cn	CCTV-15 音乐	tv	free-model KEEP: CCTV15是音乐频道唯一编号台标	hit same 5 / different 0
+cctv3	cctv3.cn	CCTV-3 综艺	tv	free-model KEEP: CCTV3是综艺频道唯一编号台标	hit same 5 / different 0
+cctv11	cctvopera.cn	CCTV-11 戏曲	tv	free-model KEEP: CCTV11是戏曲频道唯一编号台标	hit same 4 / different 0
+cctv16	cctv16.cn	CCTV-16 奥林匹克	tv	free-model KEEP: CCTV16是奥林匹克频道唯一编号台标	hit same 4 / different 0
+nmgws	nmgws.cn	内蒙古卫视	tv	free-model KEEP: nmgws为内蒙古卫视稳定专有拼音缩写	hit same 4 / different 0
+cctv14	cctv14.cn	CCTV-14 少儿	tv	free-model KEEP: CCTV14是少儿频道唯一编号台标	hit same 3 / different 0
+hljws	hljws.cn	黑龙江卫视	tv	free-model KEEP: hljws为黑龙江卫视专有缩写，样例均匹配	hit same 3 / different 0
+cetv1	cetv1.cn	CETV-1 综合教育	tv	free-model KEEP: CETV1为综合教育频道编号台标	hit same 1 / different 0
+cetv2	cetv2.cn	CETV-2 空中课堂	tv	free-model KEEP: CETV2为空中课堂频道编号台标	hit same 1 / different 0
+cetv4	cetv4.cn	CETV-4 职业教育	tv	free-model KEEP: CETV4为职业教育频道编号台标	hit same 1 / different 0
+cgtndocumentary	cgtndocumentary.cn	CGTN 纪录	tv	free-model KEEP: cgtndocumentary明确为CGTN纪录片域名/频道标识	hit same 1 / different 0
+kangbatv	kangbatv.cn	四川康巴藏语卫视	tv	free-model KEEP: kangbatv为康巴卫视专有域名标识	hit same 1 / different 0
+lygzhgb	lygzhgb.cn	连云港综合广播	radio	free-model KEEP: LYGZHGB为连云港综合广播专有缩写	hit same 1 / different 0
+nqzhgb	nqzhgb.cn	那曲综合广播	radio	free-model KEEP: nqzhgb为那曲综合广播专有拼音缩写	hit same 1 / different 0
+xtjtyygb	xtjtyygb.cn	邢台交通音乐广播	radio	free-model KEEP: XTJTYYGB对应邢台交通音乐广播专有缩写	hit same 1 / different 0
+ftvtaiwan	ftvtaiwan.cn	民視台灣台	tv	free-model KEEP: 民視台灣台专属英文台名主体	class idbase; hit same 0 / different 0 / unmapped 4
+tvbnews	tvbnews.cn	無綫新聞台	tv	free-model KEEP: TVB新闻品牌主体辨识度高	class idbase; hit same 0 / different 2 / unmapped 2
+xtcsshpd	xtcsshpd.cn	邢台城市生活频道	tv	free-model KEEP: 邢台城市生活频道id主体专用	class idbase; hit same 0 / different 0 / unmapped 4
+rthk31	rthk31.cn	港台電視31	tv	free-model KEEP: RTHK31为港台电视31专有台号	class idbase; hit same 0 / different 0 / unmapped 3
+cctv5plus	cctv5plus.cn	CCTV-5+ 体育赛事	tv	free-model KEEP: CCTV5+频道专属编号英文标识	class idbase; hit same 1 / different 0 / unmapped 2
+zgzs	zgzs.cn	中国之声	radio	free-model KEEP: 中国之声官方简称拼音标识	class place+type4; hit same 1 / different 0 / unmapped 2
+nhzs	nhzs.cn	南海之声	radio	free-model KEEP: 南海之声专有品牌缩写	class place+type4; hit same 0 / different 0 / unmapped 2
+rthk32	rthk32.cn	港台電視32	tv	free-model KEEP: RTHK32为港台电视32专属台号	class idbase; hit same 0 / different 0 / unmapped 2
+fengshanggw	fsgw.cn	风尚购物	tv	free-model KEEP: 风尚购物全拼具频道专属性	class fullpinyin+type; hit same 0 / different 0 / unmapped 1
+kmjy	kmjy.cn	昆明教育	tv	free-model KEEP: 昆明教育频道拼音缩写与样例一致	class place+type4; hit same 0 / different 0 / unmapped 1
+rthkradio1	rthkradio1.cn	第一台	radio	free-model KEEP: RTHK Radio 1官方专用服务标识	class idbase; hit same 0 / different 0 / unmapped 1
+rthkradio2	rthkradio2.cn	第二台	radio	free-model KEEP: RTHK Radio 2官方专用服务标识	class idbase; hit same 0 / different 0 / unmapped 1
+rthkradio3	rthkradio3.cn	第三台	radio	free-model KEEP: RTHK Radio 3官方专用服务标识	class idbase; hit same 0 / different 0 / unmapped 1
+rthkradio4	rthkradio4.cn	第四台	radio	free-model KEEP: RTHK Radio 4官方专用服务标识	class idbase; hit same 0 / different 0 / unmapped 1
+rthkradio5	rthkradio5.cn	第五台	radio	free-model KEEP: RTHK Radio 5官方专用服务标识	class idbase; hit same 0 / different 0 / unmapped 1
+szzs	szzs.cn	神州之声	radio	free-model KEEP: CNR神州之声官方专属缩写	class place+type4; hit same 0 / different 0 / unmapped 1
+zhzs	thzs.cn	台海之声	radio	free-model KEEP: CNR台海之声官方专有简称	class place+type4; hit same 0 / different 0 / unmapped 1
+qhws	qinghaitv.cn	青海卫视	tv	free-model KEEP: 青海卫视稳定拼音缩写	class place+type4; hit same 10 / different 0 / unmapped 0
+xmws	xmws.cn	厦门卫视	tv	free-model KEEP: 厦门卫视稳定拼音缩写	class place+type4; hit same 7 / different 0 / unmapped 0
+dyjc	dyjc.cn	第一剧场	tv	free-model KEEP: 第一剧场专有栏目简称	class place+type4; hit same 6 / different 0 / unmapped 0
+fyjc	cctvstormtheater.cn	风云剧场	tv	free-model KEEP: 风云剧场专有栏目简称	class place+type4; hit same 6 / different 0 / unmapped 0
+fyyy	cctvstormmusic.cn	风云音乐	tv	free-model KEEP: 风云音乐专有栏目简称	class place+type4; hit same 5 / different 0 / unmapped 0
+nxss	cctvwomensfashion.cn	女性时尚	tv	free-model KEEP: 女性时尚栏目专属拼音标识	class place+type4; hit same 5 / different 0 / unmapped 0
+hjjc	cctvnostalgiatheater.cn	怀旧剧场	tv	free-model KEEP: 怀旧剧场专有栏目简称	class place+type4; hit same 4 / different 0 / unmapped 0
+jsws	jiangsusatellitetv.cn	江苏卫视	tv	free-model KEEP: 江苏卫视常用专属缩写	class place+type4; hit same 4 / different 0 / unmapped 0
+nxws	ningxiasatellitechannel.cn	宁夏卫视	tv	free-model KEEP: 宁夏卫视常用专属缩写	class place+type4; hit same 4 / different 0 / unmapped 0
+xjws	xjws.cn	新疆卫视	tv	free-model KEEP: 新疆卫视常用专属缩写	class place+type4; hit same 4 / different 0 / unmapped 0
+hxws	fjhxdstpd.cn	福建海峡电视台频道	tv	free-model KEEP: 海峡卫视稳定且专属缩写	class place+type4; hit same 3 / different 0 / unmapped 0
+jinyingjs	hnjyjspd.cn	湖南金鹰纪实频道	tv	free-model KEEP: 金鹰纪实全拼专属频道名	class fullpinyin+type; hit same 3 / different 0 / unmapped 0
+bjws	beijingsatellitetv.cn	北京卫视	tv	free-model KEEP: 北京卫视通行专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+btws	bingtuansatellitetv.cn	兵团卫视	tv	free-model KEEP: 兵团卫视通行专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+cctv164k	cctv16.cn	CCTV-16 奥林匹克	tv	free-model KEEP: CCTV16及4K标记指向该频道	class ascii; hit same 2 / different 0 / unmapped 0
+dfcj	dfcj.cn	东方财经	tv	free-model KEEP: 东方财经频道稳定专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+dfws	dragontv.cn	东方卫视	tv	free-model KEEP: 东方卫视稳定专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+gzws	guizhoutv.cn	贵州卫视	tv	free-model KEEP: 贵州卫视稳定专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+jxws	jxws.cn	江西卫视	tv	free-model KEEP: 江西卫视稳定专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+lnws	liaoningtv.cn	辽宁卫视	tv	free-model KEEP: 辽宁卫视稳定专属缩写	class place+type4; hit same 2 / different 0 / unmapped 0
+cqws	chongqingsatellitetv.cn	重庆卫视	tv	free-model KEEP: 重庆卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+gdws	guangdongsatellitetv.cn	广东卫视	tv	free-model KEEP: 广东卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+haixiaws	fjhxdstpd.cn	福建海峡电视台频道	tv	free-model KEEP: 海峡卫视全拼专属频道名	class fullpinyin+type; hit same 1 / different 0 / unmapped 0
+jlws	jilinsatellitetv.cn	吉林卫视	tv	free-model KEEP: 吉林卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+qlpd	sdqlpd.cn	山东齐鲁频道	tv	free-model KEEP: 齐鲁频道通行拼音缩写	class place-only; hit same 1 / different 0 / unmapped 0
+scws	sichuansatellitetv.cn	四川卫视	tv	free-model KEEP: 四川卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+wxty	shwxtypd.cn	上海五星体育频道	tv	free-model KEEP: 五星体育频道稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+xgzs	xgzs.cn	香港之声	radio	free-model KEEP: 香港之声品牌专有缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+xmyy	xmyygb.cn	厦门音乐广播	radio	free-model KEEP: 厦门音乐广播拼音缩写匹配	class place+type4; hit same 1 / different 0 / unmapped 0
+ynws	yunnansatellitetv.cn	云南卫视	tv	free-model KEEP: 云南卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+zjws	zhejiangsatellitetv.cn	浙江卫视	tv	free-model KEEP: 浙江卫视稳定专属缩写	class place+type4; hit same 1 / different 0 / unmapped 0
+hljys	hljyspd.cn	黑龙江影视频道	tv	free-model KEEP: 黑龙江影视频道名与URL标识吻合	round 3; hit same 1 / different 0 / unmapped 3
+gxgj	guangxiinternationalchannel.cn	广西国际频道	tv	free-model KEEP: 广西国际名称与gxgj URL及映射吻合	round 3; hit same 8 / different 0 / unmapped 0
+qhds	qhdspd.cn	青海都市频道	tv	free-model KEEP: 青海都市名称与qhds URL及映射吻合	round 3; hit same 5 / different 0 / unmapped 0
+gdty	guangdongsports.cn	广东体育频道	tv	free-model KEEP: 广东体育名称与gdty URL及映射吻合	round 3; hit same 4 / different 0 / unmapped 0
+bjjs	bjjskjpd.cn	北京纪实科教频道	tv	free-model KEEP: 北京纪实名称与bjjs标识相符	round 3; hit same 1 / different 0 / unmapped 0
+gsws	gansusatellitetv.cn	甘肃卫视	tv	free-model KEEP: 甘肃卫视名称与gsws URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+gxws	guangxitv.cn	广西卫视	tv	free-model KEEP: 广西卫视名称与gxws URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+gxys	guangxifilmandvideochannel.cn	广西影视频道	tv	free-model KEEP: 广西影视名称与gxys URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+jszy	jiangsuvarietychannel.cn	江苏综艺频道	tv	free-model KEEP: 江苏综艺名称与jszy URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+nxwl	nxwlpd.cn	宁夏文旅频道	tv	free-model KEEP: 宁夏文旅名称与nxwl URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+ycly	yichangsanxiatravellifechannel.cn	宜昌旅游生活频道	tv	free-model KEEP: 宜昌旅游生活名称与ycly URL及映射吻合	round 3; hit same 1 / different 0 / unmapped 0
+huashi	cts.cn	華視	tv	free-model KEEP: 华视全拼，样例均指华视频道	round 4 (fullpinyin); same 0 / different 0 / unmapped 2
+jsws4k	jiangsusatellitetv.cn	江苏卫视	tv	free-model KEEP: 江苏卫视4K后缀标识，目标明确	round 4 (suffix-variant); same 0 / different 0 / unmapped 2
+taishi	ttv.cn	台視	tv	free-model KEEP: 台视全拼，样例均指台视	round 4 (fullpinyin); same 0 / different 0 / unmapped 2
+yangshiwenhuajingpin	cctvcultureofquality.cn	央视文化精品	tv	free-model KEEP: 央视文化精品全拼，路径直指频道	round 4 (fullpinyin); same 0 / different 0 / unmapped 2
+dongnan	fjdnpd.cn	福建东南频道	tv	free-model KEEP: 东南卫视台名吻合；伴音未映射	round 4 (fullpinyin); same 1 / different 0 / unmapped 1
+diyicaijing	shdycjpd.cn	上海第一财经频道	tv	free-model KEEP: 第一财经全拼，未映射样例仍对应目标	round 4 (fullpinyin); same 0 / different 0 / unmapped 1
+bingqikeji	cctvweapontechnology.cn	兵器科技	tv	free-model KEEP: 兵器科技全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+bjwshd	beijingsatellitetv.cn	北京卫视	tv	free-model KEEP: 北京卫视台标加HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv10hd	cctv10.cn	CCTV-10 科教	tv	free-model KEEP: CCTV-10台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv11hd	cctvopera.cn	CCTV-11 戏曲	tv	free-model KEEP: CCTV-11台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv12hd	cctv12.cn	CCTV-12 社会与法	tv	free-model KEEP: CCTV-12台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv13hd	cctv13.cn	CCTV-13 新闻	tv	free-model KEEP: CCTV-13台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv14hd	cctv14.cn	CCTV-14 少儿	tv	free-model KEEP: CCTV-14台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv15hd	cctv15.cn	CCTV-15 音乐	tv	free-model KEEP: CCTV-15台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv16hd	cctv16.cn	CCTV-16 奥林匹克	tv	free-model KEEP: CCTV-16台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv17hd	cctv17.cn	CCTV-17 农业农村	tv	free-model KEEP: CCTV-17台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv1hd	cctv1.cn	CCTV-1 综合	tv	free-model KEEP: CCTV-1台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv2hd	cctv2.cn	CCTV-2 财经	tv	free-model KEEP: CCTV-2台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv3hd	cctv3.cn	CCTV-3 综艺	tv	free-model KEEP: CCTV-3台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv5hd	cctv5.cn	CCTV-5 体育	tv	free-model KEEP: CCTV-5台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv6hd	cctv6.cn	CCTV-6 电影	tv	free-model KEEP: CCTV-6台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv8hd	cctv8.cn	CCTV-8 电视剧	tv	free-model KEEP: CCTV-8台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cctv9hd	cctv9.cn	CCTV-9 纪录	tv	free-model KEEP: CCTV-9台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+cetv1hd	cetv1.cn	CETV-1 综合教育	tv	free-model KEEP: CETV-1台标与HD后缀，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+dfwshd	dragontv.cn	东方卫视	tv	free-model KEEP: 东方卫视缩写加HD，多个样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+diyijuchang	dyjc.cn	第一剧场	tv	free-model KEEP: 第一剧场全拼，三个样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+fengyunjuchang	cctvstormtheater.cn	风云剧场	tv	free-model KEEP: 风云剧场全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+fengyunyinyue	cctvstormmusic.cn	风云音乐	tv	free-model KEEP: 风云音乐全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+gdwshd	guangdongsatellitetv.cn	广东卫视	tv	free-model KEEP: 广东卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+guizhouweishi	guizhoutv.cn	贵州卫视	tv	free-model KEEP: 贵州卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+gxwshd	guangxitv.cn	广西卫视	tv	free-model KEEP: 广西卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+gzwshd	guizhoutv.cn	贵州卫视	tv	free-model KEEP: 贵州卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+hljwshd	hljws.cn	黑龙江卫视	tv	free-model KEEP: 黑龙江卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+huanghe	sxhhdstpd.cn	山西黄河电视台频道	tv	free-model KEEP: 山西黄河频道标识，样例对应	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+jiangxiweishi	jxws.cn	江西卫视	tv	free-model KEEP: 江西卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+jlwshd	jilinsatellitetv.cn	吉林卫视	tv	free-model KEEP: 吉林卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+jswshd	jiangsusatellitetv.cn	江苏卫视	tv	free-model KEEP: 江苏卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+jxwshd	jxws.cn	江西卫视	tv	free-model KEEP: 江西卫视缩写加HD，多个样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+lnwshd	liaoningtv.cn	辽宁卫视	tv	free-model KEEP: 辽宁卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+neimengguweishi	nmgws.cn	内蒙古卫视	tv	free-model KEEP: 内蒙古卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+ningxiaweishi	ningxiasatellitechannel.cn	宁夏卫视	tv	free-model KEEP: 宁夏卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+scwshd	sichuansatellitetv.cn	四川卫视	tv	free-model KEEP: 四川卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+xinjiangweishi	xjws.cn	新疆卫视	tv	free-model KEEP: 新疆卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+xizangweishi	xzws.cn	西藏卫视	tv	free-model KEEP: 西藏卫视全拼，样例一致	round 4 (fullpinyin); same 3 / different 0 / unmapped 0
+ynwshd	yunnansatellitetv.cn	云南卫视	tv	free-model KEEP: 云南卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+zjwshd	zhejiangsatellitetv.cn	浙江卫视	tv	free-model KEEP: 浙江卫视缩写加HD，样例一致	round 4 (suffix-variant); same 3 / different 0 / unmapped 0
+gswshd	gansusatellitetv.cn	甘肃卫视	tv	free-model KEEP: 甘肃卫视缩写加HD，样例一致	round 4 (suffix-variant); same 2 / different 0 / unmapped 0
+huaijiujuchang	cctvnostalgiatheater.cn	怀旧剧场	tv	free-model KEEP: 怀旧剧场全拼，样例一致	round 4 (fullpinyin); same 2 / different 0 / unmapped 0
+yunnanweishi	yunnansatellitetv.cn	云南卫视	tv	free-model KEEP: 云南卫视全拼，样例均指卫视	round 4 (fullpinyin); same 2 / different 0 / unmapped 0
+anhuiweishi	anhuitv.cn	安徽卫视	tv	free-model KEEP: 安徽卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+beijingweishi	beijingsatellitetv.cn	北京卫视	tv	free-model KEEP: 北京卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+cqwshd	chongqingsatellitetv.cn	重庆卫视	tv	free-model KEEP: 重庆卫视缩写加HD，样例吻合	round 4 (suffix-variant); same 1 / different 0 / unmapped 0
+dongnanweishi	fjdnpd.cn	福建东南频道	tv	free-model KEEP: 东南卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+fyjchd	cctvstormtheater.cn	风云剧场	tv	free-model KEEP: 风云剧场简写加HD，样例指向目标	round 4 (suffix-variant); same 1 / different 0 / unmapped 0
+fyyyhd	cctvstormmusic.cn	风云音乐	tv	free-model KEEP: 风云音乐简写加HD，样例指向目标	round 4 (suffix-variant); same 1 / different 0 / unmapped 0
+guangdongweishi	guangdongsatellitetv.cn	广东卫视	tv	free-model KEEP: 广东卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+guangxiweishi	guangxitv.cn	广西卫视	tv	free-model KEEP: 广西卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+hahaxuandong	shhhxdpd.cn	上海哈哈炫动频道	tv	free-model KEEP: 哈哈炫动全拼，频道名吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+hainanweishi	hainansatellitetv.cn	海南卫视	tv	free-model KEEP: 海南卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+hebeiweishi	hbws.cn	河北卫视	tv	free-model KEEP: 河北卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+heilongjiangweishi	hljws.cn	黑龙江卫视	tv	free-model KEEP: 黑龙江卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+henanweishi	henantvsatellite.cn	河南卫视	tv	free-model KEEP: 河南卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+hjjchd	cctvnostalgiatheater.cn	怀旧剧场	tv	free-model KEEP: 怀旧剧场缩写加HD，样例指向目标	round 4 (suffix-variant); same 1 / different 0 / unmapped 0
+hubeiweishi	hubeisatellitetv.cn	湖北卫视	tv	free-model KEEP: 湖北卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+jiangsuweishi	jiangsusatellitetv.cn	江苏卫视	tv	free-model KEEP: 江苏卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+jinyingjishi	hnjyjspd.cn	湖南金鹰纪实频道	tv	free-model KEEP: 金鹰纪实全拼，样例为该频道	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+jinyingkatong	hnjyktpd.cn	湖南金鹰卡通频道	tv	free-model KEEP: 金鹰卡通全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+qinghaiweishi	qinghaitv.cn	青海卫视	tv	free-model KEEP: 青海卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+shandongweishi	shandongsatellitetv.cn	山东卫视	tv	free-model KEEP: 山东卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+sheying	sypd.cn	摄影频道	tv	free-model KEEP: 摄影频道全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+shuhua	sh.cn	书画	tv	free-model KEEP: 书画频道全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+taoci	tc.cn	陶瓷	tv	free-model KEEP: 陶瓷频道全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+youmankatong	jsymktpd.cn	江苏优漫卡通频道	tv	free-model KEEP: 优漫卡通全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0
+zhejiangweishi	zhejiangsatellitetv.cn	浙江卫视	tv	free-model KEEP: 浙江卫视全拼，样例吻合	round 4 (fullpinyin); same 1 / different 0 / unmapped 0

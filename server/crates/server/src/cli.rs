@@ -344,6 +344,18 @@ fn run_map(cli: &Cli, run: Option<String>, media: String, reset_unmatched: bool)
         };
         let stats = store.map_channels(&anchor, &run_id, &chrono::Utc::now().to_rfc3339())?;
         println!("{media}: run {run_id}  entries {}  mapped {}  unmatched {}", stats.entries, stats.mapped, stats.unmatched);
+        println!("  noise {}  group_conflict {}  tvg_bulk {}  stream_conflict_entries {}  unresolved_streams {}  inherited {}", stats.noise, stats.group_conflict, stats.tvg_bulk, stats.stream_conflict_entries, stats.unresolved_streams, stats.inherited);
+        // Experiment aid: dump the per-entry result so a review can tell which entry is still mapped.
+        if let Ok(path) = std::env::var("CNSTREAM_DUMP_ENTRIES") {
+            if let Ok(resolved) = cnstream_core::candidates::resolve_run(&store.connection(), &anchor, &run_id) {
+                use std::io::Write;
+                if let Ok(mut w) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
+                    for m in &resolved.entries {
+                        let _ = writeln!(w, "{}\t{}\t{}\t{}\t{}\t{}\t{}", m.stream_key, m.source_id, m.name.replace('\t', " "), m.group.clone().unwrap_or_default().replace('\t', " "), m.channel_id.clone().unwrap_or_default(), m.evidence.unwrap_or(""), m.skip.unwrap_or(""));
+                    }
+                }
+            }
+        }
     }
     store.checkpoint()?;
     Ok(())

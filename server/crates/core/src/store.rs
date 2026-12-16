@@ -300,6 +300,9 @@ impl Store {
     /// Map one run's entries to anchor channels: write stream_channel and unmatched (fixlist §S-15).
     pub fn map_channels(&self, anchor: &crate::anchor::AnchorIndex, run_id: &str, mapped_at: &str) -> Result<crate::candidates::MapStats, String> {
         let (mappings, unmatched, mut stats) = crate::candidates::map_run(&self.conn, anchor, run_id)?;
+        // P0 (2026-12-16): a stream's mapping is decided by every entry that carries it, so the rows of
+        // this run's streams are replaced, not merged — a stream that no longer resolves loses its row.
+        let _ = self.conn.execute("DELETE FROM stream_channel WHERE stream_key IN (SELECT stream_key FROM entry WHERE run_id=? AND stream_key IS NOT NULL)", [run_id]);
         stats.mapped = self.write_mappings(&mappings, mapped_at)?;
         // Housekeeping: a mapping must point at an existing stream row (S-22).
         let _ = self.conn.execute("DELETE FROM stream_channel WHERE stream_key NOT IN (SELECT stream_key FROM stream)", []);
@@ -346,6 +349,11 @@ const COLUMN_ADDITIONS: &[(&str, &str, &str)] = &[
     ("source", "tier", "TEXT"),
     ("source", "request_profile", "TEXT"),
     ("entry", "stream_key", "TEXT"),
+    // 2026-12-16：未匹配名称的审计分类（scripts/apply_audit_classification.py）
+    ("unmatched", "category", "TEXT"),
+    ("unmatched", "suggested_channel_id", "TEXT"),
+    ("unmatched", "suggested_name", "TEXT"),
+    ("unmatched", "audit_note", "TEXT"),
 ];
 
 #[cfg(test)]

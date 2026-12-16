@@ -33,6 +33,16 @@ pub enum Upstream {
 impl Proxy {
     /// Build with a cloned rule so the policy owns its copy.
     pub fn new(rule: crate::config::rules::ForwardRule, user_agent: String) -> Result<Self, String> {
+        Self::build(rule, user_agent, false)
+    }
+
+    /// Build a proxy for the reachability probe: same client, limits and SSRF guard, but the
+    /// `forward.probe_ports` list (falls back to `ports` when that is empty).
+    pub fn new_for_probe(rule: crate::config::rules::ForwardRule, user_agent: String) -> Result<Self, String> {
+        Self::build(rule, user_agent, true)
+    }
+
+    fn build(rule: crate::config::rules::ForwardRule, user_agent: String, probe: bool) -> Result<Self, String> {
         let client = reqwest::Client::builder()
             .user_agent(user_agent)
             .timeout(Duration::from_secs(rule.limits.upstream_timeout_secs.max(1)))
@@ -43,7 +53,9 @@ impl Proxy {
         let semaphore = std::sync::Arc::new(tokio::sync::Semaphore::new(rule.limits.max_concurrency.max(1)));
         let profiles = rule.header_profiles.clone();
         let per_domain_rps = rule.limits.per_domain_rps;
-        Ok(Self { client, semaphore, policy: crate::forward::Policy::new(Box::leak(Box::new(rule))), profiles, per_domain_rps, last_by_domain: std::sync::Arc::new(std::sync::Mutex::new(HashMap::new())) })
+        let rule: &'static crate::config::rules::ForwardRule = Box::leak(Box::new(rule));
+        let policy = if probe { crate::forward::Policy::for_probe(rule) } else { crate::forward::Policy::new(rule) };
+        Ok(Self { client, semaphore, policy, profiles, per_domain_rps, last_by_domain: std::sync::Arc::new(std::sync::Mutex::new(HashMap::new())) })
     }
 
     /// Fetch the target, following at most three redirects and re-checking each hop.

@@ -4129,10 +4129,7 @@
         "CCTV5+",
         "CCTV5+高清",
         "体育赛事频道",
-        "CCTV-5+",
-        "中央5套",
-        "央视5套",
-        "CCTV5"
+        "CCTV-5+"
       ],
       "mediaType": "tv",
       "category": "sports",
@@ -4301,9 +4298,6 @@
         "CCTV4欧洲",
         "CCTV-4欧洲",
         "中文国际频道欧洲版",
-        "中央4套",
-        "央视4套",
-        "CCTV4",
         "CCTV-4中文国际 欧"
       ],
       "mediaType": "tv",
@@ -4338,10 +4332,7 @@
       "aliases": [
         "CCTV4美洲",
         "CCTV-4美洲",
-        "中文国际频道美洲版",
-        "中央4套",
-        "央视4套",
-        "CCTV4"
+        "中文国际频道美洲版"
       ],
       "mediaType": "tv",
       "category": "other",

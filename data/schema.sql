@@ -189,6 +189,14 @@ CREATE TABLE IF NOT EXISTS unmatched (
   count      INTEGER NOT NULL DEFAULT 1,
   first_seen TEXT NOT NULL,
   last_seen  TEXT NOT NULL,
+  -- 审计分类（2026-12-16，scripts/apply_audit_classification.py）：
+  --   gap 合法频道但锚点没有 / map-existing 锚点已有只是写法没匹配上 / noise 不是频道 /
+  --   out-of-scope 境外或不收录 / ambiguous 无法定位 / generic 只有类型词。NULL = 未分类。
+  -- 取值集合由 name_audit 的 CHECK 约束定义，这里不重复约束，便于对既有库只增列。
+  category             TEXT,
+  suggested_channel_id TEXT,
+  suggested_name       TEXT,
+  audit_note           TEXT,
   PRIMARY KEY (source_id, name_norm)
 );
 
@@ -244,8 +252,47 @@ SELECT s.stream_key, s.type, s.protocol, s.domain, s.url_norm,
        d.status AS domain_status, d.fail_streak_days, d.last_ok_at
 FROM stream s LEFT JOIN domain d ON d.domain = s.domain;
 
+-- 未匹配名称的审计分类（2026-12-16）：按归一化名记一次，与来源无关。
+-- unmatched 会被 map --reset-unmatched 清空，这里不会被清空；清空后跑
+-- `python scripts/apply_audit_classification.py --reapply` 把分类贴回 unmatched。
+CREATE TABLE IF NOT EXISTS name_audit (
+  name_norm            TEXT PRIMARY KEY,
+  category             TEXT NOT NULL CHECK (category IN ('gap','map-existing','noise','out-of-scope','ambiguous','generic')),
+  suggested_channel_id TEXT,
+  suggested_name       TEXT,
+  confidence           TEXT,
+  note                 TEXT,
+  media                TEXT,
+  entries              INTEGER,
+  sources              INTEGER,
+  audited_at           TEXT NOT NULL,
+  audit_source         TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_name_audit_category ON name_audit(category);
+
+-- 未匹配条目 × 审计分类（分类以 name_audit 为准，unmatched 上的四列是回填副本）
+CREATE VIEW IF NOT EXISTS v_unmatched_classified AS
+SELECT u.source_id, u.name_norm, u.media_hint, u.count, u.first_seen, u.last_seen,
+       COALESCE(u.category, a.category) AS category,
+       COALESCE(u.suggested_channel_id, a.suggested_channel_id) AS suggested_channel_id,
+       COALESCE(u.suggested_name, a.suggested_name) AS suggested_name,
+       COALESCE(u.audit_note, a.note) AS audit_note,
+       a.confidence AS audit_confidence, a.audited_at, a.audit_source
+FROM unmatched u LEFT JOIN name_audit a ON a.name_norm = u.name_norm;
+
+-- URL 证据 token（2026-12-16）：人工复核过的「URL 里的 token → 频道」。
+-- scripts/apply_url_tokens.py 写入；candidates.rs::url_channel 按整词匹配主机与路径，
+-- 命中且与显示名不一致、媒体类型一致时以 evidence='url' 覆盖。
+CREATE TABLE IF NOT EXISTS url_token (
+  token       TEXT PRIMARY KEY,
+  channel_id  TEXT NOT NULL,
+  note        TEXT,
+  reviewed_at TEXT NOT NULL,
+  review      TEXT NOT NULL
+);
+
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', 'cnstream/db/v1');
 -- v1 内只增列 / 只增表；每批扩展记一条（docs/data-model.md §7）
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_extensions', 'probe, probe_history, source.tier (2026-12-07)');
 INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_extension_entry_stream_key', 'entry.stream_key (2026-12-08)：节目单与候选流改用 stream_key 关联，不再用 url_raw 原文');
-UPDATE meta SET value = 'probe, probe_history, source.tier, source.request_profile, entry.stream_key (2026-12-08)' WHERE key = 'schema_extensions';
+UPDATE meta SET value = 'probe, probe_history, source.tier, source.request_profile, entry.stream_key (2026-12-08); unmatched.category/suggested_channel_id/suggested_name/audit_note, name_audit, v_unmatched_classified, url_token (2026-12-16)' WHERE key = 'schema_extensions';

@@ -30,10 +30,13 @@
 | `domain_event` | `id` | 状态流转留痕（可审计、可申诉） | 状态变化时 |
 | `domain_blacklist` | `domain` | 人工黑名单，永不自动恢复 | 人工决定 |
 | `unmatched` | `(source_id, name_norm)` | 未映射条目，回流锚点线索 | 映射失败时 |
+| `name_audit` | `name_norm` | 未匹配名称的审计分类（gap / map-existing / noise / out-of-scope / ambiguous / generic），`map --reset-unmatched` 不会清空它 | `scripts/apply_audit_classification.py` |
+| `url_token` | `token` | 人工复核过的 URL 证据 token → 频道；解析时整词匹配主机与路径，命中且与显示名不一致时以 `evidence='url'` 覆盖 | `scripts/apply_url_tokens.py` |
 | `vod_site` | `source_id` | 点播接口元信息（**无播放地址字段**）；`classes` 存分类名 JSON 数组 | 健康检查时 |
 | `probe` | `stream_key` | 每个地址的**最新**可达性探测：状态、TTFB、协议、编码、分辨率、浏览器可播 | 每次探测覆盖 |
 | `probe_history` | `id` | 探测历史（追加式）；`stream_key` 经 `stream_source` 回溯来源（规则 2） | 每次探测追加 |
 | `v_stream_domain`（视图） | — | 流 × 域名状态的联查快照 | 查询时 |
+| `v_unmatched_classified`（视图） | — | 未匹配条目 × 审计分类（分类以 `name_audit` 为准） | 查询时 |
 
 ## 3. 域名独立列表与状态机（核心）
 
@@ -70,6 +73,7 @@
 - `category/*`：直播源类别（央视频道、卫视、省级地面、城市、港澳台、新闻、财经、体育、影视、音乐、少儿、纪录、戏曲、教育、宗教、购物、生活、测试、未分类）
 - `band/*`：广播频段（fm / am / dab）
 - `feature/*`：4K、8K、H.265、加密、带签名、点播伪装直播
+- `host/*`：主机族（ipv6 / ipv4）。IPv6 字面量源只在客户端有 IPv6 时能播，先打标签，可用性另说（2026-12-16 用户口径）；`python scripts/tag_host_family.py`
 
 ### 4.3 标签来源与优先级
 
@@ -112,6 +116,10 @@ GROUP BY 1 ORDER BY 2 DESC;
 - 数据库版本写在 `meta.schema_version`（当前 `cnstream/db/v1`）；词表版本在 `catalog/taxonomy.yaml: version`。
 - **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier, entry.stream_key`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
 - `entry.stream_key`（2026-12-08）：存该条目的归一化地址键，与 `stream.stream_key` 同算法。此前节目单与候选流用 `stream.url_example = entry.url_raw` 关联，同一路流在不同清单里带不同 token 时除了一条其余全被漏掉。旧库由 `ensure_schema` 回填（只回填 stream 表里确实存在的键），无需重新采集。
+- `unmatched.category` / `suggested_channel_id` / `suggested_name` / `audit_note` + `name_audit` + `v_unmatched_classified`（2026-12-16）：把 2026-12-16 直播源匹配审计的未匹配名称分类写进库。`name_audit` 按 `name_norm` 记一次，是分类的持久载体；`unmatched` 上的四列是回填副本，`map --reset-unmatched` 之后跑 `python scripts/apply_audit_classification.py --reapply` 贴回。分类来源见 `C:\.AgentWorkspace\docs\reports\20261216-cnstream-直播源匹配审计报告.md` §3。
+- `stream.tags` 新增 `host/ipv6`（2026-12-16）：2,239 条 IPv6 字面量流；`python scripts/tag_host_family.py`（幂等，只增标签）。
+- `url_token`（2026-12-16）：URL 证据 token 表，161 条经双复核的 token 见 `data/url-tokens.vetted.tsv`；`python scripts/apply_url_tokens.py --tsv data/url-tokens.vetted.tsv`（幂等）。
+- `forward.probe_ports`（2026-12-16）：探测专用端口列表（留空 = 与 `ports` 相同）；播放仍走 `/p/`，节目单按 `/p/` 端口过滤（`candidates::port_allowed`）。
 - 加字段：允许，`meta` 记一条；改枚举/删字段/改列名：必须升 v2 并写迁移脚本 `data/migrations/v1_to_v2.sql`。
 - 既有库的补列迁移：`python scripts/migrate_v1_extensions.py`（幂等；只增列、只增表，结束后 `wal_checkpoint(TRUNCATE)`）；`cnstream-server collect` / `probe` / `map` 在打开库时也会补齐 `COLUMN_ADDITIONS` 里的列。
 - 分级重算：`python scripts/recompute_tiers.py --apply`；已启用且无许可的 maccms 站 `license = unlicensed`。

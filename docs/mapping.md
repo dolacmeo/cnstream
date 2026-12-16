@@ -138,3 +138,20 @@ iptv-public-a	iptv	某某影视	2025-01-01	12
 7. 来源优先级（p1 > p2 > p3 > p4）。
 
 `/api/v1/play/{id}` 只尝试探测未失败的候选，最多 8 个；`/api/v1/playlist/*` 的 `ok=1` 只列出至少有一个探测可用来源的频道。
+
+## 10. 2026-12-16 变更（映射止血）
+
+2026-12-16 的映射审计发现自动映射行级正确率约 92%，主因是「同一条流地址被不同来源标成不同频道」。本轮改动：
+
+| 改动 | 位置 | 说明 |
+|---|---|---|
+| 流级裁决 | `candidates::resolve_run` | 一条流的所有条目按「来源优先级 × 证据强度」投票：一致才允许继承；不过 2/3 不映射。`map_run` 与 `grouped_candidates` 共用，节目单与 `stream_channel` 不再各算各的 |
+| 按流替换映射行 | `store::map_channels` | 原先只 upsert，不再命中的流会留着旧行 |
+| tvg 字段否决 | `anchor::match_entry` | tvg-id / tvg-name 与显示名指向不同频道时不映射；同一来源里批量复制的 tvg 值作废 |
+| 分组否决 | `candidates::group_conflicts` | 分组点名了另一个省份时，弱命中（剥前缀 / 地名+类型词）与继承一律不采纳；精确名与 tvg-id 不受影响 |
+| 噪声闸门 | `candidates::noise_reason` | 时间戳行、测试流、直播间代理、`.mp4`、YouTube 转换、电视伴音不进映射 |
+| 锚点撞键 | `anchor::AnchorIndex` | 同一归一化键对应多个频道时不再取第一条；唯一主名持有者优先。通名别名（`戏曲频道` 等）不进索引；版本限定词（亚洲 / 欧洲 / 美洲 / 境外）保留在键里 |
+| URL 证据 | `url_token` 表 + `candidates::url_channel` | 人工复核过的 token 整词匹配主机与路径，命中且与显示名不一致时以 `evidence='url'` 覆盖 |
+| 未匹配分类 | `unmatched.category` + `name_audit` | 审计分类（gap / map-existing / noise / out-of-scope / ambiguous / generic）；`map --reset-unmatched` 之后跑 `apply_audit_classification.py --reapply` 贴回 |
+
+锚点数据同步修了一处：CCTV-5+ 上的 `CCTV5` / `中央5套` / `央视5套`，以及 CCTV-4 欧洲 / 美洲版上的 `CCTV4` / `中央4套` / `央视4套`（与主频道撞键）。上游 cnrtinfos 修好后应重新导入。

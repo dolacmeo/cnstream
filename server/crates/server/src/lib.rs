@@ -45,6 +45,15 @@ pub struct AppState {
 /// - every source's `request_profile` becomes a header profile for that source's own host;
 /// - `derive_allow_domains_from_sources: true` narrows the /p/ allowlist to the registered hosts.
 pub fn build_proxy(rule: &cnstream_core::config::rules::ForwardRule, sources: &[cnstream_core::config::Source]) -> Result<cnstream_core::forward::proxy::Proxy, String> {
+    build_proxy_inner(rule, sources, false)
+}
+
+/// Build the proxy the reachability probe uses: same rules, `forward.probe_ports` for the port check.
+pub fn build_probe_proxy(rule: &cnstream_core::config::rules::ForwardRule, sources: &[cnstream_core::config::Source]) -> Result<cnstream_core::forward::proxy::Proxy, String> {
+    build_proxy_inner(rule, sources, true)
+}
+
+fn build_proxy_inner(rule: &cnstream_core::config::rules::ForwardRule, sources: &[cnstream_core::config::Source], probe: bool) -> Result<cnstream_core::forward::proxy::Proxy, String> {
     let mut rule = rule.clone();
     for s in sources {
         let Some(profile) = &s.request_profile else { continue };
@@ -60,7 +69,8 @@ pub fn build_proxy(rule: &cnstream_core::config::rules::ForwardRule, sources: &[
         }
         rule.allow_domains = domains;
     }
-    cnstream_core::forward::proxy::Proxy::new(rule.clone(), rule.user_agent.replace("<version>", cnstream_core::VERSION))
+    let user_agent = rule.user_agent.replace("<version>", cnstream_core::VERSION);
+    if probe { cnstream_core::forward::proxy::Proxy::new_for_probe(rule, user_agent) } else { cnstream_core::forward::proxy::Proxy::new(rule, user_agent) }
 }
 
 

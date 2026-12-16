@@ -44,7 +44,8 @@ fn db(state: &AppState) -> Option<rusqlite::Connection> {
 pub fn channel_candidates(state: &AppState, media: &str, number: &str) -> Vec<Cand> {
     let Some(conn) = db(state) else { return Vec::new() };
     let anchor = state.anchor.load_full();
-    candidates::channel_candidates(&conn, &anchor, media, number)
+    let ports = state.config.get().rules.forward.ports.clone();
+    candidates::channel_candidates_with(&conn, &anchor, media, number, Some(&ports))
 }
 
 /// Channel numbers (anchor) that have at least one probed-ok source.
@@ -53,7 +54,8 @@ fn channels_with_ok(state: &AppState, media: &str) -> (std::collections::HashSet
     let mut probed_total = 0usize;
     let Some(conn) = db(state) else { return (with_ok, probed_total) };
     let anchor = state.anchor.load_full();
-    let groups = candidates::grouped_candidates(&conn, &anchor, media);
+    let ports = state.config.get().rules.forward.ports.clone();
+    let groups = candidates::grouped_candidates_with(&conn, &anchor, media, Some(&ports));
     for (g, items) in groups {
         if items.iter().any(|c| c.probe_ok.is_some()) { probed_total += 1; }
         if items.iter().any(|c| c.probe_ok == Some(true)) { with_ok.insert(g); }
@@ -86,7 +88,7 @@ pub async fn handle(State(state): State<Arc<AppState>>, Path(kind_ext): Path<Str
     // exactly this grouping, so a channel absent here would be listed and then 404 — the playlist and
     // the player must not use different matchers.
     let fetchable: std::collections::HashSet<String> = match db(&state) {
-        Some(conn) => candidates::grouped_candidates(&conn, &anchor, media).keys().cloned().collect(),
+        Some(conn) => { let ports = state.config.get().rules.forward.ports.clone(); candidates::grouped_candidates_with(&conn, &anchor, media, Some(&ports)).keys().cloned().collect() },
         None => Default::default(),
     };
     // The playlist is anchor-indexed: its job is the cnrtinfos channel list, not a dump of every

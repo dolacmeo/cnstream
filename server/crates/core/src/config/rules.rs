@@ -199,6 +199,14 @@ pub struct ForwardRule {
     /// Upstream ports allowed through /p/.
     #[serde(default = "default_ports")]
     pub ports: Vec<u16>,
+    /// Ports the reachability probe may connect to. Empty = same as `ports`.
+    ///
+    /// The probe never forwards media, so it may reach ports /p/ deliberately keeps closed
+    /// (operator IPTV set-top ports such as 6610 / 6060). A stream on such a port is probed and
+    /// ranked, but playback still goes through /p/ and is refused there; the playlist therefore
+    /// hides it (`candidates::port_allowed`).
+    #[serde(default)]
+    pub probe_ports: Vec<u16>,
     /// Hosts whose private / loopback addresses are allowed anyway (tests and LAN-only sources). Empty by default.
     #[serde(default)]
     pub allow_private_hosts: Vec<String>,
@@ -335,7 +343,7 @@ impl Default for PlaylistRule {
 
 impl Default for ForwardRule {
     fn default() -> Self {
-        Self { signature_ttl_secs: default_ttl(), allow_domains: default_allow_domains(), ports: default_ports(), allow_private_hosts: Vec::new(), inject_referer: false, header_profiles: Vec::new(), derive_allow_domains_from_sources: false, user_agent: default_user_agent(), limits: ForwardLimits::default() }
+        Self { signature_ttl_secs: default_ttl(), allow_domains: default_allow_domains(), ports: default_ports(), probe_ports: Vec::new(), allow_private_hosts: Vec::new(), inject_referer: false, header_profiles: Vec::new(), derive_allow_domains_from_sources: false, user_agent: default_user_agent(), limits: ForwardLimits::default() }
     }
 }
 
@@ -377,6 +385,9 @@ pub fn validate_rule(rule: &Rule, path: &str) -> Result<(), ConfigError> {
             }
             if f.ports.is_empty() {
                 return Err(bad("forward.ports must not be empty".into()));
+            }
+            if f.probe_ports.iter().any(|p| *p == 0) {
+                return Err(bad("forward.probe_ports must not contain 0".into()));
             }
         }
         Rule::Mapping(m) => {
@@ -451,4 +462,3 @@ fn default_strip_noise() -> Vec<String> {
 fn default_weights() -> ScoreWeights {
     ScoreWeights { success_rate: 0.35, stability_days: 0.20, codec_bonus: 0.15, bitrate_norm: 0.15, latency_norm: 0.10, geo_bonus: 0.05 }
 }
-
