@@ -500,7 +500,10 @@ pub fn resolve_run(conn: &rusqlite::Connection, anchor: &AnchorIndex, run_id: &s
         }
     }
 
-    let mut votes: HashMap<String, Vec<(String, f64, MatchKind)>> = HashMap::new();
+    // stream -> (source, channel) -> that source's best vote for that channel: one source, one vote
+    let mut votes: HashMap<String, HashMap<(String, String), (f64, MatchKind)>> = HashMap::new();
+    // stream -> every entry's vote, used when the source-level vote does not settle the stream
+    let mut entry_votes: HashMap<String, Vec<(String, f64, MatchKind)>> = HashMap::new();
     let mut own_of: Vec<Option<Own>> = Vec::with_capacity(all.len());
     let mut conflict_of: Vec<bool> = Vec::with_capacity(all.len());
     let mut skip_of: Vec<Option<&'static str>> = Vec::with_capacity(all.len());
@@ -525,7 +528,12 @@ pub fn resolve_run(conn: &rusqlite::Connection, anchor: &AnchorIndex, run_id: &s
             }
         }
         if let (Some(o), Some(sk)) = (&own, e.stream_key.as_deref()) {
-            votes.entry(sk.to_string()).or_default().push((o.channel_id.clone(), vote_weight(&e.priority, o.kind), o.kind));
+            // one source, one vote per channel: a list that repeats the same stream under the same
+            // channel does not get more say than a list that lists it once
+            let w = vote_weight(&e.priority, o.kind);
+            let slot = votes.entry(sk.to_string()).or_default().entry((e.source_id.clone(), o.channel_id.clone())).or_insert((0.0, o.kind));
+            if w > slot.0 { *slot = (w, o.kind); }
+            entry_votes.entry(sk.to_string()).or_default().push((o.channel_id.clone(), w, o.kind));
         }
         own_of.push(own);
         conflict_of.push(conflict);
@@ -550,11 +558,18 @@ pub fn resolve_run(conn: &rusqlite::Connection, anchor: &AnchorIndex, run_id: &s
     let mut verdict_of: HashMap<String, Option<(String, bool)>> = HashMap::new();
     let mut streams: Vec<MappingRow> = Vec::new();
     for sk in &touched {
-        let v = votes.get(sk).map(|v| v.as_slice()).unwrap_or(&[]);
-        let flat: Vec<(String, f64)> = v.iter().map(|(c, w, _)| (c.clone(), *w)).collect();
-        let verdict = adjudicate(&flat);
+        let empty = HashMap::new();
+        let v = votes.get(sk).unwrap_or(&empty);
+        let flat: Vec<(String, f64)> = v.iter().map(|((_, c), (w, _))| (c.clone(), *w)).collect();
+        let entries = entry_votes.get(sk).map(|v| v.as_slice()).unwrap_or(&[]);
+        // one source, one vote decides; when that does not settle the stream (two sources tie), the
+        // entries themselves vote, where a label a list repeats still counts
+        let verdict = adjudicate(&flat).or_else(|| {
+            let by_entry: Vec<(String, f64)> = entries.iter().map(|(c, w, _)| (c.clone(), *w)).collect();
+            adjudicate(&by_entry)
+        });
         if let Some((c, _)) = &verdict {
-            let best = v.iter().filter(|(ch, _, _)| ch == c).max_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
+            let best = entries.iter().filter(|(ch, _, _)| ch == c).max_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
             if let Some((_, _, kind)) = best {
                 let media_type = anchor.by_id(c).map(|ch| ch.media_type.clone()).unwrap_or_default();
                 streams.push(MappingRow { stream_key: sk.clone(), channel_id: c.clone(), media_type, evidence: evidence_label(*kind).to_string(), score: evidence_score(*kind) });
