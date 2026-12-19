@@ -43,7 +43,7 @@
 |---|---|---|---|
 | 1 | `tvg-id` 归一化后与锚点 `id` 一致 | `id-equal` | ✅ |
 | 2 | 归一化名称与 `name` 完全一致 | `name` | ✅ |
-| 3 | 命中别名表（1,736 条） | `alias` | ✅ |
+| 3 | 命中别名表（2,724 条） | `alias` | ✅ |
 | 4 | 去掉一个**已知**前缀后一致（见下） | `name-norm` | ✅ |
 | 5 | 一方包含另一方 | `contain` | ❌ 人工 |
 | 6 | 编辑距离 / 拼音相似 | `fuzzy` | ❌ 人工 |
@@ -75,7 +75,7 @@
 若候选不唯一 → 用频率消歧；仍不唯一 → 人工队列
 ```
 
-频率是广播线独有的强校验（锚点 2,508 条 / 943 个频道），也是五类源里唯一能做到「准确定位到市」的手段。
+频率是广播线独有的强校验（锚点 3,050 条 / 1,308 个频道），也是五类源里唯一能做到「准确定位到市」的手段。
 
 ## 6. 输出与落库
 
@@ -154,4 +154,10 @@ iptv-public-a	iptv	某某影视	2025-01-01	12
 | URL 证据 | `url_token` 表 + `candidates::url_channel` | 人工复核过的 token 整词匹配主机与路径，命中且与显示名不一致时以 `evidence='url'` 覆盖 |
 | 未匹配分类 | `unmatched.category` + `name_audit` | 审计分类（gap / map-existing / noise / out-of-scope / ambiguous / generic）；`map --reset-unmatched` 之后跑 `apply_audit_classification.py --reapply` 贴回 |
 
-锚点数据同步修了一处：CCTV-5+ 上的 `CCTV5` / `中央5套` / `央视5套`，以及 CCTV-4 欧洲 / 美洲版上的 `CCTV4` / `中央4套` / `央视4套`（与主频道撞键）。上游 cnrtinfos 修好后应重新导入。
+锚点数据同步修了一处：CCTV-5+ 上的 `CCTV5` / `中央5套` / `央视5套`，以及 CCTV-4 欧洲 / 美洲版上的 `CCTV4` / `中央4套` / `央视4套`（与主频道撞键）。上游 cnrtinfos 修好后应重新导入。2026-12-16 的这组本地修订记在 `config/anchor/source.json` 的 `localPatches`。
+
+## 11. 2026-12-19 全量核验改绑
+
+2026-12-19 对已映射电视源做了全量实播 + 台标复核，对广播源做了全量音频实测与听审。电视确认错配并改绑 18 条：`stream_channel` 改 `channel_id`，`evidence='manual-rebind-ai'`、`score=1.0`、`mapped_at=核验时间`（三批 14:32 / 16:27 / 22:02 +08:00）。广播没有达到「来源信息 + 音频台呼/频率互证」门槛的改绑，`state.db` 未改。
+
+改绑后已映射电视流仍是 8,048 条，涉及频道 675 → 681；全表 `stream_channel` 9,385 条、1,434 个频道。核验口径、结果与未落库事项见 [verification-20261219.md](verification-20261219.md)。

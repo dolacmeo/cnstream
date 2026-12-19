@@ -88,6 +88,7 @@ docs/          说明文档
 - [数据结构](docs/data-model.md)
 - [项目规则](docs/rules.md) 与 [合规与姿态](docs/compliance.md)
 - [五类源](docs/source-types.md) · [流水线](docs/pipeline.md) · [探测与评分](docs/probing.md) · [频道映射](docs/mapping.md)
+- [广播电视源全量核验（2026-12-19）](docs/verification-20261219.md)
 - [嵌入消费约定](docs/embedding.md)（`state.db` 只读 / 兼容承诺）· [库与版本](docs/library.md)（`cnstream-core`）· [脚本契约](docs/scripts.md) · [登录态边界](docs/login-state.md) · [OpenAPI](docs/openapi.json)
 - [引用与致谢](docs/REFERENCES.md)
 - [待办](TODO.md)

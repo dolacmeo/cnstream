@@ -63,7 +63,7 @@ python scripts/scan_redlines.py            # 发布前红线扫描（公开产�
 ```bash
 # 1) 下载 cnrtinfos-<版本>.zip 与 SHA256SUMS.txt 放进 vendor/（见 vendor/README.md）
 # 2) 导入并校验 sha256（写 config/anchor/ 两个文件）
-python scripts/import_cnrtinfos.py --zip vendor/cnrtinfos-20261206.zip
+python scripts/import_cnrtinfos.py --zip vendor/cnrtinfos-20261207.zip
 # 3) 热加载，不必重启容器
 curl -X POST -H "X-CNStream-Admin: $(cat data/admin.token)" http://127.0.0.1:8931/api/v1/admin/reload
 # 4) 校验（提交前 / CI）
@@ -73,9 +73,11 @@ python scripts/import_cnrtinfos.py --check
 `config/` 是只读挂载，导入在宿主机完成；服务端只在 `/api/v1/admin/reload` 时重读锚点。
 开发机没有 Release 包时，可直接指向 cnrtinfos 仓库：`python scripts/import_cnrtinfos.py --from-dist ../CNRTINFOS/dist`。
 
+锚点如因映射需要做了本地修订（2026-12-16 删去 3 个与主频道撞键的别名），修订内容记在 `config/anchor/source.json` 的 `localPatches`，并重算 `anchorSha256` / `anchorBytes`。重新导入上游后要按记录重贴，`python scripts/import_cnrtinfos.py --check` 同时校验哈希。
+
 ### 台标（tvg-logo）
 
-导入脚本同时把包里的 `images/channels/x256/*.png`（1,601 张，约 56 MB）落到 `data/logos/x256/`，
+导入脚本同时把包里的 `images/channels/x256/*.png`（1,773 张，约 56 MB）落到 `data/logos/x256/`，
 服务端以 `GET /logos/x256/<台号>.png` 直接托管，**不依赖任何 CDN**。节目单里只有**文件确实存在**的
 频道才写 `tvg-logo`，缺图的频道不写这个属性（播放器自己显示占位），避免出现坏图。
 

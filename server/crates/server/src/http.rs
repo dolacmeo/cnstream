@@ -19,7 +19,7 @@ pub const CONFIG_VERSION_HEADER: &str = "x-cnstream-config";
 /// OpenAPI document.
 #[derive(OpenApi)]
 #[openapi(
-    info(title = "CNStream Server", version = "0.1.2", description = "Local media server: REST API, MCP at /mcp, media forwarding at /p/."),
+    info(title = "CNStream Server", version = "0.2.0", description = "Local media server: REST API, MCP at /mcp, media forwarding at /p/."),
     paths(
         health, status, admin_reload, admin_probe,
         crate::playlist::handle, crate::play::handle, crate::forward::handle, crate::logos::handle,

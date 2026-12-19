@@ -114,11 +114,12 @@ GROUP BY 1 ORDER BY 2 DESC;
 ## 7. 版本与迁移
 
 - 数据库版本写在 `meta.schema_version`（当前 `cnstream/db/v1`）；词表版本在 `catalog/taxonomy.yaml: version`。
-- **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier, entry.stream_key`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
+- **v1 内的加法契约**：只新增表、只新增列；不改名、不删列、不改既有列的语义与 CHECK 取值集合。每批加法在 `meta.schema_extensions` 记一条（当前：`probe, probe_history, source.tier, source.request_profile, entry.stream_key`；`unmatched.category` / `suggested_channel_id` / `suggested_name` / `audit_note`、`name_audit`、`v_unmatched_classified`、`url_token`）。下游按此承诺锁版本消费，细则见 [embedding.md](embedding.md)。
 - `entry.stream_key`（2026-12-08）：存该条目的归一化地址键，与 `stream.stream_key` 同算法。此前节目单与候选流用 `stream.url_example = entry.url_raw` 关联，同一路流在不同清单里带不同 token 时除了一条其余全被漏掉。旧库由 `ensure_schema` 回填（只回填 stream 表里确实存在的键），无需重新采集。
 - `unmatched.category` / `suggested_channel_id` / `suggested_name` / `audit_note` + `name_audit` + `v_unmatched_classified`（2026-12-16）：把 2026-12-16 直播源匹配审计的未匹配名称分类写进库。`name_audit` 按 `name_norm` 记一次，是分类的持久载体；`unmatched` 上的四列是回填副本，`map --reset-unmatched` 之后跑 `python scripts/apply_audit_classification.py --reapply` 贴回。分类来源见 `C:\.AgentWorkspace\docs\reports\20261216-cnstream-直播源匹配审计报告.md` §3。
 - `stream.tags` 新增 `host/ipv6`（2026-12-16）：2,239 条 IPv6 字面量流；`python scripts/tag_host_family.py`（幂等，只增标签）。
 - `url_token`（2026-12-16）：URL 证据 token 表，161 条经双复核的 token 见 `data/url-tokens.vetted.tsv`；`python scripts/apply_url_tokens.py --tsv data/url-tokens.vetted.tsv`（幂等）。
+- `stream_channel.evidence`（2026-12-19）：18 条电视改绑是人工复核改绑，evidence 记 `manual-rebind-ai`、score=1.0；自动匹配标签 `id-equal` / `name` / `alias` / `name-norm` / `place-genre` / `url` 语义不变。详见 [verification-20261219.md](verification-20261219.md)。
 - `forward.probe_ports`（2026-12-16）：探测专用端口列表（留空 = 与 `ports` 相同）；播放仍走 `/p/`，节目单按 `/p/` 端口过滤（`candidates::port_allowed`）。
 - 加字段：允许，`meta` 记一条；改枚举/删字段/改列名：必须升 v2 并写迁移脚本 `data/migrations/v1_to_v2.sql`。
 - 既有库的补列迁移：`python scripts/migrate_v1_extensions.py`（幂等；只增列、只增表，结束后 `wal_checkpoint(TRUNCATE)`）；`cnstream-server collect` / `probe` / `map` 在打开库时也会补齐 `COLUMN_ADDITIONS` 里的列。

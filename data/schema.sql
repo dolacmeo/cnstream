@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS stream_channel (
   stream_key TEXT NOT NULL,
   channel_id TEXT NOT NULL,              -- cnrtinfos id
   media_type TEXT NOT NULL CHECK (media_type IN ('tv','radio')),
-  evidence   TEXT NOT NULL,              -- id-equal / name / alias / name-norm / contain / fuzzy
+  evidence   TEXT NOT NULL,              -- id-equal / name / alias / name-norm / place-genre / url / manual-rebind-ai
   score      REAL NOT NULL CHECK (score >= 0 AND score <= 1),
   mapped_at  TEXT NOT NULL,
   PRIMARY KEY (stream_key, channel_id)

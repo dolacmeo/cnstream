@@ -1,25 +1,48 @@
 {
   "schema": "cnstream/anchor-source/v1",
   "importer": "scripts/import_cnrtinfos.py",
-  "origin": "release-zip",
-  "package": "cnrtinfos-20261206.zip",
-  "packageSha256": "36e3a12defa46fb49573b592e2fcde05644c06cedeb5f0962855719e03629235",
+  "origin": "dist",
+  "package": "cnrtinfos.json",
+  "packageSha256": "3bba1248a4a15dfc3d5c79be52c6f9037ddeaab78234c67e7a6a4a66169569bd",
   "anchor": "cnrtinfos.json",
-  "anchorSha256": "cf020ed9100611a304abd4f9863923053b379ba10926f3b4de0da3d7ccf5d335",
-  "anchorBytes": 2212385,
+  "anchorSha256": "f7f847db0bf017cba3ce497382c1dc1b464e85e8c73f7e42050dce0b27044611",
+  "anchorBytes": 4143404,
   "upstreamSchema": "cnrtinfos/v1",
-  "version": "20261206",
-  "generatedAt": "2026-12-06",
+  "version": "20261207",
+  "generatedAt": "2026-12-07",
   "channels": {
-    "total": 2124,
-    "tv": 1114,
-    "radio": 1010
+    "total": 4433,
+    "tv": 2662,
+    "radio": 1771
   },
-  "frequencies": 2508,
-  "aliases": 1736,
-  "importedAt": "2026-12-06T23:57:29+08:00",
+  "frequencies": 3050,
+  "aliases": 2724,
+  "importedAt": "2026-12-15T20:36:18+08:00",
   "logos": {
     "dir": "data/logos/x256",
-    "files": 1601
-  }
+    "files": 1773
+  },
+  "localPatches": [
+    {
+      "at": "2026-12-16",
+      "reason": "删去与主频道撞键的别名；同 docs/mapping.md 2026-12-16 变更。重导上游后需按本记录重贴。",
+      "removedAliases": {
+        "cctv5plus.cn": [
+          "CCTV5",
+          "中央5套",
+          "央视5套"
+        ],
+        "cctv4europe.cn": [
+          "CCTV4",
+          "中央4套",
+          "央视4套"
+        ],
+        "cctv4america.cn": [
+          "CCTV4",
+          "中央4套",
+          "央视4套"
+        ]
+      }
+    }
+  ]
 }

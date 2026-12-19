@@ -1,6 +1,6 @@
 # CNStream MCP 使用说明
 
-> 适用版本：v0.1.2
+> 适用版本：v0.2.0
 
 服务端内置一个 MCP（Model Context Protocol）服务，传输层为 Streamable HTTP，路径 `/mcp`。工具与 REST 接口共用同一套逻辑，返回 JSON 文本。
 
@@ -27,7 +27,7 @@
 返回示例：
 
 ```json
-{ "version": "0.1.1", "configVersion": "0fba59672717", "configLoadedAt": "2025-01-01T12:28:03+08:00",
+{ "version": "0.2.0", "configVersion": "0fba59672717", "configLoadedAt": "2025-01-01T12:28:03+08:00",
   "sourcesByType": { "iptv": 59, "radio": 4, "vod": 272, "live": 13, "music": 8 }, "scripts": [], "lastError": null }
 ```
 

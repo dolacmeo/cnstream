@@ -18,7 +18,7 @@ async fn body_text(res: axum::response::Response) -> String {
 fn state_with_forward(cfg: &std::path::Path, allow_domains: &str, upstream_port: u16) -> Arc<cnstream_server::AppState> {
     std::fs::create_dir_all(cfg.join("rules.d")).unwrap();
     std::fs::create_dir_all(cfg.join("sources.d")).unwrap();
-    std::fs::write(cfg.join("rules.d/60-forward.yaml"), format!("kind: forward\nallow_domains: [{allow_domains}]\nports: [80, 443, {upstream_port}]\nallow_private_hosts: [\"127.0.0.1\"]\n")).unwrap();
+    std::fs::write(cfg.join("rules.d/60-forward.yaml"), format!("kind: forward\nallow_domains: [{allow_domains}]\nports: [80, 443, {upstream_port}]\nallow_private_hosts: [\"127.0.0.1\", \"localhost\"]\n")).unwrap();
     std::fs::write(cfg.join("sources.d/20-radio.yaml"), SOURCE).unwrap();
     let config = cnstream_server::cli::build_config(cfg).unwrap();
     let proxy = cnstream_server::build_proxy(&config.get().rules.forward, &config.get().sources).unwrap();
@@ -218,16 +218,17 @@ async fn playlist_is_ordered_by_anchor_and_shows_frequencies() {
     for (sid, typ, kind) in [("src-radio", "radio", "m3u"), ("src-tv", "iptv", "m3u")] {
         conn.execute("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,enabled,added_at) VALUES(?,?,?,?,?,?,?,?,1,?)", rusqlite::params![sid, sid, "https://example.invalid/x", typ, kind, "community", "p3", "unknown", now]).unwrap();
     }
-    let rows = [("src-radio", 0, "中国之声 FM", "http://a.example/r1.mp3", None), ("src-radio", 1, "某地\"小台", "http://a.example/r2.mp3", Some("地方")), ("src-tv", 0, "CCTV-5", "http://a.example/t1.m3u8", None), ("src-tv", 1, "CCTV-5", &format!("http://127.0.0.1:{port}/live/index.m3u8"), None), ("src-tv", 2, "\"like Gecko) Chrome/144", "http://a.example/t2.m3u8", Some("junk"))];
+    let rows = [("src-radio", 0, "中国之声 FM", "http://a.example/r1.mp3", None), ("src-radio", 1, "某地\"小台", "http://a.example/r2.mp3", Some("地方")), ("src-tv", 0, "CCTV-5", "http://a.example/t1.m3u8", None), ("src-tv", 1, "CCTV-5", &format!("http://localhost:{port}/live/index.m3u8"), None), ("src-tv", 2, "\"like Gecko) Chrome/144", "http://a.example/t2.m3u8", Some("junk"))];
     for (sid, seq, name, url, group) in rows {
         let eid = format!("e{seq}{sid}");
-        // stream_key links the entry to its stream row (playlist / candidate queries join on it)
-        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,?,?,?)", rusqlite::params![eid, "r1", sid, seq, name, url, group, format!("s{seq}{sid}"), now]).unwrap();
+        // resolve_run 要求 entry.stream_key 与 urlnorm 的 key 一致（playlist / candidate queries join on it）
+        let norm = cnstream_core::urlnorm::norm_url(url).unwrap_or_else(|e| panic!("norm_url {url}: {e:?}"));
+        let sk = norm.key.clone();
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,?,?,?)", rusqlite::params![eid, "r1", sid, seq, name, url, group, sk, now]).unwrap();
         let parsed = url::Url::parse(url).unwrap();
         let host = parsed.host_str().unwrap_or_default().trim_matches('[').trim_matches(']').to_string();
-        // norm_url rejects loopback addresses by design, so the stream row is built by hand here
-        conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![format!("s{seq}{sid}"), url, url, "http", host, host, parsed.path(), if sid == "src-tv" { "iptv" } else { "radio" }, now, now, 4]).unwrap();
-        conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![format!("s{seq}{sid}"), sid, now, now]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![sk, norm.url_norm, url, "http", host, host, parsed.path(), if sid == "src-tv" { "iptv" } else { "radio" }, now, now, 4]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![sk, sid, now, now]).unwrap();
     }
     drop(conn);
     let app = cnstream_server::http::build_router(st);
@@ -296,12 +297,14 @@ async fn playlist_lists_only_channels_that_play_can_serve() {
     let now = chrono::Utc::now().to_rfc3339();
     conn.execute("INSERT INTO run(run_id,started_at,stats) VALUES('r1',?,'{}')", [&now]).unwrap();
     conn.execute("INSERT INTO source(source_id,name,url,type,kind,origin,priority,license,enabled,added_at) VALUES('src-tv','src-tv','https://example.invalid/x','iptv','m3u','community','p3','unknown',1,?)", [&now]).unwrap();
-    for (seq, name, key, with_stream) in [(0u32, "CCTV-1", "k1", true), (1, "CCTV-8", "k2", false)] {
-        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, format!("http://a.example/{key}.m3u8"), key, now]).unwrap();
+    for (seq, name, slug, with_stream) in [(0u32, "CCTV-1", "k1", true), (1, "CCTV-8", "k2", false)] {
+        let url = format!("http://a.example/{slug}.m3u8");
+        let norm = cnstream_core::urlnorm::norm_url(&url).unwrap_or_else(|e| panic!("norm_url {url}: {e:?}"));
+        let sk = norm.key.clone();
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, sk, now]).unwrap();
         if with_stream {
-            let url = format!("http://a.example/{key}.m3u8");
-            conn.execute("INSERT INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![key, url, url, "http", "a.example", "a.example", format!("/{key}.m3u8"), "iptv", now, now, 4]).unwrap();
-            conn.execute("INSERT INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![key, "src-tv", now, now]).unwrap();
+            conn.execute("INSERT INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![sk, norm.url_norm, url, "http", "a.example", "a.example", format!("/{slug}.m3u8"), "iptv", now, now, 4]).unwrap();
+            conn.execute("INSERT INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![sk, "src-tv", now, now]).unwrap();
         }
     }
     drop(conn);
@@ -372,9 +375,11 @@ async fn playlist_writes_tvg_logo_only_for_existing_files() {
     // distinct non-loopback URLs: norm_url drops private hosts, and identical URLs collapse to one stream key
     for (seq, name) in [(0, "CCTV-5"), (1, "CCTV-1")] {
         let url = format!("http://a.example/ch{seq}.m3u8");
-        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, format!("s{seq}"), now]).unwrap();
-        conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![format!("s{seq}"), url, url, "http", "127.0.0.1", "127.0.0.1", format!("/live/ch{seq}.m3u8"), "iptv", now, now, 4]).unwrap();
-        conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![format!("s{seq}"), "src-tv", now, now]).unwrap();
+        let norm = cnstream_core::urlnorm::norm_url(&url).unwrap_or_else(|e| panic!("norm_url {url}: {e:?}"));
+        let sk = norm.key.clone();
+        conn.execute("INSERT INTO entry(entry_id,run_id,source_id,seq,name,url_raw,group_declared,stream_key,created_at) VALUES(?,?,?,?,?,?,NULL,?,?)", rusqlite::params![format!("e{seq}"), "r1", "src-tv", seq, name, url, sk, now]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream(stream_key,url_norm,url_example,scheme,host,domain,path,type,first_seen,last_seen,origin_rank) VALUES(?,?,?,?,?,?,?,?,?,?,?)", rusqlite::params![sk, norm.url_norm, url, "http", "a.example", "a.example", format!("/ch{seq}.m3u8"), "iptv", now, now, 4]).unwrap();
+        conn.execute("INSERT OR IGNORE INTO stream_source(stream_key,source_id,first_seen,last_seen) VALUES(?,?,?,?)", rusqlite::params![sk, "src-tv", now, now]).unwrap();
     }
     drop(conn);
     let app = cnstream_server::http::build_router(st.clone());

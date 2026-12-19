@@ -149,7 +149,7 @@ pub struct LyricsQuery { pub name: String, #[serde(default)] pub artists: Option
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 pub struct CoverQuery { pub album: String, #[serde(default)] pub artist: Option<String> }
 
-#[tool_handler(name = "cnstream", version = "0.1.2", instructions = "CNStream local media server. Tools mirror the REST API and return JSON plus proxy URLs; media itself is served over HTTP.")]
+#[tool_handler(name = "cnstream", version = "0.2.0", instructions = "CNStream local media server. Tools mirror the REST API and return JSON plus proxy URLs; media itself is served over HTTP.")]
 impl ServerHandler for CnstreamMcp {}
 
 /// Build the Streamable HTTP service mounted at /mcp.

@@ -1,6 +1,6 @@
 # CNStream Server 接口文档
 
-> 适用版本：v0.1.2
+> 适用版本：v0.2.0
 > 机器可读版本：运行中的服务 `GET /openapi.json`，渲染页 `GET /docs`。本文解释概念与约定。
 
 ## 1. 基本约定
@@ -43,7 +43,7 @@
 
 ```bash
 curl -s http://127.0.0.1:8931/api/v1/health
-# {"ok":true,"version":"0.1.0","config_version":"0fba59672717"}
+# {"ok":true,"version":"0.2.0","config_version":"0fba59672717"}
 ```
 
 ### GET /api/v1/status
@@ -52,7 +52,7 @@ curl -s http://127.0.0.1:8931/api/v1/health
 
 ```json
 {
-  "ok": true, "version": "0.1.0", "config_version": "0fba59672717",
+  "ok": true, "version": "0.2.0", "config_version": "0fba59672717",
   "config_loaded_at": "2025-01-01T12:28:03+08:00", "uptime_seconds": 42,
   "sources_by_type": { "iptv": 59, "radio": 4, "vod": 272, "live": 13, "music": 8 },
   "scripts": [],

@@ -205,7 +205,9 @@ pub fn grouped_candidates_with(conn: &rusqlite::Connection, anchor: &AnchorIndex
             (Some(_), Some(n)) => n.clone(),
             _ => format!("z{}", name_key(&m.name)),
         };
-        let (url_norm, official, probe_ok, quality) = meta.get(&m.stream_key).cloned().unwrap_or_else(|| (m.url_norm.clone(), false, None, 0));
+        // F7: playlist and /play must only offer channels whose stream row exists. resolve_run reads
+        // entries directly, so an orphan entry (no stream row) must not become a listed candidate.
+        let Some((url_norm, official, probe_ok, quality)) = meta.get(&m.stream_key).cloned() else { continue };
         if let Some(ports) = forward_ports { if !port_allowed(&url_norm, ports) { continue; } }
         let ip_host = url::Url::parse(&url_norm).ok().and_then(|u| u.host_str().map(|h| h.trim_matches('[').trim_matches(']').parse::<std::net::IpAddr>().is_ok())).unwrap_or(false);
         let cand = Cand { key: m.stream_key.clone(), url_norm, priority: m.priority, official, ip_host, probe_ok, quality, name: m.name, tvg_match: m.evidence == Some("id-equal"), sources: sources_of.get(&m.stream_key).copied().unwrap_or(1) };
