@@ -3,21 +3,21 @@
   "importer": "scripts/import_cnrtinfos.py",
   "origin": "dist",
   "package": "cnrtinfos.json",
-  "packageSha256": "3bba1248a4a15dfc3d5c79be52c6f9037ddeaab78234c67e7a6a4a66169569bd",
+  "packageSha256": "441a62a90d9144de6435580f1befdb8f3140bbbb268bcebd7aa6c137efdd886f",
   "anchor": "cnrtinfos.json",
-  "anchorSha256": "f7f847db0bf017cba3ce497382c1dc1b464e85e8c73f7e42050dce0b27044611",
-  "anchorBytes": 4143404,
+  "anchorSha256": "c9aa9e282770807a7df83a3db7b388004acc4414b664fa06b75d6a42f03ca910",
+  "anchorBytes": 4128323,
   "upstreamSchema": "cnrtinfos/v1",
   "version": "20261207",
   "generatedAt": "2026-12-07",
   "channels": {
-    "total": 4433,
-    "tv": 2662,
-    "radio": 1771
+    "total": 4418,
+    "tv": 2659,
+    "radio": 1759
   },
-  "frequencies": 3050,
-  "aliases": 2724,
-  "importedAt": "2026-12-15T20:36:18+08:00",
+  "frequencies": 3021,
+  "aliases": 2745,
+  "importedAt": "2026-12-21T20:16:25+08:00",
   "logos": {
     "dir": "data/logos/x256",
     "files": 1773
