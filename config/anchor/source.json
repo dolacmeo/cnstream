@@ -5,14 +5,14 @@
   "package": "cnrtinfos.json",
   "packageSha256": "441a62a90d9144de6435580f1befdb8f3140bbbb268bcebd7aa6c137efdd886f",
   "anchor": "cnrtinfos.json",
-  "anchorSha256": "c9aa9e282770807a7df83a3db7b388004acc4414b664fa06b75d6a42f03ca910",
-  "anchorBytes": 4128323,
+  "anchorSha256": "16d0ceb7ad821719d0ad81a3f0facbcf8d0d13a1544107f46c8e768a6114932b",
+  "anchorBytes": 4127604,
   "upstreamSchema": "cnrtinfos/v1",
   "version": "20261207",
   "generatedAt": "2026-12-07",
   "channels": {
-    "total": 4418,
-    "tv": 2659,
+    "total": 4417,
+    "tv": 2658,
     "radio": 1759
   },
   "frequencies": 3021,
@@ -41,6 +41,39 @@
           "CCTV4",
           "中央4套",
           "央视4套"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-22",
+      "reason": "台标核验确认的屏上台标名；重导上游后需按本记录重贴，上游应同步写入 data/channels/aliases.curated.tsv",
+      "addedAliases": {
+        "yhzhpd.cn": [
+          "YMG 新闻频道"
+        ],
+        "yhwlpd.cn": [
+          "YMG 未来频道"
+        ],
+        "cczhpd.cn": [
+          "CRT综合频道"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-22",
+      "reason": "与 3300000020 余杭未来E频道为同一频道（官方名未来E频道，屏上台标 YMG 未来频道，同一执照 1211001；3300000011 来自社区清单名且无流映射），并入 3300000020，其名称转为别名；重导上游后需按本记录重贴",
+      "removedChannels": [
+        {
+          "id": "zjyhwlpd.cn",
+          "number": "3300000011",
+          "name": "浙江余杭未来频道",
+          "mergedInto": "yhwlpd.cn"
+        }
+      ],
+      "addedAliases": {
+        "yhwlpd.cn": [
+          "余杭未来频道",
+          "浙江余杭未来频道"
         ]
       }
     }

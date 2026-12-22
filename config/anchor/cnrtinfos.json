@@ -118,8 +118,8 @@
     }
   ],
   "stats": {
-    "channels": 4418,
-    "tv": 2659,
+    "channels": 4417,
+    "tv": 2658,
     "radio": 1759,
     "logos": 1773
   },
@@ -34772,7 +34772,9 @@
       "id": "cczhpd.cn",
       "number": "2201000001",
       "name": "长春综合频道",
-      "aliases": [],
+      "aliases": [
+        "CRT综合频道"
+      ],
       "mediaType": "tv",
       "category": "general",
       "level": "city",
@@ -54371,40 +54373,6 @@
       }
     },
     {
-      "id": "zjyhwlpd.cn",
-      "number": "3300000011",
-      "name": "浙江余杭未来频道",
-      "aliases": [
-        "余杭未来频道"
-      ],
-      "mediaType": "tv",
-      "category": "other",
-      "level": "province",
-      "status": "active",
-      "region": {
-        "province": "浙江",
-        "gb": "330000"
-      },
-      "license": null,
-      "quality": null,
-      "frequencies": [],
-      "languages": [
-        "zh-CN"
-      ],
-      "refs": {
-        "nrta": "2026-11",
-        "nrtaLevel": "省",
-        "nrtaLicense": "1211001",
-        "institution": "浙江人民广播电台",
-        "evidenceTier": "B",
-        "sourceLists": 1,
-        "sourceName": "余杭未来频道",
-        "logoCandidate": "http://tv.haoqu99.com/e/data/images/notemp.gif",
-        "evidenceBasis": "仅机构在册",
-        "aliasSource": "curated"
-      }
-    },
-    {
       "id": "zjysylpd.cn",
       "number": "3300000012",
       "name": "浙江影视娱乐频道",
@@ -54668,7 +54636,11 @@
       "id": "yhwlpd.cn",
       "number": "3300000020",
       "name": "余杭未来E频道",
-      "aliases": [],
+      "aliases": [
+        "YMG 未来频道",
+        "余杭未来频道",
+        "浙江余杭未来频道"
+      ],
       "mediaType": "tv",
       "category": "other",
       "level": "province",
@@ -56602,7 +56574,9 @@
       "id": "yhzhpd.cn",
       "number": "3301100002",
       "name": "余杭综合频道",
-      "aliases": [],
+      "aliases": [
+        "YMG 新闻频道"
+      ],
       "mediaType": "tv",
       "category": "general",
       "level": "county",
