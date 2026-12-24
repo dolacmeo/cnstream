@@ -18,6 +18,8 @@
 
     # 开发时直接用 cnrtinfos 仓库的 dist/（等价于同一个文件，跳过打解压）
     python scripts/import_cnrtinfos.py --from-dist ../CNRTINFOS/dist
+    # 上游 generatedAt 不随 Release 变化时，用 --version 记 Release 标签
+    python scripts/import_cnrtinfos.py --from-dist ../CNRTINFOS/dist --version 20261223
 
     # 只校验现有锚点与 source.json 是否一致（CI / 提交前）
     python scripts/import_cnrtinfos.py --check
@@ -257,6 +259,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="只校验现有锚点，不改文件")
     ap.add_argument("--dry-run", action="store_true", help="只报告，不落盘")
     ap.add_argument("--force", action="store_true", help="允许频道数下降超过 10%%（默认拒绝）")
+    ap.add_argument("--version", help="记入 source.json 的版本号；默认取锚点里的 generatedAt。"
+                    "上游不随 Release 改 generatedAt 时填 Release 标签（如 20261223）")
     args = ap.parse_args()
 
     if args.check:
@@ -301,7 +305,7 @@ def main() -> int:
     # 换机克隆后 python scripts/import_cnrtinfos.py --check 才不会误报「被手改过」。
     raw = raw.replace(b"\r\n", b"\n")
     anchor_hash = sha256_bytes(raw)
-    version = str(doc.get("generatedAt", "")).replace("-", "") or "unknown"
+    version = args.version or str(doc.get("generatedAt", "")).replace("-", "") or "unknown"
     meta = {
         "schema": SOURCE_SCHEMA,
         "importer": "scripts/import_cnrtinfos.py",

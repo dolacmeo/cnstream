@@ -66,7 +66,7 @@ python scripts/vod_healthcheck.py [--limit 60] [--workers 5] [--timeout 8] [--in
 
 | 脚本 | 作用 | 参数 / 退出码 | 幂等 |
 |---|---|---|---|
-| `import_cnrtinfos.py` | 从 `vendor/cnrtinfos-<版本>.zip` 导入锚点并写 `config/anchor/` | `--zip`；`0`/`1` | 是（覆盖同一版本） |
+| `import_cnrtinfos.py` | 从 `vendor/cnrtinfos-<版本>.zip`（或 `--from-dist` 指向 cnrtinfos 仓库的 `dist/`）导入锚点，写 `config/anchor/` 与 `data/logos/x256/` | `--zip` / `--from-dist` / `--version` / `--check` / `--dry-run`；`0`/`1` | 是（覆盖同一版本） |
 | `export_sources_d.py` | 从 `state.db`（或 `--from-catalog` 用 `catalog/sources.yaml`）导出 `config/sources.d/*.yaml` | 无参数；`0` | 是（整体重写） |
 | `register_live_sources.py` / `register_music_sources.py` | 把 `catalog/*-platforms.yaml` 登记进 `source` 表（type=live/music） | 无参数；`0` | 是 |
 | `apply_live_verify.py` | 把 `catalog/live-verify.json` 合并进 `catalog/live-platforms.yaml`：`supported`/`implemented`（代码已实现 10 个）、`verified_resolve`（实测可解析 7 个）、`last_verified_at`、`status` | `--verify`；`0`/`1` | 是 |

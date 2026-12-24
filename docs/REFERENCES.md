@@ -11,7 +11,7 @@
 | [fanmingming/live](https://github.com/fanmingming/live)（29k★） | GPL-3.0 | 电视清单 `tv/m3u/itv.m3u` | `catalog/sources.yaml` → `community-fanmingming-itv` |
 | [radio-browser](https://www.radio-browser.info/) API | public-domain | 中国电台目录 | `catalog/sources.yaml` → `community-radio-browser-cn` |
 | [YanG-1989/m3u](https://github.com/YanG-1989/m3u)（11.5k★） | 未声明 | 咪咕轮播 42 路的频道清单（经 bowin6699/migu-live 转存） | `catalog/migu-channels.json` 的频道名与 Contentid |
-| [cnrtinfos](https://github.com/dolacmeo/cnrtinfos)（本项目配套，版本 20261207） | MIT | 频道锚点：台号、id、名称、别名、广播频率、归一化规则 | Release 包 `vendor/cnrtinfos-<版本>.zip` 或 cnrtinfos 仓库的 `dist/` → `scripts/import_cnrtinfos.py` → `config/anchor/cnrtinfos.json`（版本与 sha256 记在 `config/anchor/source.json`）；服务端 `anchor.rs` 与 `scripts/_cnmatch.py` 共用同一份 |
+| [cnrtinfos](https://github.com/dolacmeo/cnrtinfos)（本项目配套，版本 20261225） | MIT | 频道锚点：台号、id、名称、别名、广播频率、归一化规则 | Release 包 `vendor/cnrtinfos-<版本>.zip` 或 cnrtinfos 仓库的 `dist/` → `scripts/import_cnrtinfos.py` → `config/anchor/cnrtinfos.json`（版本与 sha256 记在 `config/anchor/source.json`）；服务端 `anchor.rs` 与 `scripts/_cnmatch.py` 共用同一份 |
 
 ## 2. 直播平台算法与接口
 

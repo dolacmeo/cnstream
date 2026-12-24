@@ -15,7 +15,7 @@ cnstream 的频道锚点（台号 / id / 名称 / 别名 / 频率）来自
 | `SHA256SUMS.txt` | 两个 zip 的 sha256，导入时自动校验 | ✅ 可以入库 |
 
 导入会写三处：`config/anchor/cnrtinfos.json`（锚点）、`config/anchor/source.json`（台账）、
-`data/logos/x256/*.png`（1,601 张台标，供 `/logos/x256/<台号>.png` 静态托管，不入库）。
+`data/logos/x256/*.png`（2,083 张台标，供 `/logos/x256/<台号>.png` 静态托管，不入库）。
 
 ```bash
 # 1) 从 Releases 下载 cnrtinfos-<版本>.zip 与 SHA256SUMS.txt 放到本目录

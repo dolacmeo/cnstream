@@ -3,24 +3,24 @@
   "importer": "scripts/import_cnrtinfos.py",
   "origin": "dist",
   "package": "cnrtinfos.json",
-  "packageSha256": "441a62a90d9144de6435580f1befdb8f3140bbbb268bcebd7aa6c137efdd886f",
+  "packageSha256": "9a65d2300f109c84d1087acc6b2cd91f2e02489fd806cf7fdb89aceb7be185f6",
   "anchor": "cnrtinfos.json",
-  "anchorSha256": "16d0ceb7ad821719d0ad81a3f0facbcf8d0d13a1544107f46c8e768a6114932b",
-  "anchorBytes": 4127604,
+  "anchorSha256": "037aa502caed178ac4562a825889bc781a4a9ece53bad65ab8f0678d367711ba",
+  "anchorBytes": 4409470,
   "upstreamSchema": "cnrtinfos/v1",
-  "version": "20261207",
-  "generatedAt": "2026-12-07",
+  "version": "20261225",
+  "generatedAt": "2026-12-25",
   "channels": {
-    "total": 4417,
-    "tv": 2658,
-    "radio": 1759
+    "total": 4540,
+    "tv": 2736,
+    "radio": 1804
   },
-  "frequencies": 3021,
-  "aliases": 2745,
-  "importedAt": "2026-12-21T20:16:25+08:00",
+  "frequencies": 3122,
+  "aliases": 2872,
+  "importedAt": "2026-12-25T18:57:22+08:00",
   "logos": {
     "dir": "data/logos/x256",
-    "files": 1773
+    "files": 2083
   },
   "localPatches": [
     {
@@ -42,7 +42,8 @@
           "中央4套",
           "央视4套"
         ]
-      }
+      },
+      "status": "2026-12-25 重导 cnrtinfos 20261225（已发布）后重贴：上游仍带这 9 个与主频道撞键的别名"
     },
     {
       "at": "2026-12-22",
@@ -57,7 +58,8 @@
         "cczhpd.cn": [
           "CRT综合频道"
         ]
-      }
+      },
+      "status": "上游 20261224 已并入：yhzhpd.cn「YMG 新闻频道」、yhwlpd.cn「YMG 未来频道」、cczhpd.cn「CRT综合频道」均已在锚点里，本地不再重贴"
     },
     {
       "at": "2026-12-22",
@@ -75,7 +77,8 @@
           "余杭未来频道",
           "浙江余杭未来频道"
         ]
-      }
+      },
+      "status": "上游 20261223 已并入：zjyhwlpd.cn 已不在锚点，yhwlpd.cn 的两个别名已带上，本地无需重贴"
     }
   ]
 }

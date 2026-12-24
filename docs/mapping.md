@@ -154,7 +154,7 @@ iptv-public-a	iptv	某某影视	2025-01-01	12
 | URL 证据 | `url_token` 表 + `candidates::url_channel` | 人工复核过的 token 整词匹配主机与路径，命中且与显示名不一致时以 `evidence='url'` 覆盖 |
 | 未匹配分类 | `unmatched.category` + `name_audit` | 审计分类（gap / map-existing / noise / out-of-scope / ambiguous / generic）；`map --reset-unmatched` 之后跑 `apply_audit_classification.py --reapply` 贴回 |
 
-锚点数据同步修了一处：CCTV-5+ 上的 `CCTV5` / `中央5套` / `央视5套`，以及 CCTV-4 欧洲 / 美洲版上的 `CCTV4` / `中央4套` / `央视4套`（与主频道撞键）。上游 cnrtinfos 修好后应重新导入。2026-12-16 的这组本地修订记在 `config/anchor/source.json` 的 `localPatches`。
+锚点数据同步修了一处：CCTV-5+ 上的 `CCTV5` / `中央5套` / `央视5套`，以及 CCTV-4 欧洲 / 美洲版上的 `CCTV4` / `中央4套` / `央视4套`（与主频道撞键）。上游 cnrtinfos 修好后应重新导入。2026-12-16 的这组本地修订记在 `config/anchor/source.json` 的 `localPatches`；2026-12-24 重导 20261223 与 20261224、2026-12-25 重导 20261225 时上游都仍带这组别名，已按记录重贴。
 
 ## 11. 2026-12-19 全量核验改绑
 

@@ -63,7 +63,7 @@ python scripts/scan_redlines.py            # 发布前红线扫描（公开产�
 ```bash
 # 1) 下载 cnrtinfos-<版本>.zip 与 SHA256SUMS.txt 放进 vendor/（见 vendor/README.md）
 # 2) 导入并校验 sha256（写 config/anchor/ 两个文件）
-python scripts/import_cnrtinfos.py --zip vendor/cnrtinfos-20261207.zip
+python scripts/import_cnrtinfos.py --zip vendor/cnrtinfos-20261225.zip
 # 3) 热加载，不必重启容器
 curl -X POST -H "X-CNStream-Admin: $(cat data/admin.token)" http://127.0.0.1:8931/api/v1/admin/reload
 # 4) 校验（提交前 / CI）
@@ -72,12 +72,13 @@ python scripts/import_cnrtinfos.py --check
 
 `config/` 是只读挂载，导入在宿主机完成；服务端只在 `/api/v1/admin/reload` 时重读锚点。
 开发机没有 Release 包时，可直接指向 cnrtinfos 仓库：`python scripts/import_cnrtinfos.py --from-dist ../CNRTINFOS/dist`。
+上游的 `generatedAt` 不随 Release 变化时（20261223 仍是 2026-12-07；20261224 起已跟上），加 `--version <Release 标签>` 让台账记对版本。
 
-锚点如因映射需要做了本地修订（2026-12-16 删去 3 个与主频道撞键的别名），修订内容记在 `config/anchor/source.json` 的 `localPatches`，并重算 `anchorSha256` / `anchorBytes`。重新导入上游后要按记录重贴，`python scripts/import_cnrtinfos.py --check` 同时校验哈希。
+锚点如因映射需要做了本地修订（2026-12-16 删去 3 个频道上与主频道撞键的 9 个别名，上游 20261225 仍带；2026-12-22 补的 2 个屏上台标名上游 20261224 已并入，不再重贴），修订内容与每次重贴结果记在 `config/anchor/source.json` 的 `localPatches`（每条带 `status`），并重算 `anchorSha256` / `anchorBytes`。导入器会整体覆盖锚点与台账、**不保留 `localPatches`**，所以重新导入前先备份 `source.json`，导入后按记录重贴；`python scripts/import_cnrtinfos.py --check` 同时校验哈希。
 
 ### 台标（tvg-logo）
 
-导入脚本同时把包里的 `images/channels/x256/*.png`（1,773 张，约 56 MB）落到 `data/logos/x256/`，
+导入脚本同时把包里的 `images/channels/x256/*.png`（2,083 张，约 71.2 MB）落到 `data/logos/x256/`，
 服务端以 `GET /logos/x256/<台号>.png` 直接托管，**不依赖任何 CDN**。节目单里只有**文件确实存在**的
 频道才写 `tvg-logo`，缺图的频道不写这个属性（播放器自己显示占位），避免出现坏图。
 
@@ -97,4 +98,3 @@ logo_path: "/logos/x256/{number}.png"   # {number} 换成锚点台号；置空�
 - 按本机规则存 `agentmem`（`agentmem secret add <名字>`），不进 `.env`、不进仓库。
 - 通常只需要 R2 / S3 的访问密钥。
 - 采集目标一律匿名访问；需要账号的源不接入。
-
